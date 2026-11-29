@@ -36,7 +36,7 @@ async function portrait(){
   if(!await page.locator('.theater-stage.is-ready').count()&&await launch.isVisible())
     await launch.evaluate(el=>el.click());
   await page.locator('.theater-stage.is-ready').waitFor({timeout:90000});
-  for(const exposure of [.66,.83,1.05]){
+  for(const exposure of [.66]){
    const b64=await page.evaluate(exposure=>window.__captureRobotPoster['2025']({exposure}),exposure);
    if(!b64.startsWith('data:image/png;base64,'))throw Error('No authentic GLB render');
    const source=Buffer.from(b64.split(',')[1],'base64');
