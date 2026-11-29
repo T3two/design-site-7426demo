@@ -84,6 +84,18 @@ async function main(){
     expect(await story.count()>=7,'RICOCHET story chapters missing');
     expect(await desktop.locator('.v3-robot-page .article-outline').count()===1,'Robot article section index missing');
     CHECKS.push({name:'2026-narrative',count:await story.count()});
+    const comparison=desktop.locator('.v3-evolution');
+    expect(await comparison.count()===1,'RICOCHET engineering comparisons missing');
+    expect(await comparison.locator('.v3-evolution-tab').count()===3,'Expected three source-grounded 2026 revision panels');
+    await comparison.locator('.v3-evolution-tab').nth(1).click();
+    expect(/dead axle/i.test(await comparison.locator('.v3-evolution-after').innerText()),
+      'Intake dead-axle revision not shown after switching tabs');
+    await comparison.locator('.v3-evolution-tab').last().click();
+    expect(/not fabricated/i.test(await comparison.locator('.v3-evolution-before').innerText()),
+      'Climber CAD concepts are being presented as fabricated');
+    await comparison.scrollIntoViewIfNeeded();
+    await desktop.waitForTimeout(250);
+    await screenshot(desktop,'v3-ricochet-evolution');
     await desktop.locator('[data-v3-search]').click();
     await desktop.locator('.v3-command-input').fill('deadpool');
     await desktop.locator('.v3-command-item').first().click();
@@ -99,6 +111,10 @@ async function main(){
     expect(deadpoolOrder.hero>=0&&deadpoolOrder.hero<deadpoolOrder.outline,
       'DEADPOOL hero must precede its outline after SPA navigation');
     CHECKS.push({name:'2025-narrative',count:await desktop.locator('.v3-narrative-row').count(),heroFirst:true});
+    const deadpoolCompare=desktop.locator('.v3-evolution');
+    expect(await deadpoolCompare.locator('.v3-evolution-tab').count()===3,'Missing three 2025 design comparisons');
+    expect(/three-stage/i.test(await deadpoolCompare.locator('.v3-evolution-after').innerText()),
+      'Documented three-stage elevator change is missing');
     await desktop.goto('http://127.0.0.1:8765/?page=design-teaching',{waitUntil:'domcontentloaded',timeout:30000});
     await desktop.waitForFunction(()=>document.body.classList.contains('v3-learning-page')&&
       document.querySelectorAll('.v3-learning-card').length===4,null,{timeout:30000});
