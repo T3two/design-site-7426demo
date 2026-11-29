@@ -771,3 +771,23 @@ body[data-v3-page="robot-2025"] .ricochet-hero figcaption{
 
 /* Workbench sidebar hint fell just below WCAG AA at 4.47:1. */
 .robot-theater .theater-side-title p{color:#605955}
+
+
+/* Narrowest supported phones: typography scales with viewport rather than
+   forcing 87px names beyond a 320px screen. */
+@media(max-width:480px){
+ .v3-robot-page article>h1{font-size:clamp(56px,20.4vw,85px);letter-spacing:-.032em}
+ .v3-featured .v3-project-info h3{font-size:clamp(41px,13.8vw,61px)}
+ .v3-evolution .v3-evolution-title h2{font-size:clamp(37px,11vw,50px)}
+}
+@media(max-width:350px){
+ .brand{gap:5px}
+ .brand-mark{width:24px;min-width:24px}
+ .brand-copy strong{font-size:17px}
+ .brand-copy small{font-size:9px}
+ .v3-search-trigger{font-size:9px;padding:9px 6px}
+ .v3-header-actions{gap:6px;margin-left:5px}
+ .welcome-center{padding-inline:17px}
+ .welcome-option{padding:10px}
+ .welcome-option-copy strong{font-size:17px}
+}
