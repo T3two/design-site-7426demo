@@ -617,3 +617,98 @@ article .workbench-jump:hover{background:#f3ece9}
   .v3-learning-page article .v3-lab-question{font-size:24px}
 }
 @media(prefers-reduced-motion:reduce){.v3-lab-progress span,.v3-lab-option{transition:none}}
+
+
+/* Documentary engineering evolution, not invented intermediate CAD. */
+.v3-evolution{
+  margin:22px 0 clamp(70px,8vw,130px);
+  padding:clamp(25px,3.5vw,52px);
+  background:#efebe5;border:1px solid #dcd4cd;
+}
+.v3-evolution-eyebrow{
+  display:block;font:800 10px/1.4 var(--v3-body);
+  letter-spacing:.15em;color:#a32632
+}
+.v3-evolution-title{
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,.6fr);
+  gap:30px;align-items:end;margin-bottom:37px
+}
+.v3-robot-page article .v3-evolution h2{
+  margin:20px 0 0;border:0;padding:0;
+  font:900 clamp(42px,5.4vw,78px)/.87 var(--v3-display);
+  letter-spacing:-.015em;color:#202123
+}
+.v3-evolution h2 em{font-style:normal;color:#a32632}
+.v3-robot-page article .v3-evolution-title p{
+  margin:0 0 4px;color:#6e6865;max-width:320px;
+  font:500 14px/1.55 var(--v3-body)
+}
+.v3-evolution-tabs{
+  display:flex;flex-wrap:wrap;gap:5px;padding:0 0 15px;
+  border-bottom:1px solid #cfc8c0
+}
+.v3-evolution-tab{
+  border:1px solid #d3ccc5;background:transparent;color:#55504c;
+  font:750 11px/1.2 var(--v3-body);letter-spacing:.03em;
+  padding:13px 15px;cursor:pointer;transition:background .18s,color .18s
+}
+.v3-evolution-tab:hover{border-color:#a32632;color:#a32632}
+.v3-evolution-tab[aria-selected="true"]{
+  color:#fff;background:#292729;border-color:#292729
+}
+.v3-evolution-pair{
+  display:grid;grid-template-columns:1fr 1fr;gap:1px;
+  border:1px solid #d6cec6;background:#d6cec6;margin-top:17px
+}
+.v3-evolution-pair>div{
+  min-width:0;min-height:275px;padding:clamp(23px,3vw,45px);
+  background:#faf8f3
+}
+.v3-evolution-pair .v3-evolution-after{background:#252427}
+.v3-evolution-pair span{
+  display:block;font:750 10px/1.35 var(--v3-body);
+  letter-spacing:.12em;color:#a32632;margin-bottom:30px
+}
+.v3-evolution-after span{color:#e1a7ac}
+.v3-robot-page article .v3-evolution-pair h3{
+  font:800 clamp(25px,2.7vw,39px)/1 var(--v3-display);
+  color:#272527;margin:0 0 14px
+}
+.v3-robot-page article .v3-evolution-after h3{color:#fff}
+.v3-evolution-pair strong{
+  display:block;font:750 clamp(15px,1.7vw,20px)/1.35 var(--v3-body);
+  color:#38312f;margin-bottom:13px;max-width:420px
+}
+.v3-evolution-after strong{color:#f4e7e4}
+.v3-robot-page article .v3-evolution-pair p{
+  margin:0;color:#6d6460;font:500 14px/1.6 var(--v3-body);
+  max-width:425px
+}
+.v3-robot-page article .v3-evolution-after p{color:#bcb6b2}
+.v3-evolution-bottom{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:15px;
+  margin-top:22px;color:#7e7370;font:700 10px/1.4 var(--v3-body);
+  letter-spacing:.07em
+}
+.v3-evolution-explore{color:#942d37;text-decoration:none!important;border-bottom:1px solid #942d37;padding:4px 0;font-weight:800}
+.v3-evolution-explore:hover{color:#5a1821}
+@media(max-width:900px){
+ .v3-evolution-title{grid-template-columns:1fr;gap:16px}
+ .v3-evolution-pair>div{padding:26px}
+}
+@media(max-width:630px){
+ .v3-evolution{padding:18px;margin:20px -2px 70px}
+ .v3-evolution-title{margin-bottom:22px}
+ .v3-evolution-tabs{display:grid;grid-template-columns:1fr;gap:4px}
+ .v3-evolution-tab{text-align:left}
+ .v3-evolution-pair{grid-template-columns:1fr}
+ .v3-evolution-pair>div{min-height:0;padding:24px}
+ .v3-evolution-pair span{margin-bottom:14px}
+ .v3-evolution-bottom{align-items:start;flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){.v3-evolution-tab{transition:none}}
+@media(max-width:410px){
+ .brand-mark{display:block;width:28px;min-width:28px}
+ .brand{gap:7px}
+ .brand-copy strong{font-size:19px}
+}
