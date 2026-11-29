@@ -19,6 +19,7 @@
   <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="styles.css?v=workbench-2-20261113-2">
+  <link rel="stylesheet" href="design-v3.css?v=3-20261129">
   <script type="importmap">
     {"imports":{
       "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -40,9 +41,18 @@
       <span class="brand-mark" aria-hidden="true"><span class="dice-face dice-one"></span><span class="dice-face dice-two"></span></span>
       <span class="brand-copy"><strong id="brandName">PAIR OF DICE DESIGN</strong><small id="brandLabel">FRC TEAM 7426</small></span><span class="brand-division" aria-hidden="true">ENGINEERING ARCHIVE</span>
     </a>
-    <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="v3-topnav" aria-label="Featured destinations">
+      <a href="?page=robot-2026" data-v3-page="robot-2026">RICOCHET <span>2026</span></a>
+      <a href="?page=robot-2025" data-v3-page="robot-2025">DEADPOOL <span>2025</span></a>
+      <a href="?page=design-teaching" data-v3-page="design-teaching">DESIGN LIBRARY</a>
+    </nav>
+    <div class="v3-header-actions">
+      <button class="v3-search-trigger" type="button" aria-label="Search the engineering archive" aria-keyshortcuts="Control+K Meta+K" data-v3-search>SEARCH <kbd>⌘ K</kbd></button>
+      <button class="menu-button" id="menuButton" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+    </div>
   </header>
 
+  <div class="v3-reading-progress" aria-hidden="true"><span id="v3ReadingProgress"></span></div>
   <div class="layout">
     <aside class="sidebar" id="sidebar">
       <div class="side-label"><span>ENGINEERING INDEX</span><span class="side-number">ISSUE / 01</span></div>
@@ -54,7 +64,8 @@
       <!-- Welcome artwork: exactly four future uploads (two Ace figures, two backgrounds).
            Each slot stays intentionally unillustrated until assets/welcome/manifest.json is filled. -->
       <section class="welcome-gateway" id="welcomeGateway" aria-labelledby="welcomeTitle">
-        <a href="ace-studio.html" style="position:absolute;z-index:10;right:16px;bottom:12px;background:#241d29;color:#fff;border:1px solid #ee788d;padding:10px 15px;border-radius:999px;text-decoration:none;font:700 13px system-ui,sans-serif;box-shadow:0 4px 16px #0003" aria-label="Open Ace animation studio">Ace Studio</a>
+        <div class="v3-welcome-upper" aria-hidden="true"><span>INDEPENDENT ENGINEERING / STUDENT BUILT</span><span>EST. 2019 — LAS VEGAS, NV</span></div>
+        <a href="ace-studio.html" class="v3-studio-link" aria-label="Open Ace animation studio">ACE ANIMATION STUDIO <span aria-hidden="true">↗</span></a>
         <div class="welcome-scenes">
           <a class="welcome-scene welcome-scene--design" href="?page=design-teaching" data-page="design-teaching" aria-label="Enter Design Teaching">
             <span class="welcome-scene-heading">Design <span>01 / 02</span></span>
@@ -64,7 +75,7 @@
             <div class="welcome-art welcome-art--ace has-art ace3d-ready" data-welcome-asset="designAce" aria-hidden="true">
               <img class="ace-3d-poster" src="assets/welcome/ace-pointing-poster.webp" alt="" width="614" height="740" fetchpriority="high" loading="eager" decoding="async">
             </div>
-            <span class="welcome-scene-caption">CAD, mechanisms, and design notes</span>
+            <span class="welcome-scene-caption">THE PROCESS <small>DESIGN / LEARN / ITERATE</small></span>
           </a>
           <a class="welcome-scene welcome-scene--robot" href="?page=robot-archive" data-page="robot-archive" aria-label="Enter Robot Archive">
             <span class="welcome-scene-heading">Robots <span>02 / 02</span></span>
@@ -74,20 +85,52 @@
             <div class="welcome-art welcome-art--ace has-art ace3d-ready" data-welcome-asset="robotAce" aria-hidden="true">
               <img class="ace-3d-poster" src="assets/welcome/ace-seated-poster.webp" alt="" width="490" height="740" fetchpriority="high" loading="eager" decoding="async">
             </div>
-            <span class="welcome-scene-caption">Competition robots and CAD</span>
+            <span class="welcome-scene-caption">THE MACHINES <small>RICOCHET / DEADPOOL</small></span>
           </a>
         </div>
         <div class="welcome-center">
-          <span class="welcome-eyebrow">FRC TEAM 7426 · LAS VEGAS</span>
-          <div class="welcome-brandline" aria-hidden="true"><span class="welcome-brand-die">⚄</span><span>×</span><span class="welcome-brand-die">⚂</span></div>
+          <span class="welcome-eyebrow">PAIR OF DICE / TEAM 7426</span>
+          <span class="v3-hero-index">AN OPEN ENGINEERING NOTEBOOK　—　VOL. 26</span>
           <h1 id="welcomeTitle">PAIR OF DICE <strong>7426</strong></h1>
-          <p class="welcome-hello">Robotics · Design · CAD</p>
+          <p class="v3-hero-statement">Built to be <em>understood.</em></p>
+          <p class="welcome-hello">The machines, the mistakes, and the reasoning behind both.</p>
           <div class="welcome-options" aria-label="Explore the website">
-            <a class="welcome-option" href="?page=design-teaching" data-page="design-teaching"><span class="welcome-option-number">01</span><span class="welcome-option-copy"><strong>DESIGN TEACHING</strong><small>CAD guides and design notes</small></span><span class="welcome-option-arrow" aria-hidden="true">↗</span></a>
-            <a class="welcome-option" href="?page=robot-archive" data-page="robot-archive"><span class="welcome-option-number">02</span><span class="welcome-option-copy"><strong>ROBOT ARCHIVE</strong><small>Robots by season</small></span><span class="welcome-option-arrow" aria-hidden="true">↗</span></a>
+            <a class="welcome-option" href="?page=design-teaching" data-page="design-teaching"><span class="welcome-option-number">01</span><span class="welcome-option-copy"><strong>DESIGN TEACHING</strong><small>Learn how we engineer</small></span><span class="welcome-option-arrow" aria-hidden="true">↗</span></a>
+            <a class="welcome-option" href="?page=robot-archive" data-page="robot-archive"><span class="welcome-option-number">02</span><span class="welcome-option-copy"><strong>ROBOT ARCHIVE</strong><small>Explore the real CAD</small></span><span class="welcome-option-arrow" aria-hidden="true">↗</span></a>
           </div>
           
         </div>
+        <div class="v3-welcome-lower" aria-hidden="true"><span>01 — EXPLORE THE WORK</span><span>SCROLL TO DISCOVER <span>↓</span></span><span>SECTA / FIRST ROBOTICS</span></div>
+      </section>
+      <section class="v3-featured" id="v3Featured" aria-label="Featured robotics engineering projects">
+        <div class="v3-section-intro" data-v3-reveal>
+          <div class="v3-section-meta"><span>SELECTED MACHINES</span><span>THE DOCUMENTED YEARS　/　2025—2026</span></div>
+          <div class="v3-section-heading"><h2>THE WORK<br><em>SPEAKS.</em></h2><p>Real machines. Real CAD. Two seasons of decisions worth documenting.</p></div>
+        </div>
+        <div class="v3-featured-grid">
+          <a class="v3-project-card v3-project-ricochet" href="?page=robot-2026" data-v3-page="robot-2026" data-v3-reveal>
+            <div class="v3-project-image">
+              <div class="v3-project-corner">01 / FLAGSHIP SYSTEM</div>
+              <img src="assets/document-image-2.png" alt="Pair of Dice RICOCHET 2026 CAD assembly" loading="lazy" decoding="async" width="1152" height="1152">
+              <span class="v3-project-year">2026</span>
+            </div>
+            <div class="v3-project-info"><div><span>REBUILT / COMPETITION ROBOT</span><h3>RICOCHET</h3><p>370° turret. 40.125° fixed hood. A system built around moving and scoring.</p></div><span class="v3-project-arrow" aria-hidden="true">↗</span></div>
+          </a>
+          <a class="v3-project-card v3-project-deadpool" href="?page=robot-2025" data-v3-page="robot-2025" data-v3-reveal>
+            <div class="v3-project-image">
+              <div class="v3-project-corner">02 / THE PREVIOUS GENERATION</div>
+              <img src="models/preview/posters/2025.jpg" alt="Pair of Dice DEADPOOL 2025 CAD assembly" loading="lazy" decoding="async" width="800" height="600">
+              <span class="v3-project-year">2025</span>
+            </div>
+            <div class="v3-project-info"><div><span>REEFSCAPE / COMPETITION ROBOT</span><h3>DEADPOOL</h3><p>Three-stage elevator. Combined CORAL and ALGAE claw. Designed to reach higher.</p></div><span class="v3-project-arrow" aria-hidden="true">↗</span></div>
+          </a>
+        </div>
+        <div class="v3-principles" data-v3-reveal>
+          <div><span>OUR APPROACH / 01</span><strong>DESIGN.</strong><p>Identify the problem before drawing the part.</p></div>
+          <div><span>OUR APPROACH / 02</span><strong>PROTOTYPE.</strong><p>Test the mechanism, then question the first answer.</p></div>
+          <div><span>OUR APPROACH / 03</span><strong>DOCUMENT.</strong><p>Leave the reasoning for the next team member.</p></div>
+        </div>
+        <div class="v3-featured-tail"><span>NOT JUST WHAT WE BUILT. WHY.</span><a href="?page=design-teaching" data-v3-page="design-teaching">INSIDE THE DESIGN PROCESS <span aria-hidden="true">↗</span></a></div>
       </section>
       <section class="page-intro" id="pageIntro">
         <div class="eyebrow" id="pageEyebrow">PAIR OF DICE ROBOTICS · DESIGN RESOURCES</div>
@@ -1349,5 +1392,6 @@
   }, {once: true});
 })();
 </script>
+  <script src="design-v3.js?v=3-20261129" defer></script>
 </body>
 </html>
