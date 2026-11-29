@@ -1,0 +1,303 @@
+/* Pair of Dice / Design 3.0
+   Progressive editorial enhancements. The existing robot/CAD engine remains
+   authoritative. No vendor cursor libraries, page blocking, or fake 3D.
+*/
+(() => {
+  'use strict';
+  const $=s=>document.querySelector(s);
+  const $$=s=>[...document.querySelectorAll(s)];
+  const mobile=matchMedia('(max-width:780px)');
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  let activePage='',modal=null,input=null,results=null,launchFocus=null;
+  let filtered=[],selected=0,rafId=0,chapterHeaders=[];
+  const pickPage=()=>new URLSearchParams(location.search).get('page')||'home';
+  const robotChapters={
+    'robot-2026':[
+      ['The drivetrain','27 × 27 in / MK5N','drivetrain'],
+      ['The intake','1.5 in roller / Kraken X60','intake'],
+      ['Fuel storage','Extending hopper / SRPP','hopper'],
+      ['The feeder','Five belts / 9:1 blades','feeder-queuer'],
+      ['Independent aiming','370° turret / three Limelights','turret'],
+      ['The shooter','40.125° hood / 8 lb brass','shooter'],
+      ['Endgame','30 in telescoping climber','climber']
+    ],
+    'robot-2025':[
+      ['The drivetrain','28 × 28 in / MK4i','drivetrain'],
+      ['The elevator','Three stages / 24:1 drive','elevator'],
+      ['The wrist','48:1 carriage movement','carriage'],
+      ['Dual-purpose claw','CORAL and ALGAE rollers','claw'],
+      ['Endgame','Deep-cage climber','climber']
+    ]
+  };
+  const searchTerms={
+    'robot-2026':'ricochet 2026 rebuilt shooter flywheel brass turret hopper intake climber robot cad',
+    'robot-2025':'deadpool 2025 reefscape elevator coral algae claw climber',
+    'design-teaching':'design teaching how to learn engineering',
+    'design-philosophy':'design process prototype iteration reasoning',
+    'cad-featurescript':'onshape featurescript CAD parametric',
+    'cad-library':'cad models assemblies 3d library',
+    'cad-parts':'parts 3d',
+    'cad-assemblies':'assemblies 3d robots',
+    'motors':'kraken neo electric motors',
+    'power-transmission':'gears shafts belts pulleys',
+    'tshirt-cannon':'t-shirt cannon offseason archive',
+    'sponsors':'team sponsors'
+  };
+  function go(page){
+    if(!page)return;
+    closeSearch();
+    // Reuse the existing SPA router; its click handlers manage page lifecycle.
+    const link=$$('#navigation a[data-page]').find(a=>a.dataset.page===page);
+    if(link){
+      link.click();
+      document.querySelector('#sidebar')?.classList.remove('open');
+      document.querySelector('#menuButton')?.setAttribute('aria-expanded','false');
+      window.scrollTo({top:0,behavior:'instant'});
+    }else location.href='?page='+encodeURIComponent(page);
+    requestAnimationFrame(enhance);
+  }
+  function entries(){
+    const seen=new Set(),rows=[];
+    for(const link of $$('#navigation a[data-page]')){
+      const id=link.dataset.page;
+      if(seen.has(id))continue;seen.add(id);
+      const name=link.textContent.trim();
+      rows.push({id,name,words:(name+' '+(searchTerms[id]||'')).toLowerCase()});
+    }
+    return rows;
+  }
+  function buildSearch(){
+    modal=document.createElement('div');
+    modal.id='v3Command';modal.className='v3-command';modal.hidden=true;
+    modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');
+    modal.setAttribute('aria-labelledby','v3CommandTitle');
+    modal.innerHTML='<div class="v3-command-panel"><div class="v3-command-header">'+
+      '<strong id="v3CommandTitle">FIND IN THE ENGINEERING ARCHIVE</strong>'+
+      '<button class="v3-command-close" type="button" aria-label="Close search">×</button></div>'+
+      '<input class="v3-command-input" type="search" autocomplete="off" spellcheck="false"'+
+      ' placeholder="Search robots, mechanisms, CAD…" aria-label="Search archive pages">'+
+      '<div class="v3-command-results" role="listbox" aria-label="Search results"></div>'+
+      '<div class="v3-command-footer"><span>↑ ↓ NAVIGATE　↵ OPEN</span><span>ESC TO CLOSE</span></div></div>';
+    document.body.append(modal);
+    input=modal.querySelector('input');results=modal.querySelector('.v3-command-results');
+    modal.querySelector('.v3-command-close').addEventListener('click',closeSearch);
+    modal.addEventListener('mousedown',e=>{if(e.target===modal)closeSearch()});
+    input.addEventListener('input',()=>renderResults());
+    input.addEventListener('keydown',e=>{
+      if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+        e.preventDefault();
+        if(filtered.length){
+          selected=(selected+(e.key==='ArrowDown'?1:-1)+filtered.length)%filtered.length;
+          drawResults();results.children[selected]?.scrollIntoView({block:'nearest'});
+        }
+      }else if(e.key==='Enter'&&filtered[selected]){
+        e.preventDefault();go(filtered[selected].id);
+      }
+    });
+    document.addEventListener('keydown',e=>{
+      if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+        e.preventDefault();modal.hidden?openSearch():closeSearch();
+      }else if(e.key==='Escape'&&!modal.hidden){e.preventDefault();closeSearch()}
+      if(!modal.hidden&&e.key==='Tab'){
+        const targets=[input,modal.querySelector('.v3-command-close'),
+          ...modal.querySelectorAll('.v3-command-item')];
+        const idx=targets.indexOf(document.activeElement);
+        if(e.shiftKey&&idx===0){e.preventDefault();targets.at(-1)?.focus()}
+        else if(!e.shiftKey&&idx===targets.length-1){e.preventDefault();targets[0]?.focus()}
+      }
+    });
+    $$('[data-v3-search]').forEach(b=>b.addEventListener('click',openSearch));
+  }
+  function openSearch(){
+    if(!modal)return;
+    launchFocus=document.activeElement;
+    modal.hidden=false;document.body.classList.add('v3-search-open');
+    input.value='';selected=0;renderResults();
+    input.focus({preventScroll:true});
+  }
+  function closeSearch(){
+    if(!modal||modal.hidden)return;
+    modal.hidden=true;document.body.classList.remove('v3-search-open');
+    if(launchFocus?.isConnected)launchFocus.focus({preventScroll:true});
+  }
+  function renderResults(){
+    const q=input.value.trim().toLowerCase();
+    filtered=entries().filter(row=>!q||q.split(/\s+/).every(t=>row.words.includes(t)));
+    if(q)filtered.sort((a,b)=>{
+      const score=x=>x.name.toLowerCase().startsWith(q)?0:x.words.indexOf(q)>=0?1:2;
+      return score(a)-score(b);
+    });
+    filtered=filtered.slice(0,14);selected=0;drawResults();
+  }
+  function drawResults(){
+    results.replaceChildren();
+    if(!filtered.length){
+      const blank=document.createElement('div');blank.className='v3-command-empty';
+      blank.textContent='No matches. Try a season, mechanism, or CAD topic.';
+      results.append(blank);return;
+    }
+    filtered.forEach((entry,index)=>{
+      const btn=document.createElement('button');btn.type='button';
+      btn.className='v3-command-item';btn.setAttribute('role','option');
+      btn.setAttribute('aria-selected',String(index===selected));
+      const number=document.createElement('span');number.textContent=String(index+1).padStart(2,'0');
+      const label=document.createElement('div');
+      const title=document.createElement('strong');title.textContent=entry.name;
+      const desc=document.createElement('small');desc.textContent=searchTerms[entry.id]?
+        searchTerms[entry.id].split(' ').slice(0,7).join(' ') : 'Engineering archive page';
+      label.append(title,desc);
+      const arrow=document.createElement('i');arrow.textContent='↗';arrow.setAttribute('aria-hidden','true');
+      btn.append(number,label,arrow);
+      btn.addEventListener('mouseenter',()=>{selected=index;results.querySelectorAll('.v3-command-item').forEach((c,j)=>c.setAttribute('aria-selected',String(j===selected)))});
+      btn.addEventListener('click',()=>go(entry.id));
+      results.append(btn);
+    });
+  }
+  const revealObserver='IntersectionObserver'in window&&
+    !reduced.matches?new IntersectionObserver(items=>{
+      for(const item of items){
+        if(item.isIntersecting){item.target.classList.add('v3-visible');revealObserver.unobserve(item.target)}
+      }
+    },{threshold:.08,rootMargin:'0px 0px -28px 0px'}):null;
+  function observeReveals(){
+    if(!revealObserver)return;
+    document.documentElement.classList.add('v3-motion-ready');
+    $$('[data-v3-reveal]:not(.v3-visible)').forEach(e=>revealObserver.observe(e));
+  }
+  function makeIssue(article,page){
+    if(article.querySelector('.v3-page-issue'))return;
+    const issue=document.createElement('div');issue.className='v3-page-issue';
+    issue.innerHTML='<span>THE ENGINEERING FILE / '+(page==='robot-2026'?'26':'25')+'</span>'+
+      '<span>FIRST ROBOTICS / TEAM 7426</span>';
+    article.prepend(issue);
+  }
+  function makeNarrative(article,page){
+    if(article.querySelector('.v3-narrative'))return;
+    const stats=article.querySelector('.ricochet-facts');
+    if(!stats)return;
+    const panel=document.createElement('section');panel.className='v3-narrative';
+    panel.setAttribute('aria-label','Explore robot engineering systems');
+    const left=document.createElement('div');
+    const kicker=document.createElement('span');kicker.className='v3-narrative-kicker';
+    kicker.textContent='THE MECHANISMS / '+(page==='robot-2026'?'REBUILT':'REEFSCAPE');
+    const heading=document.createElement('h2');heading.textContent='Every part has a reason.';
+    left.append(kicker,heading);
+    const list=document.createElement('div');list.className='v3-narrative-list';
+    for(const [idx,entry] of robotChapters[page].entries()){
+      const a=document.createElement('a');a.className='v3-narrative-row';
+      a.href='#robot-explorer';a.dataset.v3Focus=entry[2];
+      const n=document.createElement('span');n.textContent=String(idx+1).padStart(2,'0');
+      const t=document.createElement('strong');t.textContent=entry[0];
+      const spec=document.createElement('b');spec.textContent=entry[1];
+      a.append(n,t,spec);list.append(a);
+    }
+    panel.append(left,list);
+    stats.insertAdjacentElement('afterend',panel);
+    panel.addEventListener('click',event=>{
+      const link=event.target.closest('[data-v3-focus]');if(!link)return;
+      event.preventDefault();
+      const jump=article.querySelector('[data-explore-system="'+link.dataset.v3Focus+'"]');
+      if(jump)jump.click(); else article.querySelector('.robot-theater, .robot-explorer-slot')?.
+        scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
+    });
+  }
+  function makeLearning(article){
+    if(article.querySelector('.v3-learning-paths'))return;
+    const intro=article.querySelector('p');if(!intro)return;
+    const section=document.createElement('section');section.className='v3-learning-paths';
+    const head=document.createElement('div');head.className='v3-learning-heading';
+    const title=document.createElement('h2');title.textContent='CHOOSE YOUR PATH.';
+    const mark=document.createElement('span');mark.textContent='FOUR WAYS IN / START ANYWHERE';
+    head.append(title,mark);section.append(head);
+    const cards=[
+      ['design-philosophy','Define the problem','Strategy, prototypes, evidence and decisions'],
+      ['cad-featurescript','Build the model','Parametric CAD and FeatureScript'],
+      ['power-transmission','Understand motion','What belts, shafts, bearings and gears do'],
+      ['robot-2026','Study a real machine','RICOCHET / the 2026 engineering file']
+    ];
+    cards.forEach(([id,name,description],idx)=>{
+      const a=document.createElement('a');a.className='v3-learning-card';
+      a.href='?page='+id;a.dataset.v3Page=id;
+      const n=document.createElement('span');n.textContent=String(idx+1).padStart(2,'0');
+      const t=document.createElement('strong');t.textContent=name;
+      const d=document.createElement('small');d.textContent=description;
+      const arrow=document.createElement('i');arrow.textContent='↗';
+      a.append(n,t,d,arrow);section.append(a);
+    });
+    intro.insertAdjacentElement('afterend',section);
+    const illustration=document.createElement('div');illustration.className='v3-learning-illustration';
+    for(const [idx,title,small] of [
+      [1,'QUESTION.','DEFINE THE NEED'],
+      [2,'PROTOTYPE.','TEST THE CONCEPT'],
+      [3,'DOCUMENT.','KEEP THE EVIDENCE']
+    ]){
+      const col=document.createElement('div');
+      const mark=document.createElement('span');mark.textContent='0'+idx+' / '+small;
+      const t=document.createElement('strong');t.textContent=title;
+      col.append(mark,t);illustration.append(col);
+    }
+    section.insertAdjacentElement('afterend',illustration);
+  }
+  function enhance(){
+    const page=pickPage(),article=$('#content');
+    document.body.classList.toggle('v3-robot-page',page==='robot-2025'||page==='robot-2026');
+    document.body.classList.toggle('v3-learning-page',page==='design-teaching');
+    document.body.dataset.v3Page=page;
+    $$('.v3-topnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.v3Page===page?'page':'false'));
+    if(page==='robot-2025'||page==='robot-2026'){
+      if(article?.querySelector('.ricochet-facts')){
+        makeIssue(article,page);makeNarrative(article,page);
+      }
+    }
+    if(page==='design-teaching'&&article?.querySelector('h1'))makeLearning(article);
+    const marker=$('.v3-chapter-marker');if(marker){marker.remove()}
+    chapterHeaders=page.startsWith('robot-')&&page!=='robot-archive'&&article?
+      [...article.querySelectorAll(':scope > h2[id]')]:[];
+    observeReveals();updateScroll();
+    window.__designV3QA={page,searchReady:!!modal,featured:!!$('#v3Featured'),
+      narrative:!!article?.querySelector('.v3-narrative'),
+      learning:!!article?.querySelector('.v3-learning-paths'),
+      chapters:chapterHeaders.length};
+  }
+  function updateScroll(){
+    const body=document.body,bar=$('#v3ReadingProgress');
+    if(bar){
+      const max=Math.max(1,document.documentElement.scrollHeight-innerHeight);
+      bar.style.width=Math.max(0,Math.min(100,(scrollY/max)*100))+'%';
+    }
+    if(!body.classList.contains('v3-robot-page')||!chapterHeaders.length)return;
+    const now=chapterHeaders.filter(h=>h.getBoundingClientRect().top<180).at(-1);
+    const title=now?.textContent?.trim()||'Engineering file';
+    $$('.outline-links a').forEach(a=>a.setAttribute('aria-current',now&&a.hash==='#'+now.id?'true':'false'));
+    if(scrollY>700&&!mobile.matches){
+      let marker=$('.v3-chapter-marker');
+      if(!marker){
+        marker=document.createElement('div');marker.className='v3-chapter-marker';
+        marker.setAttribute('aria-hidden','true');
+        marker.append(document.createElement('small'),document.createElement('span'));
+        document.body.append(marker);
+      }
+      marker.querySelector('small').textContent='NOW READING';
+      marker.querySelector('span').textContent=title.slice(0,38);
+    }else $('.v3-chapter-marker')?.remove();
+  }
+  function scheduleUpdate(){
+    if(rafId)return;
+    rafId=requestAnimationFrame(()=>{rafId=0;enhance()});
+  }
+  document.addEventListener('DOMContentLoaded',()=>{
+    buildSearch();
+    document.addEventListener('click',e=>{
+      const a=e.target.closest('a[data-v3-page]');
+      if(!a)return;
+      if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.altKey||e.shiftKey||e.button!==0)return;
+      e.preventDefault();go(a.dataset.v3Page);
+    });
+    const container=$('#content');
+    if(container)new MutationObserver(scheduleUpdate).observe(container,{childList:true,subtree:false});
+    window.addEventListener('popstate',scheduleUpdate);
+    window.addEventListener('scroll',()=>requestAnimationFrame(updateScroll),{passive:true});
+    window.addEventListener('resize',()=>requestAnimationFrame(updateScroll),{passive:true});
+    scheduleUpdate();
+  },{once:true});
+})();
