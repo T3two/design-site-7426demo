@@ -737,3 +737,25 @@ footer .footer-links a{font:700 11px/1.4 var(--m-code);letter-spacing:0}
 .exp-feature-data span{color:#4f5850}
 .v3-learning-page .intro-stamp .stamp-number{color:#4a534b}
 .v3-learning-page .intro-stamp span:last-child{color:#842631}
+
+
+/* Original 2025 competition photograph licensed from the team archive.
+   Photographic contrast, not a fabricated/glossy surrogate CAD model. */
+.exp-feature--deadpool .exp-feature-visual{background:#2b2e2b}
+.exp-feature--deadpool .exp-feature-visual img{
+  width:100%;height:100%;object-fit:cover;object-position:center 45%;
+  mix-blend-mode:normal;filter:contrast(1.045) saturate(.9);
+}
+.exp-feature--deadpool .exp-feature-visual:before{
+  z-index:2;border-color:rgba(255,255,255,.26)
+}
+.exp-feature--deadpool .exp-figure-number{color:#f9f8f3;text-shadow:0 1px 4px #0008}
+@media(min-width:781px) and (max-width:950px){
+ .exp-hero-visual img{width:100%;max-width:100%}
+ .exp-hero-body{grid-template-columns:minmax(0,44%) minmax(0,56%)}
+ .exp-feature--deadpool .exp-feature-copy h3{font-size:clamp(50px,7vw,73px)}
+}
+@media(max-width:780px){
+ .exp-feature--deadpool .exp-feature-visual{background:#2b2e2b}
+ .exp-feature--deadpool .exp-feature-visual img{width:100%;height:100%;object-fit:cover}
+}
