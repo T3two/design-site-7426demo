@@ -10,6 +10,7 @@ on:
       - 'index.html'
       - 'content/design-teaching.md'
       - 'tests/design-v3-visual.cjs'
+      - 'tests/design-v3-accessibility.cjs'
       - '.github/workflows/design-v3-quality.yml'
   workflow_dispatch:
 concurrency:
@@ -30,7 +31,7 @@ jobs:
           node --check tests/design-v3-visual.cjs
       - name: Browser tools
         run: |
-          npm install --no-save --no-package-lock playwright@1.57.0
+          npm install --no-save --no-package-lock playwright@1.57.0 axe-core@4.10.3
           npx playwright install --with-deps chromium
       - name: Local website server
         run: |
@@ -40,6 +41,8 @@ jobs:
         env:
           CAPTURE_VISUAL: '1'
         run: node tests/design-v3-visual.cjs
+      - name: Audit WCAG 2.2 AA accessibility
+        run: node tests/design-v3-accessibility.cjs
       - name: Keep visual proof
         if: always()
         uses: actions/upload-artifact@v4
