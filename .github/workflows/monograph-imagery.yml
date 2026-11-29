@@ -1,0 +1,49 @@
+name: Generate Real CAD Optimized Portraits
+on:
+  push:
+    branches: [rebuild/awwwards-editorial-20261129]
+    paths:
+      - 'tools/create-monograph-images.cjs'
+      - '.github/workflows/monograph-imagery.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  render-authentic-cad:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 19
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install original-CAD image optimization tools
+        run: |
+          npm install --no-save --no-package-lock sharp@0.34.5 playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Serve review branch
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/monograph-image-server.log 2>&1 &
+          sleep 3
+      - name: Generate truthful CAD-derived WebP variants
+        run: node tools/create-monograph-images.cjs
+      - name: Commit new optimized original robot images to review branch
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add assets/robots/*.webp
+          if ! git diff --cached --quiet; then
+            git commit -m 'Add source-CAD optimized robot images and test exposures'
+            git pull --rebase origin rebuild/awwwards-editorial-20261129
+            git push origin HEAD:refs/heads/rebuild/awwwards-editorial-20261129
+          fi
+      - name: Record generated variants
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: original-robot-cad-portraits
+          path: assets/robots/*.webp
+          if-no-files-found: ignore
