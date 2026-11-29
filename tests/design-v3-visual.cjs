@@ -162,6 +162,31 @@ async function main(){
     await accessible.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded',timeout:30000});
     expect(await accessible.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),'Reduced motion not honored by browser');
     CHECKS.push({name:'reduced-motion',enabled:true});
+    // Professional responsive layouts must also work on older 320px devices.
+    const narrow=await browser.newPage({viewport:{width:320,height:720},deviceScaleFactor:1,hasTouch:true,isMobile:true});
+    narrow.on('pageerror',e=>problems.push('narrow '+String(e.message)));
+    for(const [name,url] of [
+      ['320-home','/'],['320-RICOCHET','/?page=robot-2026'],
+      ['320-DEADPOOL','/?page=robot-2025'],['320-learning','/?page=design-teaching']
+    ]){
+      await narrow.goto('http://127.0.0.1:8765'+url,{waitUntil:'domcontentloaded',timeout:30000});
+      const id=new URLSearchParams(url.slice(url.indexOf('?'))).get('page')||'home';
+      await narrow.waitForFunction(page=>window.__designV3QA?.page===page,id,{timeout:30000});
+      const sizes=await narrow.evaluate(()=>({
+        overflow:document.documentElement.scrollWidth-innerWidth,
+        pageWidth:innerWidth,
+        hero:document.querySelector('.v3-robot-page article>h1')?.getBoundingClientRect().toJSON(),
+        article:document.querySelector('#content')?.getBoundingClientRect().toJSON()
+      }));
+      expect(sizes.overflow<=3,name+' horizontal viewport overflow '+JSON.stringify(sizes));
+      if(sizes.hero){
+        expect(sizes.hero.right<=sizes.pageWidth+2,name+' robot heading spills off the narrow phone');
+      }
+      CHECKS.push({name,overflow:sizes.overflow});
+    }
+    await narrow.goto('http://127.0.0.1:8765/?page=robot-2025',{waitUntil:'domcontentloaded'});
+    await narrow.waitForFunction(()=>window.__designV3QA?.page==='robot-2025');
+    await screenshot(narrow,'v3-narrow-deadpool');
     if(problems.length)throw Error('Browser page errors: '+problems.join(' / '));
     console.log('DESIGN_V3_PASS '+JSON.stringify(CHECKS));
   }finally{await browser.close()}
