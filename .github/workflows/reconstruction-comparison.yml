@@ -1,0 +1,34 @@
+name: Monograph Genuine Before/After Proof
+on:
+  push:
+    branches: [rebuild/awwwards-editorial-20261129]
+    paths:
+      - 'tests/reconstruction-before-after.cjs'
+      - '.github/workflows/reconstruction-comparison.yml'
+  workflow_dispatch:
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 13
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install screenshot renderer
+        run: |
+          npm install --no-save --no-package-lock sharp@0.34.5 playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Host redesigned review branch
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/before-after.log 2>&1 &
+          sleep 3
+      - name: Compare production and original redesign at identical breakpoints
+        run: node tests/reconstruction-before-after.cjs
+      - name: Keep actual comparative photographs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pair-of-dice-before-after-reconstruction
+          path: test-results/reconstruction/comparison/
+          if-no-files-found: ignore
