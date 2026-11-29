@@ -1416,3 +1416,24 @@ html.initial-home .exp-record,body.welcome-mode .exp-record{display:block}
  .exp-record-grid strong{font-size:clamp(27px,7vw,42px)}
  .exp-record-grid>div:last-child{border-bottom:0}
 }
+
+
+/* Final brand-integrity review: the actual team dice belong on small screens,
+   too. Scale the original mark rather than deleting it to save header width. */
+@media(max-width:480px){
+  .topbar{padding-inline:12px}
+  .brand{gap:5px;min-width:0}
+  .brand-mark{display:flex;width:27px;min-width:27px;height:30px;gap:2px}
+  .dice-face{width:13px;height:13px;flex-shrink:0}
+  .dice-face::after{width:2.4px;height:2.4px;top:2.5px;left:2.5px;box-shadow:6px 6px 0 white}
+  .dice-two::after{box-shadow:6px 0 white,0 6px white,6px 6px white}
+  .brand-copy strong{font-size:17px}
+  .brand-copy small{font-size:9px}
+  .v3-search-trigger{font-size:9px}
+}
+@media(max-width:350px){
+  .brand-mark{width:23px;min-width:23px;height:26px}
+  .dice-face{width:12px;height:12px}
+  .brand-copy strong{font-size:15px}
+  .v3-header-actions{gap:2px;margin-left:2px}
+}
