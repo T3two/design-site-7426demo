@@ -1,30 +1,11 @@
-# Ace 3D Welcome Gateway
+# Ace — Original Team Mascot (production)
 
-This welcome page has two immediately navigable entry points: **Design Teaching** and **Robot Archive**.
+The current design site uses Ace only as a supporting element in the team signoff. Ace is no longer a homepage choice-screen or a separate tool.
 
-## Render and loading strategy
+**Runtime model:** `ace_pointing.glb.gz` is the team's original pointing dice-head Ace with square glasses, facial expression and red hoodie. `ace-pointing-poster.webp` is an original-asset poster for fast first paint and WebGL fallback. The original Ace mesh is loaded by `ace-3d.js` only when the signoff approaches the viewport; the renderer sleeps when out of view.
 
-The markup and local stylesheet render the complete hero *before* settings, Markdown, CAD, WebGL, or the 3D models load.
+**Preserved alternatives:** `ace_seated.glb.gz`, `ace-seated-poster.webp`, `ace-joints.js`, and the original manifest remain available for shared site identity and existing animation code. The fallback renderer does not change the mascot's established identity.
 
-- The old fullscreen loading video is removed. There is no blocking splash.
-- `ace-pointing-poster.webp` (16 KB) and `ace-seated-poster.webp` (26 KB) are first-frame images **rendered from the actual Ace 3D models**, not generated cartoon art. They are transparent and ready for immediate paint.
-- `ace-3d.js` is an async Three.js module. It loads two compressed GLB assets in the background, and only fades each poster out *after the matching first WebGL frame has rendered*. If WebGL fails, the poster stays visible.
-- The animation loop sleeps when a character is outside the viewport or the document is hidden, and it respects reduced-motion settings.
-- CAD's model-viewer and robot-explorer libraries load only when a CAD page requests them. Markdown libraries are deferred, fonts are non-blocking, and no video is requested during startup.
+**Removed:** Ace Animation Studio's page, navigation and test were deleted. Its two redundant, Studio-specific, uncompressed 2.6 MB GLB files were also removed from this reconstruction. The original files remain recoverable through Git history on the previous production commit; the small compressed original Ace GLB used by the homepage is unaffected.
 
-## The 3D models
-
-- `ace_pointing.glb.gz`: pointing Ace with regular glasses.
-- `ace_seated.glb.gz`: seated Ace with sunglasses and crossed arms.
-
-These are real, low-poly 3D assets, with a procedural fallback inside `ace-3d.js`. The animation is intentionally restrained and low-shading. They are not yet advanced skeletal rigs or feature-film animation quality.
-
-## Optional art manifest
-
-`manifest.json` still allows up to four optional art overrides:
-`designAce`, `robotAce`, `designBackground` and `robotBackground`.
-All keys are blank by default, and the live 3D scenes do **not** depend on them. Do not publish uploaded reference photos or privately shared sketches.
-
-## Performance boundary
-
-The goal is **no perceived blank loading**, not a fabricated speed guarantee. The website can render the header and hero before network requests finish, but the exact first-paint and animation-ready times depend on visitors' bandwidth, CDN latency, device GPU, browser caching, and connectivity. Inspect real-device LCP after deployment if a strict 500ms measurement is required.
+There is no launch or promotion of studio functionality, no unnecessary loader, and no dedicated animation editing interface. Do not add third-party or privately supplied reference illustrations without the team's permission.
