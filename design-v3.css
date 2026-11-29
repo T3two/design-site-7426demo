@@ -527,3 +527,20 @@ article .workbench-jump:hover{background:#f3ece9}
   .v3-robot-page .ricochet-facts + p + p{font-size:17px}
   .v3-robot-page .article-outline{margin:25px 0 0}
 }
+
+
+/* Product-shot refinement: the 2025 preview is an off-white, non-transparent
+   CAD export. Keep its source colors visible, without a white rectangle on black. */
+.v3-project-deadpool .v3-project-image{background:#e4e2dc;border-color:#d0cec8}
+.v3-project-deadpool .v3-project-image img{
+  mix-blend-mode:multiply;filter:contrast(1.22) saturate(1.06)
+}
+.v3-project-deadpool .v3-project-corner{color:#605b56}
+.v3-project-deadpool .v3-project-year{color:rgba(42,39,40,.055)}
+/* Hierarchy and line length on narrow phones; don't squeeze four specs into one row. */
+@media(max-width:680px){
+ .v3-robot-page .ricochet-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .v3-robot-page .ricochet-facts>div:nth-child(2){border-right:0}
+ .v3-robot-page .ricochet-facts>div:nth-child(-n+2){border-bottom:1px solid #d0c9c3}
+ .v3-robot-page .ricochet-facts strong{font-size:clamp(30px,7vw,43px)}
+}
