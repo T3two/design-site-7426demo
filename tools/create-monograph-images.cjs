@@ -70,6 +70,11 @@ async function fetchOriginalTeamPhotography(){
  await sharp(input).rotate().resize({width:1400,withoutEnlargement:true})
    .modulate({saturation:.94,brightness:.98})
    .webp({quality:85,effort:5}).toFile(dest);
+ const mobileDest=DIR+'/deadpool-2025-team-photo-760.webp';
+ await sharp(input).rotate().resize({width:760,withoutEnlargement:true})
+   .modulate({saturation:.94,brightness:.98})
+   .webp({quality:81,effort:5}).toFile(mobileDest);
+ console.log('TEAM_PHOTO_RESPONSIVE '+JSON.stringify({dest:mobileDest,bytes:fs.statSync(mobileDest).size}));
  const preview=await sharp(dest).resize({width:550}).jpeg({quality:74}).toBuffer();
  emitImage('team-deadpool-2025',preview);
  console.log('TEAM_PHOTOGRAPH '+JSON.stringify({dest,bytes:fs.statSync(dest).size,
