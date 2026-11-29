@@ -633,3 +633,34 @@ footer .footer-links a{font:700 11px/1.4 var(--m-code);letter-spacing:0}
     animation:none!important;transition:none!important;transform:none!important
   }
 }
+
+
+/* Screenshot iteration 02: prevent long issue names and editorial type from
+   widening the mobile layout; retain original grid rather than clipping. */
+@media(max-width:780px){
+  .topbar{padding-inline:16px;gap:8px}
+  .brand{min-width:0;flex-shrink:1;gap:7px}
+  .brand-copy strong{font-size:19px}
+  .v3-header-actions{margin-left:auto;flex-shrink:0;gap:5px}
+  .v3-search-trigger{padding:9px 7px;min-width:0;letter-spacing:0}
+  .exp-process-layout{grid-template-columns:minmax(0,1fr)}
+  .exp-process-title,.exp-process-chapters{min-width:0}
+  .exp-process-title h2{font-size:clamp(67px,15.2vw,104px)}
+  .exp-feature--deadpool .exp-feature-copy h3{font-size:clamp(44px,14.3vw,82px)}
+  .exp-feature--ricochet .exp-feature-copy h3{font-size:clamp(53px,14.8vw,95px)}
+}
+@media(max-width:480px){
+  .brand-mark{display:none}
+  .brand-copy strong{font-size:18px}
+  .v3-search-trigger kbd{display:none}
+  .exp-process-title h2{font-size:clamp(59px,15.2vw,75px)}
+  .exp-feature--deadpool .exp-feature-copy h3{font-size:clamp(44px,14.25vw,68px)}
+}
+@media(max-width:350px){
+  .brand-copy strong{font-size:16px}
+  .topbar{padding-inline:13px;gap:5px}
+  .v3-search-trigger{font-size:9px;padding:8px 3px}
+  .exp-process-title h2{font-size:56px}
+  .exp-feature--deadpool .exp-feature-copy h3{font-size:44px}
+  .exp-feature--ricochet .exp-feature-copy h3{font-size:50px}
+}
