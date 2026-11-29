@@ -31,7 +31,8 @@ const LIMIT_MS=500;
        robotTarget:document.querySelector('.exp-hero-ctas [data-page]')?.dataset.page,
        aceOnlyInSignoff:document.querySelectorAll('.exp-signoff-ace [data-welcome-asset="designAce"]').length===1,
        noStudioLink:!document.querySelector('a[href*="ace-studio"]'),
-       over:document.documentElement.scrollWidth-innerWidth
+       over:document.documentElement.scrollWidth-innerWidth,
+       overflowElements:[...document.querySelectorAll('body *')].map(e=>({e,r:e.getBoundingClientRect()})).filter(x=>x.r.right>innerWidth+3||x.r.left< -3).slice(0,16).map(x=>({tag:x.e.tagName,cls:String(x.e.className).slice(0,95),text:x.e.textContent?.slice(0,30),right:Math.round(x.r.right),left:Math.round(x.r.left),width:Math.round(x.r.width)}))
      };
    });
    console.log('MONOGRAPH_FIRST_USEFUL_FRAME '+JSON.stringify({name,usefulMs,targetMs:LIMIT_MS,state}));
