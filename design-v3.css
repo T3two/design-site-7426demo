@@ -500,3 +500,30 @@ article .workbench-jump:hover{background:#f3ece9}
  .welcome-scene:focus-visible .welcome-art--ace.ace3d-ready{transform:none}
  .v3-project-image img,.v3-project-arrow,.welcome-option,.v3-topnav a::after{transition:none}
 }
+
+
+/* Final visual review: let real robot geometry lead before explanation. */
+.v3-robot-page .ricochet-hero{margin-top:40px;margin-bottom:0}
+.v3-robot-page .ricochet-facts{margin:0 0 35px}
+.v3-robot-page .ricochet-facts + p{
+  max-width:900px;margin:34px 0 9px;
+  font:800 11px/1.5 var(--v3-body);letter-spacing:.12em;
+  text-transform:uppercase;color:#a32632
+}
+.v3-robot-page .ricochet-facts + p + p{
+  max-width:880px;margin:8px 0 32px;
+  font:500 clamp(18px,1.8vw,23px)/1.55 var(--v3-body);
+  color:#4e4b49
+}
+.v3-robot-page .article-outline{margin:32px 0 0}
+.v3-robot-page .v3-narrative{margin-top:18px}
+.v3-learning-page #content>h1{display:none}
+.v3-learning-page .article-outline{margin-top:0}
+.v3-learning-page .v3-learning-heading h2{margin-top:28px}
+@media(max-width:780px){
+  .v3-robot-page .ricochet-hero{margin-top:25px}
+  .v3-robot-page .ricochet-facts{margin-bottom:22px}
+  .v3-robot-page .ricochet-facts + p{margin:28px 0 7px;font-size:10px}
+  .v3-robot-page .ricochet-facts + p + p{font-size:17px}
+  .v3-robot-page .article-outline{margin:25px 0 0}
+}
