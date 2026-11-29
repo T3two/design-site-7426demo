@@ -768,3 +768,6 @@ body[data-v3-page="robot-2025"] .ricochet-hero img{
 body[data-v3-page="robot-2025"] .ricochet-hero figcaption{
   background:#e9e6df;color:#504b48;border-color:#d4cec8
 }
+
+/* Workbench sidebar hint fell just below WCAG AA at 4.47:1. */
+.robot-theater .theater-side-title p{color:#605955}
