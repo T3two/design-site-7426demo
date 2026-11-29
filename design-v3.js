@@ -266,6 +266,90 @@
       col.append(mark,t);illustration.append(col);
     }
     section.insertAdjacentElement('afterend',illustration);
+    makeLearningLab(illustration);
+  }
+  function makeLearningLab(after){
+    if(document.querySelector('.v3-learning-lab'))return;
+    const lessons=[
+      {
+        step:'PACKAGING / HOPPER',
+        question:'You need more FUEL capacity, but your robot must still pass below the trench. Which design choice addresses both?',
+        options:['A permanently taller storage box','A hopper that extends horizontally when needed'],
+        correct:1,
+        note:'The 2026 RICOCHET binder (p. 7) describes the horizontal extension as the compromise between capacity and trench clearance.'
+      },{
+        step:'SYSTEM INTEGRATION / WIRING',
+        question:'The drivetrain rails must also accommodate electrical wiring. What does the documented frame design include?',
+        options:['Through-cutouts in the inner rails','No allowance for wire routing'],
+        correct:0,
+        note:'RICOCHET uses 2 × 1 × 1/8-inch aluminum inner rails with wiring cutouts (binder p. 5). This is a real integration requirement.'
+      },{
+        step:'EVIDENCE / DOCUMENTATION',
+        question:'The binder shows three early climber concepts. Which statement is supported by the design record?',
+        options:['Three concepts were developed in CAD but not fabricated','Three physical climber prototypes were experimentally tested'],
+        correct:0,
+        note:'The team explicitly says the earlier climber concepts were not fabricated (binder p. 16). Good documentation distinguishes a concept from a tested result.'
+      }
+    ];
+    const root=document.createElement('section');
+    root.className='v3-learning-lab';
+    root.setAttribute('aria-labelledby','v3LabHeading');
+    root.innerHTML='<div class="v3-lab-meta"><span>DESIGN DECISIONS / FIELD NOTES</span><span class="v3-lab-count">01 / 03</span></div>'+
+      '<div class="v3-lab-body"><div class="v3-lab-left">'+
+      '<span class="v3-lab-kicker">INTERACTIVE CASE STUDY</span>'+
+      '<h2 id="v3LabHeading">THINK LIKE A DESIGNER.</h2>'+
+      '<p>Every mechanism is a tradeoff. Work through three real decisions from RICOCHET’s technical binder.</p>'+
+      '<a href="?page=robot-2026" data-v3-page="robot-2026">READ THE FULL RICOCHET BINDER NOTES ↗</a>'+
+      '</div><div class="v3-lab-right"><span class="v3-lab-step"></span>'+
+      '<h3 class="v3-lab-question"></h3><div class="v3-lab-options"></div>'+
+      '<div class="v3-lab-feedback" aria-live="polite" hidden></div>'+
+      '<button class="v3-lab-next" type="button" hidden>CONTINUE TO NEXT DECISION　→</button>'+
+      '</div></div><div class="v3-lab-progress"><span></span></div>';
+    after.insertAdjacentElement('afterend',root);
+    let current=0,answered=false;
+    const count=root.querySelector('.v3-lab-count'),
+      step=root.querySelector('.v3-lab-step'),
+      question=root.querySelector('.v3-lab-question'),
+      options=root.querySelector('.v3-lab-options'),
+      feedback=root.querySelector('.v3-lab-feedback'),
+      next=root.querySelector('.v3-lab-next'),
+      progress=root.querySelector('.v3-lab-progress span');
+    function paint(){
+      answered=false;
+      const lesson=lessons[current];
+      count.textContent=String(current+1).padStart(2,'0')+' / 03';
+      step.textContent='0'+(current+1)+'　'+lesson.step;
+      question.textContent=lesson.question;
+      feedback.hidden=true;feedback.textContent='';
+      next.hidden=true;
+      options.replaceChildren();
+      lesson.options.forEach((name,idx)=>{
+        const b=document.createElement('button');
+        b.type='button';b.className='v3-lab-option';
+        b.innerHTML='<span>'+String(idx+1).padStart(2,'0')+'</span><strong></strong><i aria-hidden="true">↗</i>';
+        b.querySelector('strong').textContent=name;
+        b.addEventListener('click',()=>{
+          if(answered)return;
+          answered=true;
+          const correct=idx===lesson.correct;
+          b.classList.add(correct?'is-correct':'is-incorrect');
+          options.querySelectorAll('button').forEach(x=>x.disabled=true);
+          feedback.textContent=(correct?'SUPPORTED BY THE BINDER. ':'REVISIT THE EVIDENCE. ')+lesson.note;
+          feedback.hidden=false;next.hidden=false;
+          next.textContent=current===lessons.length-1?'RESTART THE EXERCISE　↻':
+            'CONTINUE TO NEXT DECISION　→';
+          progress.style.width=((current+1)/lessons.length*100)+'%';
+          root.dataset.answered=String(current+1);
+        });
+        options.append(b);
+      });
+      progress.style.width=((current)/lessons.length*100)+'%';
+    }
+    next.addEventListener('click',()=>{
+      current=(current+1)%lessons.length;paint();
+      question.scrollIntoView({block:'nearest',behavior:reduced.matches?'instant':'smooth'});
+    });
+    paint();
   }
   function enhance(){
     const page=pickPage(),article=$('#content');
