@@ -68,75 +68,116 @@
     </aside>
 
     <main>
-      <!-- Welcome artwork: exactly four future uploads (two Ace figures, two backgrounds).
-           Each slot stays intentionally unillustrated until assets/welcome/manifest.json is filled. -->
-      <section class="welcome-gateway" id="welcomeGateway" aria-labelledby="welcomeTitle">
-        <div class="v3-welcome-upper" aria-hidden="true"><span>INDEPENDENT ENGINEERING / STUDENT BUILT</span><span>EST. 2019 — LAS VEGAS, NV</span></div>
-        <div class="welcome-scenes">
-          <a class="welcome-scene welcome-scene--design" href="?page=design-teaching" data-page="design-teaching" aria-label="Enter Design Teaching">
-            <span class="welcome-scene-heading">Design <span>01 / 02</span></span>
-            <div class="welcome-art welcome-art--background" data-welcome-asset="designBackground" aria-hidden="true">
-              <span class="welcome-art-tag">DESIGN BACKGROUND <small>ARTWORK SLOT 01</small></span>
+      <!-- The digital engineering monograph. Team-authored CAD imagery only. -->
+      <section class="welcome-gateway exp-home" id="welcomeGateway" aria-labelledby="welcomeTitle">
+        <div class="exp-hero-grain" aria-hidden="true"></div>
+        <div class="exp-hero-topline"><span>PAIR OF DICE ROBOTICS</span><span>LAS VEGAS, NEVADA <i>/</i> FRC 7426</span></div>
+        <div class="exp-hero-body">
+          <div class="exp-hero-copy">
+            <p class="exp-index">DESIGN RECORD <span>№ 026</span> / SECTA</p>
+            <h1 id="welcomeTitle"><span>PAIR OF</span><span>DICE<span class="exp-period">.</span></span></h1>
+            <div class="exp-hero-byline">
+              <span class="exp-byline-stroke" aria-hidden="true"></span>
+              <p>Engineering is more than the finished assembly. Explore the real robots and the design decisions that shaped them.</p>
             </div>
-            <div class="welcome-art welcome-art--ace has-art ace3d-ready" data-welcome-asset="designAce" aria-hidden="true">
-              <img class="ace-3d-poster" src="assets/welcome/ace-pointing-poster.webp" alt="" width="614" height="740" fetchpriority="high" loading="eager" decoding="async">
+            <div class="exp-hero-ctas">
+              <a href="?page=robot-2026" data-page="robot-2026"><span>EXPLORE RICOCHET</span><span aria-hidden="true">↗</span></a>
+              <a href="#expWork" class="exp-text-link" data-exp-scroll><span>SEE THE WORK</span><span aria-hidden="true">↓</span></a>
             </div>
-            <span class="welcome-scene-caption">THE PROCESS <small>DESIGN / LEARN / ITERATE</small></span>
-          </a>
-          <a class="welcome-scene welcome-scene--robot" href="?page=robot-archive" data-page="robot-archive" aria-label="Enter Robot Archive">
-            <span class="welcome-scene-heading">Robots <span>02 / 02</span></span>
-            <div class="welcome-art welcome-art--background" data-welcome-asset="robotBackground" aria-hidden="true">
-              <span class="welcome-art-tag">ROBOT BACKGROUND <small>ARTWORK SLOT 03</small></span>
-            </div>
-            <div class="welcome-art welcome-art--ace has-art ace3d-ready" data-welcome-asset="robotAce" aria-hidden="true">
-              <img class="ace-3d-poster" src="assets/welcome/ace-seated-poster.webp" alt="" width="490" height="740" fetchpriority="high" loading="eager" decoding="async">
-            </div>
-            <span class="welcome-scene-caption">THE MACHINES <small>RICOCHET / DEADPOOL</small></span>
-          </a>
-        </div>
-        <div class="welcome-center">
-          <span class="welcome-eyebrow">PAIR OF DICE / TEAM 7426</span>
-          <span class="v3-hero-index">AN OPEN ENGINEERING NOTEBOOK　—　VOL. 26</span>
-          <h1 id="welcomeTitle">PAIR OF DICE <strong>7426</strong></h1>
-          <p class="v3-hero-statement">Built to be <em>understood.</em></p>
-          <p class="welcome-hello">The machines, the mistakes, and the reasoning behind both.</p>
-          <div class="welcome-options" aria-label="Explore the website">
-            <a class="welcome-option" href="?page=design-teaching" data-page="design-teaching"><span class="welcome-option-number">01</span><span class="welcome-option-copy"><strong>DESIGN TEACHING</strong><small>Learn how we engineer</small></span><span class="welcome-option-arrow" aria-hidden="true">↗</span></a>
-            <a class="welcome-option" href="?page=robot-archive" data-page="robot-archive"><span class="welcome-option-number">02</span><span class="welcome-option-copy"><strong>ROBOT ARCHIVE</strong><small>Explore the real CAD</small></span><span class="welcome-option-arrow" aria-hidden="true">↗</span></a>
           </div>
-          
+          <figure class="exp-hero-visual">
+            <span class="exp-object-outline" aria-hidden="true"></span>
+            <img src="assets/document-image-2.png" width="1152" height="1152"
+              alt="RICOCHET, the original 2026 Pair of Dice competition robot CAD assembly"
+              fetchpriority="high" decoding="async" loading="eager">
+            <figcaption><span>01 / RICOCHET</span><span>2026 REBUILT — CAD ASSEMBLY</span></figcaption>
+          </figure>
         </div>
-        <div class="v3-welcome-lower" aria-hidden="true"><span>01 — EXPLORE THE WORK</span><span>SCROLL TO DISCOVER <span>↓</span></span><span>SECTA / FIRST ROBOTICS</span></div>
+        <div class="exp-hero-bottom">
+          <span>ENGINEERING / CAD / PROCESS</span>
+          <span>DOCUMENTED, NOT DECORATED.</span>
+          <a href="#expWork" data-exp-scroll aria-label="Scroll to selected robots">SCROLL TO EXPLORE <span aria-hidden="true">↓</span></a>
+        </div>
       </section>
-      <section class="v3-featured" id="v3Featured" aria-label="Featured robotics engineering projects">
-        <div class="v3-section-intro" data-v3-reveal>
-          <div class="v3-section-meta"><span>SELECTED MACHINES</span><span>THE DOCUMENTED YEARS　/　2025—2026</span></div>
-          <div class="v3-section-heading"><h2>THE WORK<br><em>SPEAKS.</em></h2><p>Real machines. Real CAD. Two seasons of decisions worth documenting.</p></div>
+
+      <section class="exp-showcase" id="expWork" aria-labelledby="expWorkTitle">
+        <div class="exp-section-kicker"><span>THE ROBOT INDEX</span><span>ISSUES / 2025—2026</span></div>
+        <div class="exp-work-intro">
+          <h2 id="expWorkTitle">THE WORK,<br><em>IN DETAIL.</em></h2>
+          <p>Two machines. Two different challenges. Original CAD and the documentation behind them.</p>
         </div>
-        <div class="v3-featured-grid">
-          <a class="v3-project-card v3-project-ricochet" href="?page=robot-2026" data-v3-page="robot-2026" data-v3-reveal>
-            <div class="v3-project-image">
-              <div class="v3-project-corner">01 / FLAGSHIP SYSTEM</div>
-              <img src="assets/document-image-2.png" alt="Pair of Dice RICOCHET 2026 CAD assembly" loading="lazy" decoding="async" width="1152" height="1152">
-              <span class="v3-project-year">2026</span>
+
+        <article class="exp-feature exp-feature--ricochet" aria-labelledby="expRicochetTitle">
+          <div class="exp-feature-number" aria-hidden="true">01 <span>/ 02</span></div>
+          <div class="exp-feature-copy">
+            <div class="exp-feature-overline">2026 <span>—</span> REBUILT</div>
+            <h3 id="expRicochetTitle">RICOCHET<span>.</span></h3>
+            <p>A compact machine with a full-width intake, extending hopper and independently aimed shooter.</p>
+            <div class="exp-feature-data" aria-label="RICOCHET specifications">
+              <div><span>CHASSIS</span><strong>27 × 27 IN</strong></div>
+              <div><span>TURRET RANGE</span><strong>370°</strong></div>
+              <div><span>SHOOTER HOOD</span><strong>40.125°</strong></div>
             </div>
-            <div class="v3-project-info"><div><span>REBUILT / COMPETITION ROBOT</span><h3>RICOCHET</h3><p>370° turret. 40.125° fixed hood. A system built around moving and scoring.</p></div><span class="v3-project-arrow" aria-hidden="true">↗</span></div>
-          </a>
-          <a class="v3-project-card v3-project-deadpool" href="?page=robot-2025" data-v3-page="robot-2025" data-v3-reveal>
-            <div class="v3-project-image">
-              <div class="v3-project-corner">02 / THE PREVIOUS GENERATION</div>
-              <img src="models/preview/posters/2025.jpg" alt="Pair of Dice DEADPOOL 2025 CAD assembly" loading="lazy" decoding="async" width="800" height="600">
-              <span class="v3-project-year">2025</span>
+            <a href="?page=robot-2026" data-v3-page="robot-2026" class="exp-feature-link"><span>VIEW THE ENGINEERING RECORD</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="exp-feature-visual">
+            <img src="assets/document-image-2.png" loading="lazy" decoding="async" width="1152" height="1152"
+              alt="Detailed CAD of RICOCHET's red 2026 chassis, integrated intake and shooter">
+            <span class="exp-figure-number">7426 <i>/</i> 2026</span>
+          </div>
+        </article>
+
+        <article class="exp-feature exp-feature--deadpool" aria-labelledby="expDeadpoolTitle">
+          <div class="exp-feature-number" aria-hidden="true">02 <span>/ 02</span></div>
+          <div class="exp-feature-copy">
+            <div class="exp-feature-overline">2025 <span>—</span> REEFSCAPE</div>
+            <h3 id="expDeadpoolTitle">DEADPOOL<span>.</span></h3>
+            <p>Three elevator stages, a carriage wrist and a combined CORAL/ALGAE claw. Designed around vertical reach.</p>
+            <div class="exp-feature-data" aria-label="DEADPOOL specifications">
+              <div><span>CHASSIS</span><strong>28 × 28 IN</strong></div>
+              <div><span>ELEVATOR</span><strong>3 STAGES</strong></div>
+              <div><span>WRIST DRIVE</span><strong>48:1</strong></div>
             </div>
-            <div class="v3-project-info"><div><span>REEFSCAPE / COMPETITION ROBOT</span><h3>DEADPOOL</h3><p>Three-stage elevator. Combined CORAL and ALGAE claw. Designed to reach higher.</p></div><span class="v3-project-arrow" aria-hidden="true">↗</span></div>
-          </a>
+            <a href="?page=robot-2025" data-v3-page="robot-2025" class="exp-feature-link"><span>VIEW THE ENGINEERING RECORD</span><span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="exp-feature-visual">
+            <img src="models/preview/posters/2025.jpg" loading="lazy" decoding="async" width="585" height="570"
+              alt="Original 2025 DEADPOOL CAD model showing the elevator, claw and orange chassis">
+            <span class="exp-figure-number">7426 <i>/</i> 2025</span>
+          </div>
+        </article>
+      </section>
+
+      <section class="exp-process" aria-labelledby="expProcessTitle">
+        <div class="exp-process-header"><span>FROM THE ENGINEERING NOTEBOOK</span><span>METHOD / 001</span></div>
+        <div class="exp-process-layout">
+          <div class="exp-process-title">
+            <h2 id="expProcessTitle">THE<br>PROCESS<br>IS THE<br><em>POINT.</em></h2>
+            <p>The finished robot only tells part of the story. The rest lives in the decisions we documented.</p>
+          </div>
+          <div class="exp-process-chapters">
+            <a href="?page=design-philosophy" data-v3-page="design-philosophy"><span>01</span><strong>DEFINE THE PROBLEM.</strong><small>Constraints before components</small><i aria-hidden="true">↗</i></a>
+            <a href="?page=cad-featurescript" data-v3-page="cad-featurescript"><span>02</span><strong>MAKE IT IN CAD.</strong><small>Geometry, assemblies and iteration</small><i aria-hidden="true">↗</i></a>
+            <a href="?page=design-teaching" data-v3-page="design-teaching"><span>03</span><strong>TEST THE REASONING.</strong><small>Design decisions from our binders</small><i aria-hidden="true">↗</i></a>
+            <a href="?page=robot-archive" data-v3-page="robot-archive"><span>04</span><strong>KEEP THE RECORD.</strong><small>Competition robots, documented</small><i aria-hidden="true">↗</i></a>
+          </div>
         </div>
-        <div class="v3-principles" data-v3-reveal>
-          <div><span>OUR APPROACH / 01</span><strong>DESIGN.</strong><p>Identify the problem before drawing the part.</p></div>
-          <div><span>OUR APPROACH / 02</span><strong>PROTOTYPE.</strong><p>Test the mechanism, then question the first answer.</p></div>
-          <div><span>OUR APPROACH / 03</span><strong>DOCUMENT.</strong><p>Leave the reasoning for the next team member.</p></div>
+      </section>
+
+      <section class="exp-signoff" aria-labelledby="expSignoffTitle">
+        <div class="exp-signoff-copy">
+          <span class="exp-signoff-label">A TEAM. NOT JUST A MACHINE.</span>
+          <h2 id="expSignoffTitle">MADE BY<br>PAIR OF DICE.</h2>
+          <p>FRC Team 7426 / Southeast Career Technical Academy / Las Vegas, Nevada.</p>
+          <a href="https://pairofdice.vegas/" target="_blank" rel="noopener noreferrer">MEET THE TEAM <span aria-hidden="true">↗</span></a>
         </div>
-        <div class="v3-featured-tail"><span>NOT JUST WHAT WE BUILT. WHY.</span><a href="?page=design-teaching" data-v3-page="design-teaching">INSIDE THE DESIGN PROCESS <span aria-hidden="true">↗</span></a></div>
+        <div class="exp-signoff-ace">
+          <span class="exp-ace-caption">ACE / TEAM MASCOT</span>
+          <div class="welcome-art welcome-art--ace has-art ace3d-ready" data-welcome-asset="designAce" aria-hidden="true">
+            <img class="ace-3d-poster" src="assets/welcome/ace-pointing-poster.webp" alt=""
+              width="614" height="740" loading="lazy" decoding="async">
+          </div>
+        </div>
       </section>
       <section class="page-intro" id="pageIntro">
         <div class="eyebrow" id="pageEyebrow">PAIR OF DICE ROBOTICS · DESIGN RESOURCES</div>
