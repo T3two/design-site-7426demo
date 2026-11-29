@@ -29,9 +29,9 @@ const {chromium}=require('playwright');
       throw Error('Public robot listings not curated');
     if(data.robots.some(x=>x.binderPdf))throw Error('Archive contains broken binder PDF link');
     await page.goto('http://127.0.0.1:8765/?page=robot-2025',{waitUntil:'domcontentloaded',timeout:30000});
-    await page.locator('article').first().waitFor({timeout:30000});
-    await page.waitForFunction(()=>document.querySelector('article')?.innerText.includes('Three-stage elevator'),null,{timeout:30000});
-    const deadpool=await page.locator('article').first().innerText();
+    await page.locator('#content').first().waitFor({timeout:30000});
+    await page.waitForFunction(()=>document.querySelector('#content')?.innerText.includes('Three-stage elevator'),null,{timeout:30000});
+    const deadpool=await page.locator('#content').first().innerText();
     for(const phrase of ['28 × 28-inch','SDS MK4i','24:1','48:1','NEO 550','2:1','20:1','25:1','Deadpool']){
       if(!deadpool.toLowerCase().includes(phrase.toLowerCase()))
         throw Error('2025 binder spec missing from DEADPOOL page: '+phrase);
@@ -42,8 +42,8 @@ const {chromium}=require('playwright');
     // the 95% target must never be shown as a achieved performance result.
     await page.goto('http://127.0.0.1:8765/?page=robot-2026',{waitUntil:'domcontentloaded',timeout:30000});
     await page.waitForFunction(()=>
-      document.querySelector('article')?.innerText.includes('40.125'),null,{timeout:30000});
-    const ricochet=await page.locator('article').first().innerText();
+      document.querySelector('#content')?.innerText.includes('40.125'),null,{timeout:30000});
+    const ricochet=await page.locator('#content').first().innerText();
     for(const phrase of [
       'SDS MK5N','27 × 27','Kraken X44','1.5-inch','7075','SRPP',
       'five guiding belts','9:1','370-degree','three Limelights',
