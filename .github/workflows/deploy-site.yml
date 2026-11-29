@@ -5,7 +5,6 @@ on:
     branches: [main]
     paths:
       - 'index.html'
-      - 'ace-studio.html'
       - 'assets/welcome/**'
       - 'robot-explorer.js'
       - 'robot-workbench-2.js'
@@ -43,7 +42,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp index.html styles.css design-v3.css design-v3.js builder.html ace-studio.html robot-explorer.js robot-workbench-2.js _site/
+          cp index.html styles.css design-v3.css design-v3.js builder.html robot-explorer.js robot-workbench-2.js _site/
           cp .nojekyll _site/
           for file in site.json navigation.json robots.json sponsors.json settings.json; do
             if [ -f "$file" ]; then cp "$file" _site/; fi
@@ -59,6 +58,7 @@ jobs:
           test -f _site/design-v3.css
           test -f _site/design-v3.js
           test -f _site/assets/site-icon.svg
+          test ! -f _site/ace-studio.html
           grep -q 'design-v3.css' _site/index.html
           grep -q 'design-v3.js' _site/index.html
       - name: Configure Pages
