@@ -157,8 +157,16 @@ async function main(){
    await ready(page,'?page=robot-2026');
    assert((await page.locator('.robot-theater').count())===1,name+' CAD workbench missing');
    const overflow2=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
-   assert(overflow2<=3,name+' robot article overflow '+overflow2);
+   if(overflow2>3) {
+     const offenders=await page.evaluate(()=>[...document.querySelectorAll('body *')].map(el=>({el,r:el.getBoundingClientRect()}))
+       .filter(x=>x.r.right>innerWidth+3||x.r.left<-3)
+       .slice(0,30).map(x=>({tag:x.el.tagName,cls:String(x.el.className).slice(0,100),
+         text:x.el.textContent?.trim().slice(0,34),right:Math.round(x.r.right),
+         left:Math.round(x.r.left),width:Math.round(x.r.width)})));
+     console.log('RECON_MOBILE_OFFENDERS '+JSON.stringify({name,overflow2,offenders}));
+   }
    if(name==='mobile-390')await shot(page,name+'-binder');
+   assert(overflow2<=3,name+' robot article overflow '+overflow2);
    check();
    record(name,{overflow:measures.overflow,binderOverflow:overflow2});
    await page.close();
