@@ -230,6 +230,120 @@
     if(narrative)after.insertAdjacentElement('afterend',narrative);
     article.dataset.v3Arranged='yes';
   }
+  function makeEvolution(article,page){
+    if(article.querySelector('.v3-evolution'))return;
+    const chapters={
+      'robot-2026':[
+        {
+          title:'Shooter geometry',system:'shooter',reference:'2026 binder / pp. 10, 15, 18',
+          before:['Earlier direction','3-inch brass wheel, adjustable hood, and pulleys.',
+            'The team explored compression and adjustable geometry while refining the scoring package.'],
+          after:['Final documented direction','4-inch, 8 lb brass flywheel; fixed 40.125° hood; direct wheel coupling.',
+            'Packaging and repeatability led to the fixed-angle architecture. Later 1-inch aluminum backrollers addressed backspin after Arizona.']
+        },
+        {
+          title:'Intake reliability',system:'intake',reference:'2026 binder / pp. 6, 17',
+          before:['Earlier geometry','Live-axle intake with evolving roller compression and motor position.',
+            'The design record notes that bearings fell out and FUEL could become trapped near the roller.'],
+          after:['Revised assembly','Dead axle, stabilizing kick plate, backing plate, revised compression and X60 drive.',
+            'The team also added bearings to decrease friction where the intake and hopper interact.']
+        },
+        {
+          title:'Climber packaging',system:'climber',reference:'2026 binder / pp. 11, 16',
+          before:['CAD studies, not fabricated','Three early climb concepts were brainstormed in CAD.',
+            'The binder explicitly states these were never fabricated or physically tested.'],
+          after:['Final direction','Three-stage telescoping climber with 30-inch maximum extension and Kraken X60 at 45:1.',
+            'The selection emphasized compact packaging, limited resources, and simpler programming.']
+        }
+      ],
+      'robot-2025':[
+        {
+          title:'Elevator strategy',system:'elevator',reference:'2025 binder / pp. 3, 9',
+          before:['First design direction','Two-stage elevator concept for the trough through L3 and ground ALGAE pickup.',
+            'The initial geometry matched the team’s narrower early scoring strategy.'],
+          after:['Final direction','Three-stage elevator, approximately 41 to 90 inches, two Krakens at 24:1.',
+            'The expanded mechanism enabled the team to pursue L4 and the Barge.']
+        },
+        {
+          title:'Floor ALGAE intake',system:'claw',reference:'2025 binder / p. 11',
+          before:['Experimental concept','A separate floor ALGAE intake was developed and prototyped.',
+            'The team liked the simplicity but reconsidered the mechanism as constraints evolved.'],
+          after:['Final integration','The floor intake was removed from the competition robot.',
+            'Weight restrictions and strategy priorities favored the other critical subsystems.']
+        },
+        {
+          title:'Climber alignment',system:'climber',reference:'2025 binder / pp. 6, 10',
+          before:['Initial inspiration','A Ri3D RustHOUNDS-inspired deep-cage climber concept.',
+            'The team found that its own robot’s center of gravity and packaging differed.'],
+          after:['Revised direction','Guides brought the cage inward around the elevator and claw.',
+            'The team adjusted the approach to obtain the needed position and climb clearance.']
+        }
+      ]
+    };
+    const data=chapters[page];if(!data)return;
+    const section=document.createElement('section');
+    section.className='v3-evolution';
+    section.setAttribute('aria-label','Documented robot design comparisons');
+    section.innerHTML='<div class="v3-evolution-header"><span class="v3-evolution-eyebrow">ENGINEERING REVISION / TECHNICAL BINDER</span>'+
+      '<div class="v3-evolution-title"><h2>DESIGN IS A SERIES<br>OF <em>DECISIONS.</em></h2>'+
+      '<p>Compare the constraints and revisions in the team’s own documentation. These are written design records, not fabricated historical 3D models.</p></div></div>'+
+      '<div class="v3-evolution-tabs" role="tablist" aria-label="Subsystem design comparisons"></div>'+
+      '<div class="v3-evolution-pair" role="tabpanel" tabindex="0">'+
+      '<div class="v3-evolution-before"><span>01 / EARLIER DIRECTION</span><h3></h3><strong></strong><p></p></div>'+
+      '<div class="v3-evolution-after"><span>02 / DOCUMENTED REVISION</span><h3></h3><strong></strong><p></p></div>'+
+      '</div><div class="v3-evolution-bottom"><span class="v3-evolution-source"></span>'+
+      '<a href="#robot-explorer" class="v3-evolution-explore">INSPECT THE CURRENT CAD　↗</a></div>';
+    const tabs=section.querySelector('.v3-evolution-tabs');
+    const before=section.querySelector('.v3-evolution-before');
+    const after=section.querySelector('.v3-evolution-after');
+    const source=section.querySelector('.v3-evolution-source');
+    const view=section.querySelector('.v3-evolution-explore');
+    const panel=section.querySelector('.v3-evolution-pair');
+    const buttons=[];
+    let selected=0;
+    function activate(i){
+      selected=i;const change=data[i];
+      buttons.forEach((button,j)=>{
+        button.setAttribute('aria-selected',String(i===j));
+        button.tabIndex=i===j?0:-1;
+      });
+      for(const [element,arr] of [[before,change.before],[after,change.after]]){
+        element.querySelector('h3').textContent=arr[0];
+        element.querySelector('strong').textContent=arr[1];
+        element.querySelector('p').textContent=arr[2];
+      }
+      source.textContent=change.reference;
+      panel.setAttribute('aria-labelledby',buttons[i].id);
+      view.dataset.v3Focus=change.system;
+    }
+    data.forEach((item,i)=>{
+      const button=document.createElement('button');button.type='button';
+      button.id='v3-evolution-'+page+'-'+i;
+      button.className='v3-evolution-tab';button.setAttribute('role','tab');
+      button.textContent=String(i+1).padStart(2,'0')+'　'+item.title;
+      button.addEventListener('click',()=>activate(i));
+      button.addEventListener('keydown',event=>{
+        if(event.key==='ArrowRight'||event.key==='ArrowLeft'||event.key==='Home'||event.key==='End'){
+          event.preventDefault();
+          const next=event.key==='Home'?0:event.key==='End'?buttons.length-1:
+            (selected+(event.key==='ArrowRight'?1:-1)+buttons.length)%buttons.length;
+          activate(next);buttons[next].focus();
+        }
+      });
+      buttons.push(button);tabs.append(button);
+    });
+    section.querySelector('.v3-evolution-explore').addEventListener('click',event=>{
+      event.preventDefault();
+      const jump=article.querySelector('[data-explore-system="'+view.dataset.v3Focus+'"]');
+      if(jump)jump.click();
+      else article.querySelector('.robot-theater, .robot-explorer-slot')?.
+        scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
+    });
+    const narrative=article.querySelector('.v3-narrative');
+    if(narrative)narrative.insertAdjacentElement('afterend',section);
+    else article.querySelector('.ricochet-facts')?.insertAdjacentElement('afterend',section);
+    activate(0);
+  }
   function makeLearning(article){
     if(article.querySelector('.v3-learning-paths'))return;
     const intro=article.querySelector('p');if(!intro)return;
@@ -359,7 +473,7 @@
     $$('.v3-topnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.v3Page===page?'page':'false'));
     if(page==='robot-2025'||page==='robot-2026'){
       if(article?.querySelector('.ricochet-facts')){
-        makeIssue(article,page);makeNarrative(article,page);arrangeRobotArticle(article);
+        makeIssue(article,page);makeNarrative(article,page);arrangeRobotArticle(article);makeEvolution(article,page);
       }
     }
     if(page==='design-teaching'&&article?.querySelector('h1'))makeLearning(article);
