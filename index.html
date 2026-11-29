@@ -32,7 +32,15 @@
     .exp-hero-visual img,.exp-feature-visual img{max-width:100%;height:auto}
     .exp-home{overflow:hidden}
   </style>
-  <link rel="stylesheet" href="styles.css?v=workbench-2-20261113-2">
+  <link rel="stylesheet" href="site-core.css?v=monograph-core-1">
+  <link id="engineeringStyles" rel="stylesheet" href="engineering.css?v=monograph-cad-1"
+        media="print" onload="this.media='all'">
+  <script>
+    // The CAD viewer's 56 KB CSS is render-blocking only on direct engineering
+    // URLs; the homepage can display the real robot before this secondary CSS.
+    if (!document.documentElement.classList.contains('initial-home'))
+      document.getElementById('engineeringStyles').media='all';
+  </script>
   <link rel="stylesheet" href="reconstruction.css?v=monograph-20261129-01">
   <link rel="preload" as="image" href="assets/robots/ricochet-1600.webp"
     imagesrcset="assets/robots/ricochet-800.webp 800w, assets/robots/ricochet-1600.webp 1600w, assets/robots/ricochet-2048.webp 2048w"
