@@ -202,11 +202,10 @@
     });
   }
   function arrangeRobotArticle(article){
-    if(article.dataset.v3Arranged==='yes')return;
     const heading=article.querySelector(':scope > h1');
     const hero=article.querySelector(':scope > .ricochet-hero');
     const facts=article.querySelector(':scope > .ricochet-facts');
-    if(!heading||!hero||!facts)return;
+    if(!heading||!hero||!facts||heading.nextElementSibling===hero)return;
     const beforeHero=[];
     let cursor=heading.nextElementSibling;
     while(cursor&&cursor!==hero){
