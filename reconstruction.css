@@ -664,3 +664,25 @@ footer .footer-links a{font:700 11px/1.4 var(--m-code);letter-spacing:0}
   .exp-feature--deadpool .exp-feature-copy h3{font-size:44px}
   .exp-feature--ricochet .exp-feature-copy h3{font-size:50px}
 }
+
+
+/* The engineering binder contains genuine source tables wider than 320px.
+   Scroll the table inside the reading measure; never let it widen the page. */
+.engineering-table-scroll{
+  display:block;max-width:100%;width:100%;overflow-x:auto;overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;scrollbar-width:thin;
+  border:1px solid #c6cac1;margin:24px 0
+}
+.engineering-table-scroll table{
+  display:table!important;margin:0!important;min-width:570px;width:100%;
+  max-width:none!important;table-layout:auto
+}
+.engineering-table-scroll:focus-visible{outline:2px solid var(--m-red);outline-offset:2px}
+@media(max-width:780px){
+  .v3-robot-page .article-outline .outline-links{
+    min-width:0;max-width:100%;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap
+  }
+  .v3-robot-page .article-outline .outline-links a{white-space:nowrap;flex-shrink:0}
+  .robot-theater .theater-side{min-width:0;max-width:100%}
+  .robot-theater .theater-nav{max-width:100%;overflow-x:auto}
+}
