@@ -4,6 +4,10 @@ on:
     branches: [rebuild/awwwards-editorial-20261129, main]
     paths:
       - 'reconstruction.css'
+      - 'site-core.css'
+      - 'engineering.css'
+      - 'site-app.js'
+      - 'assets/robots/*.webp'
       - 'index.html'
       - 'tests/reconstruction-performance.cjs'
       - '.github/workflows/reconstruction-performance.yml'
