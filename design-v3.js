@@ -201,6 +201,36 @@
         scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'start'});
     });
   }
+  function arrangeRobotArticle(article){
+    if(article.dataset.v3Arranged==='yes')return;
+    const heading=article.querySelector(':scope > h1');
+    const hero=article.querySelector(':scope > .ricochet-hero');
+    const facts=article.querySelector(':scope > .ricochet-facts');
+    if(!heading||!hero||!facts)return;
+    const beforeHero=[];
+    let cursor=heading.nextElementSibling;
+    while(cursor&&cursor!==hero){
+      if(cursor.tagName==='P')beforeHero.push(cursor);
+      cursor=cursor.nextElementSibling;
+    }
+    // Introduce the actual machine before the chapter navigation and binder
+    // narrative. This uses the team's existing real CAD imagery, not stock art.
+    heading.insertAdjacentElement('afterend',hero);
+    hero.insertAdjacentElement('afterend',facts);
+    let after=facts;
+    for(const paragraph of beforeHero){
+      after.insertAdjacentElement('afterend',paragraph);
+      after=paragraph;
+    }
+    const outline=article.querySelector(':scope > .article-outline');
+    if(outline){
+      after.insertAdjacentElement('afterend',outline);
+      after=outline;
+    }
+    const narrative=article.querySelector(':scope > .v3-narrative');
+    if(narrative)after.insertAdjacentElement('afterend',narrative);
+    article.dataset.v3Arranged='yes';
+  }
   function makeLearning(article){
     if(article.querySelector('.v3-learning-paths'))return;
     const intro=article.querySelector('p');if(!intro)return;
@@ -246,7 +276,7 @@
     $$('.v3-topnav a').forEach(a=>a.setAttribute('aria-current',a.dataset.v3Page===page?'page':'false'));
     if(page==='robot-2025'||page==='robot-2026'){
       if(article?.querySelector('.ricochet-facts')){
-        makeIssue(article,page);makeNarrative(article,page);
+        makeIssue(article,page);makeNarrative(article,page);arrangeRobotArticle(article);
       }
     }
     if(page==='design-teaching'&&article?.querySelector('h1'))makeLearning(article);
