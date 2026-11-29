@@ -1,0 +1,36 @@
+name: Awwwards Design Reference Research
+on:
+  push:
+    branches: [rebuild/awwwards-editorial-20261129]
+    paths:
+      - 'tests/awwwards-reference-study.cjs'
+      - '.github/workflows/awwwards-research.yml'
+  workflow_dispatch:
+jobs:
+  reference-research:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 19
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate research script
+        run: node --check tests/awwwards-reference-study.cjs
+      - name: Install browser and image processing
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0 sharp@0.34.5
+          npx playwright install --with-deps chromium
+      - name: Serve the current local baseline
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/ref-site.log 2>&1 &
+          sleep 2
+      - name: Visit primary Awwwards live sites in Chromium
+        run: node tests/awwwards-reference-study.cjs
+      - name: Preserve reference evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: awwwards-reference-study
+          path: test-results/reference-study/
+          if-no-files-found: ignore
