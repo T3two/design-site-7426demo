@@ -712,3 +712,35 @@ article .workbench-jump:hover{background:#f3ece9}
  .brand{gap:7px}
  .brand-copy strong{font-size:19px}
 }
+
+
+/* WCAG 2.2 contrast correction after automated Chromium audit.
+   All small copy over light paper uses at least approximately 5:1 contrast.
+   Keep the design's typographic hierarchy through weight and spacing, not faint ink. */
+.v3-topnav a span{color:#595753}
+.v3-search-trigger kbd{color:#625c58}
+.v3-section-meta span:last-child{color:#595653}
+.v3-project-info>div>span{color:#5e5854}
+.v3-project-info p{color:#514d49}
+.v3-featured-tail>span{color:#605b57}
+.v3-hero-index{color:#635d58}
+.welcome-hello{color:#5d5754}
+.v3-welcome-upper>span:nth-child(1),.v3-welcome-lower>span:nth-child(1){color:#4d4945}
+.sidebar .side-number,.sidebar .nav-group-title{color:#5b5551}
+.sidebar .side-label{color:#35312e}
+.breadcrumbs,.breadcrumbs a{color:#5b5551}
+.breadcrumbs span:last-child{color:#8a2632}
+.article-outline .outline-label{color:#8a2632}
+.article-outline .outline-links a{color:#4d4945}
+.v3-page-issue{color:#5b5552}
+.v3-robot-page .ricochet-facts span{color:#605a56}
+.v3-evolution .v3-evolution-title p{color:#5c5651}
+.v3-evolution .v3-evolution-bottom{color:#5a534e}
+.v3-evolution .v3-evolution-before p{color:#5d5550}
+.v3-evolution .v3-evolution-tab{color:#554f4b}
+.v3-learning-heading span{color:#8d2b36}
+.v3-learning-card small{color:#5a5551}
+.v3-command-item small{color:#5a5651}
+.v3-command-footer{color:#625b56}
+.v3-command-empty{color:#5b5652}
+footer,.footer-links a{color:#5b5552}
