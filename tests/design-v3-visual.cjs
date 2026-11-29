@@ -103,7 +103,20 @@ async function main(){
     await desktop.waitForFunction(()=>document.body.classList.contains('v3-learning-page')&&
       document.querySelectorAll('.v3-learning-card').length===4,null,{timeout:30000});
     await screenshot(desktop,'v3-learning-desktop');
-    CHECKS.push({name:'learning-paths',count:await desktop.locator('.v3-learning-card').count()});
+    const lab=desktop.locator('.v3-learning-lab');
+    expect(await lab.count()===1,'Engineering decision lab not mounted');
+    await lab.scrollIntoViewIfNeeded();
+    await desktop.waitForTimeout(220);
+    await screenshot(desktop,'v3-learning-lab');
+    const firstQuestion=await lab.locator('.v3-lab-question').innerText();
+    await lab.locator('.v3-lab-option').nth(1).click();
+    expect(await lab.locator('.v3-lab-feedback').isVisible(),'Decision feedback did not appear');
+    expect((await lab.locator('.v3-lab-feedback').innerText()).includes('binder'),
+      'Feedback is not tied to the technical binder');
+    await lab.locator('.v3-lab-next').click();
+    const secondQuestion=await lab.locator('.v3-lab-question').innerText();
+    expect(secondQuestion!==firstQuestion,'Design lab does not advance to the next decision');
+    CHECKS.push({name:'learning-paths',count:await desktop.locator('.v3-learning-card').count(),interactiveLab:true});
     const mobile=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:1,hasTouch:true,isMobile:true});
     mobile.on('pageerror',e=>problems.push('mobile '+String(e.message)));
     await mobile.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded',timeout:30000});
