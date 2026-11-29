@@ -744,3 +744,27 @@ article .workbench-jump:hover{background:#f3ece9}
 .v3-command-footer{color:#625b56}
 .v3-command-empty{color:#5b5652}
 footer,.footer-links a{color:#5b5552}
+
+
+/* Final WCAG typography audit, including legacy workbench and dark study banner. */
+.sidebar-note span{color:#5a5450}
+.v3-narrative-row b{color:#5b524c}
+.v3-evolution .v3-evolution-tab[aria-selected="true"]{color:#ffffff}
+.robot-theater .theater-detail p{color:#635c58}
+.robot-theater .wb2-history-heading small{color:#615a57}
+.robot-theater .wb2-history-desc{color:#625b58}
+.robot-theater .theater-footnote{color:#686160}
+.v3-learning-page .page-intro .eyebrow{color:#f0bfc4}
+.v3-learning-page .intro-stamp span:last-child{color:#f0bfc4}
+.v3-learning-page article .v3-learning-illustration strong{color:#f9f6f0}
+
+/* The 2025 CAD poster itself is pale/off-white. Show it as its real
+   illustration on warm paper; avoid a glaring off-white rectangle on black. */
+body[data-v3-page="robot-2025"] .ricochet-hero{background:#e9e6df}
+body[data-v3-page="robot-2025"] .ricochet-hero img{
+  background:#e9e6df;mix-blend-mode:multiply;
+  filter:contrast(1.18) saturate(1.10)
+}
+body[data-v3-page="robot-2025"] .ricochet-hero figcaption{
+  background:#e9e6df;color:#504b48;border-color:#d4cec8
+}
