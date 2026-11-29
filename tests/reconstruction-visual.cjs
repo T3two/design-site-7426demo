@@ -67,6 +67,13 @@ async function main(){
   assert(state.model.x>state.h1.x,'Robot image is not arranged beside editorial identity');
   record('desktop-hero',state);
   await shot(desktop,'desktop-hero');
+  const record=desktop.locator('.exp-record');
+  assert(await record.count()===1,'Verified 2026 competition record missing');
+  assert((await record.innerText()).includes('ENGINEERING INSPIRATION'),'Official engineering award not shown');
+  assert((await record.locator('a').getAttribute('href')).includes('frc-events.firstinspires.org'),
+    'Competition proof does not link to FIRST');
+  await topScroll(desktop,'.exp-record',-85);
+  await shot(desktop,'desktop-verified-results');
   await topScroll(desktop,'.exp-work-intro',-95);
   await shot(desktop,'desktop-project-intro');
   await topScroll(desktop,'.exp-feature--ricochet',-90);
@@ -126,7 +133,13 @@ async function main(){
   // Explicitly confirm the studio is gone rather than just unlinked.
   const gone=await desktop.request.get(BASE+'ace-studio.html');
   assert(gone.status()===404,'Ace Animation Studio still exposed ('+gone.status()+')');
-  record('studio-removal',{status:gone.status(),postersShared:true});
+  for(const file of ['ace_7426_web.glb','ace_7426_cute_web.glb']){
+    const retired=await desktop.request.get(BASE+'assets/welcome/'+file);
+    assert(retired.status()===404,'Studio-only GLB still exposed: '+file);
+  }
+  const preserved=await desktop.request.get(BASE+'assets/welcome/ace_pointing.glb.gz');
+  assert(preserved.ok(),'Shared original Ace model was removed');
+  record('studio-removal',{status:gone.status(),studioOnlyAssetsGone:true,originalAcePreserved:true});
   errs();
   // Tablet, wide desktop, all phones: horizontal overflow and content geometry.
   for(const [name,w,h] of [
@@ -147,10 +160,18 @@ async function main(){
    assert(await page.locator('.exp-feature').count()===2,name+' sections missing');
    await shot(page,name+'-hero');
    if(name==='mobile-390'||name==='tablet-834'){
+    if(name==='mobile-390'){
+      await topScroll(page,'.exp-record',-75);
+      await shot(page,'mobile-390-verified-results');
+    }
     await topScroll(page,'.exp-feature--ricochet',-80);
     await shot(page,name+'-ricochet');
     await topScroll(page,'.exp-feature--deadpool',-80);
     await shot(page,name+'-deadpool');
+    const photoSource=await page.locator('.exp-feature--deadpool img').evaluate(img=>img.currentSrc);
+    assert(photoSource.includes('deadpool-2025-team-photo'),'Real 2025 photograph missing');
+    if(name==='mobile-390')
+      assert(photoSource.includes('760.webp'),'Mobile 2025 photo did not select optimized asset: '+photoSource);
     await topScroll(page,'.exp-signoff',-60);
     await shot(page,name+'-signoff');
    }
