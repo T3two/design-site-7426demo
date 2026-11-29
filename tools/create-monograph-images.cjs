@@ -55,9 +55,31 @@ async function portrait(){
   }
  }finally{await browser.close()}
 }
+
+async function fetchOriginalTeamPhotography(){
+ // Photograph already published by Team 7426 on its own official website.
+ // Never substitute a generated/invented robot or unrelated stock photography.
+ const url='https://images.squarespace-cdn.com/content/v1/66eb66451c9b292eab9ec3af/f2765913-3116-4f2d-b021-3fad01041400/WhatsApp%2BImage%2B2025-02-14%2Bat%2B16.39.39_ae46a790.jpg';
+ const res=await fetch(url,{headers:{'User-Agent':'Mozilla/5.0 (compatible; PairOfDiceDesign/1.0)'}});
+ if(!res.ok)throw Error('Team website photography is unavailable: '+res.status);
+ const input=Buffer.from(await res.arrayBuffer());
+ const meta=await sharp(input).metadata();
+ if(meta.width<450||meta.height<450||!['jpeg','png','webp'].includes(meta.format))
+   throw Error('Unexpected official 2025 robot photograph '+JSON.stringify({width:meta.width,height:meta.height,format:meta.format}));
+ const dest=DIR+'/deadpool-2025-team-photo.webp';
+ await sharp(input).rotate().resize({width:1400,withoutEnlargement:true})
+   .modulate({saturation:.94,brightness:.98})
+   .webp({quality:85,effort:5}).toFile(dest);
+ const preview=await sharp(dest).resize({width:550}).jpeg({quality:74}).toBuffer();
+ emitImage('team-deadpool-2025',preview);
+ console.log('TEAM_PHOTOGRAPH '+JSON.stringify({dest,bytes:fs.statSync(dest).size,
+   originalWidth:meta.width,originalHeight:meta.height,originalBytes:input.length,
+   provenance:'https://pairofdice.vegas/'}));
+}
 async function main(){
  await writeHero();
  try{await portrait()}catch(e){console.log('CAD_STUDIO_CAPTURE_LIMITATION '+String(e.stack||e).slice(0,1200))}
+ try{await fetchOriginalTeamPhotography()}catch(e){console.log('OFFICIAL_TEAM_PHOTO_LIMITATION '+String(e.stack||e).slice(0,1200))}
  console.log('MONOGRAPH_IMAGES_READY '+JSON.stringify(fs.readdirSync(DIR).filter(x=>x.endsWith('.webp'))));
 }
 main().catch(e=>{console.error(e.stack);process.exit(1)});
