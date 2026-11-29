@@ -1,13 +1,13 @@
-# A notebook for the next build
+# Engineering is a team effort
 
-Pair of Dice Design is the engineering side of Team 7426. It's where we share the ideas behind our robots—not just what the finished machine looks like, but how our designs take shape and change along the way.
+Pair of Dice Robotics is FIRST Robotics Competition Team 7426 at Southeast Career Technical Academy in Las Vegas. This is our design archive: original CAD, technical binders, and the decisions behind our machines.
 
-We're students at Southeast Career Technical Academy in Las Vegas. We build, test, break things, rethink them, and use what we learn on the next iteration.
+## What's documented
 
-Some years are documented more thoroughly than others. We'll keep adding CAD, photos, and technical notes as they're verified.
+**RICOCHET / 2026 REBUILT** — Our 27 × 27-inch swerve robot with an over-bumper intake, extending hopper, 370-degree turret, fixed-hood flywheel shooter, and compact climber. Explore its mechanisms and read the 2025–2026 technical binder notes.
 
-## What you'll find here
+**DEADPOOL / 2025 REEFSCAPE** — A 28 × 28-inch swerve platform with a three-stage elevator, carriage wrist, combined CORAL/ALGAE claw, and deep-cage climber. Follow the design changes recorded in its 2025 technical binder.
 
-The **robot archive** brings together our competition seasons. Open a year to inspect its interactive CAD and read what we know about the mechanisms. The **design resources** go deeper into CAD, power transmission, motors, and the details that make a mechanism work.
+**Design Teaching** — How we approach problems, build mechanisms in CAD, evaluate prototypes, and document the tradeoffs. Start with the interactive RICOCHET design-decision case study.
 
-Nothing here is meant to be the one right way to design a robot. It's a record of how our team approaches the problems in front of us.
+The complete robot CAD is available for interactive inspection. Browser animations illustrate mechanisms and scoring concepts; they are not claims of measured robot performance.

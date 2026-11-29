@@ -10,6 +10,9 @@ on:
       - 'robot-explorer.js'
       - 'robot-workbench-2.js'
       - 'styles.css'
+      - 'design-v3.css'
+      - 'design-v3.js'
+      - 'assets/site-icon.svg'
       - 'content/**'
       - 'navigation.json'
       - 'robots.json'
@@ -40,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp index.html styles.css builder.html ace-studio.html robot-explorer.js robot-workbench-2.js _site/
+          cp index.html styles.css design-v3.css design-v3.js builder.html ace-studio.html robot-explorer.js robot-workbench-2.js _site/
           cp .nojekyll _site/
           for file in site.json navigation.json robots.json sponsors.json settings.json; do
             if [ -f "$file" ]; then cp "$file" _site/; fi
@@ -53,6 +56,11 @@ jobs:
           test -f _site/index.html
           test -f _site/models/catalog.json
           test -f _site/robot-workbench-2.js
+          test -f _site/design-v3.css
+          test -f _site/design-v3.js
+          test -f _site/assets/site-icon.svg
+          grep -q 'design-v3.css' _site/index.html
+          grep -q 'design-v3.js' _site/index.html
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Upload static site
