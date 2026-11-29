@@ -901,28 +901,6 @@
     document.head.appendChild(script);
   }
 
-  // Artwork is opt-in: no missing-image requests, no placeholders passed off as final art.
-  // The manifest is populated only after the four hand drawings are approved.
-  async function loadWelcomeArt() {
-    const assets = await readJson("assets/welcome/manifest.json", {});
-    const allowed = ["designAce", "designBackground", "robotAce", "robotBackground"];
-    allowed.forEach(name => {
-      const file = typeof assets[name] === "string" ? assets[name].trim() : "";
-      if (!/^assets\/welcome\/[a-zA-Z0-9._/-]+\.(?:png|jpe?g|webp|avif)$/i.test(file) || file.includes("..")) return;
-      const slot = document.querySelector('[data-welcome-asset="' + name + '"]');
-      if (!slot) return;
-      const img = new Image();
-      img.alt = "";
-      img.decoding = "async";
-      img.loading = "lazy";
-      img.onload = () => {
-        slot.appendChild(img);
-        slot.classList.add("has-art");
-      };
-      img.src = file;
-    });
-  }
-
   function setWelcomeMode(pageId) {
     const home = pageId === "home";
     document.body.classList.toggle("welcome-mode", home);
@@ -1095,7 +1073,6 @@
     applySettings();
     buildNavigation();
     renderFooterSponsors();
-    loadWelcomeArt();
     // These two tiny landing pages can be ready before the visitor clicks.
     prefetchPage('design-teaching');
     prefetchPage('robot-archive');
