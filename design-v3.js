@@ -465,6 +465,19 @@
     });
     paint();
   }
+  function makeEngineeringTablesScrollable(article){
+    if(!article)return;
+    article.querySelectorAll('table').forEach(table=>{
+      if(table.closest('.engineering-table-scroll'))return;
+      const wrapper=document.createElement('div');
+      wrapper.className='engineering-table-scroll';
+      wrapper.tabIndex=0;
+      wrapper.setAttribute('role','region');
+      wrapper.setAttribute('aria-label','Scrollable engineering specifications');
+      table.parentElement.insertBefore(wrapper,table);
+      wrapper.appendChild(table);
+    });
+  }
   function enhance(){
     const page=pickPage(),article=$('#content');
     document.body.classList.toggle('v3-robot-page',page==='robot-2025'||page==='robot-2026');
@@ -477,6 +490,7 @@
       }
     }
     if(page==='design-teaching'&&article?.querySelector('h1'))makeLearning(article);
+    if(page!=='home')makeEngineeringTablesScrollable(article);
     const marker=$('.v3-chapter-marker');if(marker){marker.remove()}
     chapterHeaders=page.startsWith('robot-')&&page!=='robot-archive'&&article?
       [...article.querySelectorAll(':scope > h2[id]')]:[];
