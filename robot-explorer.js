@@ -637,10 +637,18 @@ function mount(host,year,models,loadPackedModel){
       powerPreference:"high-performance",preserveDrawingBuffer:posterCaptureMode});
     if(posterCaptureMode){
       window.__captureRobotPoster=window.__captureRobotPoster||{};
-      window.__captureRobotPoster[year]=()=>{
+      window.__captureRobotPoster[year]=(options={})=>{
         if(!full||!renderer||!scene||!camera)throw Error("Robot not ready for CAD frame export");
-        renderer.render(scene,camera);
-        return renderer.domElement.toDataURL("image/png");
+        const originalExposure=renderer.toneMappingExposure;
+        // Offline product photography can use a lower camera exposure without
+        // changing actual CAD geometry, color data or the live viewer.
+        const requested=Number(options.exposure);
+        if(Number.isFinite(requested)&&requested>.2&&requested<=2)
+          renderer.toneMappingExposure=requested;
+        try{
+          renderer.render(scene,camera);
+          return renderer.domElement.toDataURL("image/png");
+        }finally{renderer.toneMappingExposure=originalExposure;}
       };
       cleanupObjects.push(()=>{delete window.__captureRobotPoster?.[year];});
     }
