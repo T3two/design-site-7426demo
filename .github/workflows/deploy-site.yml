@@ -9,7 +9,6 @@ on:
       - 'robot-explorer.js'
       - 'robot-workbench-2.js'
       - 'styles.css'
-      - 'design-v3.css'
       - 'design-v3.js'
       - 'site-app.js'
       - 'reconstruction.css'
@@ -44,7 +43,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p _site
-          cp index.html styles.css design-v3.css design-v3.js reconstruction.css site-app.js builder.html robot-explorer.js robot-workbench-2.js _site/
+          cp index.html styles.css design-v3.js reconstruction.css site-app.js builder.html robot-explorer.js robot-workbench-2.js _site/
           cp .nojekyll _site/
           for file in site.json navigation.json robots.json sponsors.json settings.json; do
             if [ -f "$file" ]; then cp "$file" _site/; fi
@@ -57,7 +56,6 @@ jobs:
           test -f _site/index.html
           test -f _site/models/catalog.json
           test -f _site/robot-workbench-2.js
-          test -f _site/design-v3.css
           test -f _site/design-v3.js
           test -f _site/reconstruction.css
           test -f _site/site-app.js
