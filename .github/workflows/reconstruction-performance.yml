@@ -1,0 +1,36 @@
+name: Monograph Performance Measurements
+on:
+  push:
+    branches: [rebuild/awwwards-editorial-20261129, main]
+    paths:
+      - 'reconstruction.css'
+      - 'index.html'
+      - 'tests/reconstruction-performance.cjs'
+      - '.github/workflows/reconstruction-performance.yml'
+  workflow_dispatch:
+jobs:
+  lab-perf:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chromium runtime
+        run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Start local server
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/lab-perf-server.log 2>&1 &
+          sleep 2
+      - name: Measure cold local desktop and simulated mobile experiences
+        run: node tests/reconstruction-performance.cjs
+      - name: Preserve measured browser timings
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: monograph-browser-performance-lab
+          path: test-results/reconstruction/performance.json
+          if-no-files-found: ignore
