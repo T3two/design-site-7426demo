@@ -38,7 +38,7 @@
     }}
   </script>
   
-  <script type="module" async src="assets/welcome/ace-3d.js?v=original-ace-18-joints-20261113-1"></script>
+  <!-- The original Ace GLB is lazy-mounted only when the team signoff enters view. -->
   <script defer src="https://cdn.jsdelivr.net/npm/marked@15.0.7/marked.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/dompurify@3.2.6/dist/purify.min.js"></script>
   
@@ -1398,6 +1398,32 @@
       $("content").innerHTML = "<h2>Website setup could not load</h2><p>Check that the JSON settings files are present and valid.</p>";
     });
   }, {once: true});
+})();
+</script>
+<script>
+(() => {
+  const start=()=>{
+    const signoff=document.querySelector('.exp-signoff-ace');
+    if(!signoff)return;
+    let loaded=false;
+    const load=()=>{
+      if(loaded)return;
+      loaded=true;
+      const script=document.createElement('script');
+      script.type='module';
+      script.src='assets/welcome/ace-3d.js?v=original-ace-18-joints-20261113-1';
+      script.async=true;
+      document.head.append(script);
+    };
+    if('IntersectionObserver' in window){
+      const observer=new IntersectionObserver(entries=>{
+        if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();load()}
+      },{rootMargin:'300px 0px'});
+      observer.observe(signoff);
+    }else load();
+  };
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
+  else start();
 })();
 </script>
   <script src="design-v3.js?v=3-20261129-final" defer></script>
