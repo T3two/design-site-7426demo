@@ -1,25 +1,26 @@
-name: Design 3.0 Visual Quality
+name: Monograph Reconstruction Visual and Accessibility QA
 on:
   push:
     branches:
-      - design/design-v3-20261129
+      - rebuild/awwwards-editorial-20261129
       - main
     paths:
       - 'design-v3.css'
       - 'design-v3.js'
+      - 'reconstruction.css'
       - 'index.html'
       - 'content/design-teaching.md'
-      - 'tests/design-v3-visual.cjs'
+      - 'tests/reconstruction-visual.cjs'
       - 'tests/design-v3-accessibility.cjs'
       - '.github/workflows/design-v3-quality.yml'
   workflow_dispatch:
 concurrency:
-  group: design-v3-${{ github.ref }}
+  group: monograph-qa-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   visual-quality:
     runs-on: ubuntu-24.04
-    timeout-minutes: 14
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -28,7 +29,7 @@ jobs:
       - name: Source and browser syntax checks
         run: |
           node --check design-v3.js
-          node --check tests/design-v3-visual.cjs
+          node --check tests/reconstruction-visual.cjs
       - name: Browser tools
         run: |
           npm install --no-save --no-package-lock playwright@1.57.0 axe-core@4.10.3
@@ -40,13 +41,13 @@ jobs:
       - name: Inspect desktop, mobile, navigation and editorial layouts
         env:
           CAPTURE_VISUAL: '1'
-        run: node tests/design-v3-visual.cjs
+        run: node tests/reconstruction-visual.cjs
       - name: Audit WCAG 2.2 AA accessibility
         run: node tests/design-v3-accessibility.cjs
       - name: Keep visual proof
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: design-v3-desktop-mobile-visuals
+          name: monograph-desktop-mobile-visuals
           path: test-results/
           if-no-files-found: ignore
