@@ -26,7 +26,7 @@ async function run(){
       const findings=audit.violations.filter(x=>x.impact==='critical'||x.impact==='serious'||x.impact==='moderate');
       const rows=findings.map(v=>({
         id:v.id,impact:v.impact,help:v.help,count:v.nodes.length,
-        nodes:v.nodes.slice(0,5).map(n=>({html:n.html.slice(0,220),failure:n.failureSummary?.slice(0,300)}))
+        nodes:v.nodes.map(n=>({html:n.html.slice(0,180),failure:n.failureSummary?.slice(0,200)}))
       }));
       console.log('A11Y_PAGE_RESULT '+JSON.stringify({page:name,passes:audit.passes.length,findings:rows}));
       if(rows.length)failures.push({page:name,issues:rows});
