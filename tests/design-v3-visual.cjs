@@ -41,8 +41,18 @@ async function main(){
     expect(hero.overflow<=3,'Desktop horizontal page overflow: '+hero.overflow);
     CHECKS.push({name:'desktop-home',hero});
     await screenshot(desktop,'v3-home-desktop');
-    await desktop.locator('#v3Featured').scrollIntoViewIfNeeded();
+    await desktop.evaluate(()=>{
+      const top=document.querySelector('#v3Featured').getBoundingClientRect().top+scrollY;
+      scrollTo({top:top+35,behavior:'instant'});
+    });
+    await desktop.waitForTimeout(620);
     await screenshot(desktop,'v3-featured-desktop');
+    await desktop.evaluate(()=>{
+      const top=document.querySelector('.v3-featured-grid').getBoundingClientRect().top+scrollY;
+      scrollTo({top:top-125,behavior:'instant'});
+    });
+    await desktop.waitForTimeout(620);
+    await screenshot(desktop,'v3-featured-cards');
     await desktop.locator('[data-v3-search]').click();
     const dialog=desktop.locator('#v3Command');
     expect(await dialog.isVisible(),'Global command search is not visible');
