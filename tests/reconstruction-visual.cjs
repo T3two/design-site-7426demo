@@ -67,10 +67,10 @@ async function main(){
   assert(state.model.x>state.h1.x,'Robot image is not arranged beside editorial identity');
   record('desktop-hero',state);
   await shot(desktop,'desktop-hero');
-  const record=desktop.locator('.exp-record');
-  assert(await record.count()===1,'Verified 2026 competition record missing');
-  assert((await record.innerText()).includes('ENGINEERING INSPIRATION'),'Official engineering award not shown');
-  assert((await record.locator('a').getAttribute('href')).includes('frc-events.firstinspires.org'),
+  const awardsRecord=desktop.locator('.exp-record');
+  assert(await awardsRecord.count()===1,'Verified 2026 competition record missing');
+  assert((await awardsRecord.innerText()).includes('ENGINEERING INSPIRATION'),'Official engineering award not shown');
+  assert((await awardsRecord.locator('a').getAttribute('href')).includes('frc-events.firstinspires.org'),
     'Competition proof does not link to FIRST');
   await topScroll(desktop,'.exp-record',-85);
   await shot(desktop,'desktop-verified-results');
