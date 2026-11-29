@@ -14,7 +14,7 @@ async function main(){
  fs.mkdirSync(OUT,{recursive:true});
  const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage','--use-angle=swiftshader','--enable-webgl','--ignore-gpu-blocklist']});
  try{
-  for(const [device,viewport] of [['desktop',{width:1440,height:900}],['phone',{width:390,height:844}]]){
+  for(const [device,viewport] of [['desktop',{width:1440,height:900}],['phone',{width:390,height:844}],['small-phone',{width:320,height:700}]]){
    const shots=[];
    for(const [label,url] of BASES){
     const page=await browser.newPage({viewport,deviceScaleFactor:1,reducedMotion:'reduce'});
