@@ -107,7 +107,8 @@ body.welcome-mode .welcome-gateway.exp-home:not([hidden]){display:flex;flex-dire
   letter-spacing:-.019em;text-transform:uppercase;
   white-space:nowrap
 }
-.exp-hero-copy h1 span{display:block}
+.exp-hero-copy h1 > span{display:block}
+.exp-hero-copy h1 .exp-period{display:inline;color:var(--m-red)}
 .exp-period{color:var(--m-red)}
 .exp-hero-byline{
   display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;
