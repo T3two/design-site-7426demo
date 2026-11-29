@@ -25,6 +25,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <!-- Small critical paint guards stop uncropped CAD images extending beyond
+       the viewport before the full editorial stylesheet arrives. -->
+  <style>
+    .exp-showcase,.exp-process,.exp-signoff{display:none}
+    .exp-hero-visual img,.exp-feature-visual img{max-width:100%;height:auto}
+    .exp-home{overflow:hidden}
+  </style>
   <link rel="stylesheet" href="styles.css?v=workbench-2-20261113-2">
   <link rel="stylesheet" href="design-v3.css?v=3-20261129-final">
   <link rel="stylesheet" href="reconstruction.css?v=monograph-20261129-01">
