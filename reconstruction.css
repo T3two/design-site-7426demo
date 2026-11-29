@@ -1400,7 +1400,7 @@ html.initial-home .exp-record,body.welcome-mode .exp-record{display:block}
   padding:22px clamp(18px,3vw,51px) 6px 0;min-width:0
 }
 .exp-record-grid>div+div{border-left:1px solid #b7bdb3;padding-left:clamp(19px,3vw,49px)}
-.exp-record-grid span{font:700 10px/1.5 var(--m-code);color:#636a61;letter-spacing:.02em}
+.exp-record-grid span{font:700 10px/1.5 var(--m-code);color:#4c554b;letter-spacing:.02em}
 .exp-record-grid strong{
   display:block;font:800 clamp(26px,3vw,45px)/.95 var(--m-display);
   letter-spacing:-.006em;color:#262b27
