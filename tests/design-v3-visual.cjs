@@ -53,6 +53,12 @@ async function main(){
     });
     await desktop.waitForTimeout(620);
     await screenshot(desktop,'v3-featured-cards');
+    await desktop.evaluate(()=>{
+      const el=document.querySelector('.welcome-mode .content-shell');
+      scrollTo({top:el.getBoundingClientRect().top+scrollY-100,behavior:'instant'});
+    });
+    await desktop.waitForTimeout(430);
+    await screenshot(desktop,'v3-home-conclusion');
     await desktop.locator('[data-v3-search]').click();
     const dialog=desktop.locator('#v3Command');
     expect(await dialog.isVisible(),'Global command search is not visible');
@@ -67,6 +73,13 @@ async function main(){
       document.querySelector('#content')?.innerText.includes('40.125'),null,{timeout:30000});
     await desktop.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
     await screenshot(desktop,'v3-ricochet-desktop');
+    const sceneOrder=await desktop.evaluate(()=>({
+      hero:[...document.querySelector('#content').children].indexOf(document.querySelector('.ricochet-hero')),
+      outline:[...document.querySelector('#content').children].indexOf(document.querySelector('.article-outline'))
+    }));
+    expect(sceneOrder.hero>=0&&sceneOrder.hero<sceneOrder.outline,'RICOCHET hero must precede the technical index');
+    await desktop.locator('.v3-narrative').scrollIntoViewIfNeeded();
+    await screenshot(desktop,'v3-ricochet-story');
     const story=desktop.locator('.v3-narrative-row');
     expect(await story.count()>=7,'RICOCHET story chapters missing');
     expect(await desktop.locator('.v3-robot-page .article-outline').count()===1,'Robot article section index missing');
@@ -79,7 +92,13 @@ async function main(){
       document.querySelector('#content')?.innerText.includes('48:1'),null,{timeout:30000});
     await desktop.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
     await screenshot(desktop,'v3-deadpool-desktop');
-    CHECKS.push({name:'2025-narrative',count:await desktop.locator('.v3-narrative-row').count()});
+    const deadpoolOrder=await desktop.evaluate(()=>({
+      hero:[...document.querySelector('#content').children].indexOf(document.querySelector('.ricochet-hero')),
+      outline:[...document.querySelector('#content').children].indexOf(document.querySelector('.article-outline'))
+    }));
+    expect(deadpoolOrder.hero>=0&&deadpoolOrder.hero<deadpoolOrder.outline,
+      'DEADPOOL hero must precede its outline after SPA navigation');
+    CHECKS.push({name:'2025-narrative',count:await desktop.locator('.v3-narrative-row').count(),heroFirst:true});
     await desktop.goto('http://127.0.0.1:8765/?page=design-teaching',{waitUntil:'domcontentloaded',timeout:30000});
     await desktop.waitForFunction(()=>document.body.classList.contains('v3-learning-page')&&
       document.querySelectorAll('.v3-learning-card').length===4,null,{timeout:30000});
@@ -107,6 +126,9 @@ async function main(){
     const mobileRobotOverflow=await mobile.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
     expect(mobileRobotOverflow<=3,'Mobile robot page overflow '+mobileRobotOverflow);
     await screenshot(mobile,'v3-robot-mobile');
+    const columns=await mobile.locator('.ricochet-facts').evaluate(el=>
+      getComputedStyle(el).gridTemplateColumns.split(' ').length);
+    expect(columns===2,'Mobile engineering spec grid must use two readable columns, got '+columns);
     const accessible=await browser.newPage({viewport:{width:1024,height:768},reducedMotion:'reduce'});
     await accessible.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded',timeout:30000});
     expect(await accessible.evaluate(()=>matchMedia('(prefers-reduced-motion: reduce)').matches),'Reduced motion not honored by browser');
