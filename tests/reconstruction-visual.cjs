@@ -32,6 +32,7 @@ async function ready(page,route){
  await page.waitForFunction(id=>document.body?.dataset.v3Page===id&&
   window.__designV3QA?.searchReady===true,wanted,{timeout:35000});
  if(wanted==='home')await page.locator('.exp-home').waitFor({state:'visible',timeout:7000});
+ if(wanted==='robot-2026'||wanted==='robot-2025')await page.locator('.robot-theater').waitFor({state:'visible',timeout:30000});
 }
 async function topScroll(page,sel,offset=0){
  await page.evaluate(({sel,offset})=>{
@@ -87,8 +88,8 @@ async function main(){
   assert(!await desktop.locator('#v3Command').isVisible(),'Search Escape does not close');
   // Real router clicks, then direct reload of both documented robots.
   await desktop.locator('.v3-topnav [data-v3-page="robot-2026"]').click();
-  await desktop.waitForFunction(()=>document.body.dataset.v3Page==='robot-2026'&&document.querySelector('.v3-evolution'),null,{timeout:30000});
-  assert(await desktop.locator('.robot-explorer-slot').count()===1,'RICOCHET workbench missing');
+  await desktop.waitForFunction(()=>document.body.dataset.v3Page==='robot-2026'&&document.querySelector('.v3-evolution')&&document.querySelector('.robot-theater'),null,{timeout:30000});
+  assert(await desktop.locator('.robot-theater').count()===1,'RICOCHET workbench missing');
   assert(await desktop.locator('.v3-narrative-row').count()===7,'RICOCHET mechanism narrative missing');
   await desktop.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   await shot(desktop,'desktop-ricochet');
@@ -97,10 +98,10 @@ async function main(){
     'CAD-only 2026 prototype history is misstated');
   await topScroll(desktop,'.v3-evolution',-110);await shot(desktop,'desktop-binder-evolution');
   await desktop.reload({waitUntil:'domcontentloaded'});
-  await desktop.waitForFunction(()=>document.body.dataset.v3Page==='robot-2026');
-  assert(await desktop.locator('.robot-explorer-slot').count()===1,'Direct RICOCHET refresh broken');
+  await desktop.waitForFunction(()=>document.body.dataset.v3Page==='robot-2026'&&document.querySelector('.robot-theater'));
+  assert(await desktop.locator('.robot-theater').count()===1,'Direct RICOCHET refresh broken');
   await ready(desktop,'?page=robot-2025');
-  assert(await desktop.locator('.robot-explorer-slot').count()===1,'DEADPOOL CAD missing');
+  assert(await desktop.locator('.robot-theater').count()===1,'DEADPOOL CAD missing');
   await desktop.locator('.v3-evolution-tab').first().waitFor();
   await desktop.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));
   await shot(desktop,'desktop-deadpool');
@@ -154,7 +155,7 @@ async function main(){
     await shot(page,name+'-signoff');
    }
    await ready(page,'?page=robot-2026');
-   assert((await page.locator('.robot-explorer-slot').count())===1,name+' CAD workbench missing');
+   assert((await page.locator('.robot-theater').count())===1,name+' CAD workbench missing');
    const overflow2=await page.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
    assert(overflow2<=3,name+' robot article overflow '+overflow2);
    if(name==='mobile-390')await shot(page,name+'-binder');
