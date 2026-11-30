@@ -13,3 +13,6 @@ Record browser version, hardware/runner, viewport, revision, cold/warm cache, ne
 Current workflow measures lab LCP/CLS, not INP, cached SPA latency or GPU FPS. Do not claim those targets.
 ## Screenshots and accessibility
 No actual before/after screenshots yet. Axe/manual testing not yet executed. Production URL not verified after any change (no production release).
+
+## Run 6 and binder overflow repair
+[Run 46425023887](https://github.com/T3two/design-site-7426demo/actions/runs/46425023887) at 05545f5 produced 146 route records and 80 screenshots. The browser installation succeeded. All ten candidate failures involved document overflow on both robot routes at 320, 375, 390, 430 and 768 px. In a second Chromium session, the RICOCHET document extended to 589 px at 320 and 807 px at 768. The table block inherited a 570px minimum and a 950px maximum independent of available column width. The repair bounds the scrollable table to the article column. Local cloud Chromium retest on both robot routes at all ten requested widths found no page-level overflow. The tested iframe had a 15px vertical scrollbar. The existing CI checks cover direct routes separately.

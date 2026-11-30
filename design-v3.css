@@ -294,7 +294,8 @@ article .workbench-jump:hover{background:#f3ece9}
   border-top:1px solid #d5cec8
 }
 .v3-robot-page .robot-theater{margin:35px 0 80px}
-.v3-robot-page article table{max-width:950px}
+/* The table scrolls inside the reading column on compact screens. */
+.v3-robot-page article table{min-width:0;max-width:min(100%,950px)}
 .v3-robot-page .ricochet-inline{background:#ece8e2;border:0}
 .v3-robot-page article>p:has(>em:only-child){letter-spacing:.015em}
 .v3-page-issue{

@@ -73,3 +73,6 @@ Award status is to be confirmed from official project records; titles are resear
 30. Enpower Trading
 
 For each candidate next: confirm official award/year; record exact live project URL and access outcome; visit homepage + relevant internal pages; capture desktop/mobile; document typography, layout, negative space, motion, navigation, accessibility, performance observations and technical implementation evidence. Record a specific observation, application, implementation status and verification method. No credit for thumbnails or inaccessible pages.
+
+### Chande Bootcamp 2026, November 30 desktop inspection
+[Awwwards SOTD record](https://www.awwwards.com/sites/chande-bootcamp-2026) · [live experience](https://www.chandebootcamp.com/). The opening load indicator occupies one narrow horizontal band. Scrolling into the community chapter reveals an off-center landscape photograph, a narrow dark text column, and a persistent gallery/about strip whose divisions align with the content below. The small text was difficult to distinguish during the transition. For the binder, test aligning a mechanism photograph and its caption to the chapter navigation, with readable text throughout the transition. Verified by direct navigation, scrolling, and rendered desktop inspection. Mobile, internal navigation and implementation pending.
