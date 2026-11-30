@@ -44,3 +44,6 @@ body.welcome-mode #content,html.initial-home #content{max-width:800px}
 @media(max-width:900px){.pod-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.5fr)}.pod-title{font-size:clamp(64px,12vw,126px)}}
 @media(max-width:680px){.pod-mast{padding-top:20px}.pod-mastline{font-size:10px}.pod-title{font-size:clamp(55px,13vw,88px);margin:25px 0 24px}.pod-hero,.pod-chapter{grid-template-columns:1fr;gap:24px}.pod-hero-copy{order:2;padding:0;max-width:100%}.pod-hero-copy h2{font-size:36px}.pod-machine img,.pod-chapter .pod-machine img{height:clamp(245px,77vw,430px)}.pod-caption{font-size:11px}.pod-divider{font-size:11px}.pod-chapter{padding-block:52px}.pod-learn{grid-template-columns:minmax(0,1fr);gap:30px}.pod-ace img{width:140px}.pod-learn h2{font-size:clamp(45px,12vw,75px)}}
 @media(prefers-reduced-motion:reduce){.pod-machine img,.pod-link span:last-child{transition:none}.pod-machine a:hover img,.pod-link:hover span:last-child{transform:none}}
+
+.pod-machine picture{display:block;width:100%}
+@media(max-width:680px){.pod-machine>a{background:#f3f0e9}.pod-machine img{object-fit:contain}}
