@@ -6,14 +6,19 @@ on:
       - 'index.html'
       - 'design-v4-home.css'
       - 'design-v3.js'
+      - 'design-v3.css'
+      - 'styles.css'
+      - 'robot-explorer.js'
+      - 'navigation.json'
+      - 'content/**'
       - 'content/home.md'
       - '.github/workflows/reconstruction-qa.yml'
 permissions:
   contents: read
 jobs:
   browser:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -40,12 +45,17 @@ jobs:
           mkdir -p qa
           node --input-type=module <<'JS'
           import { chromium } from 'playwright';
-          import { writeFile } from 'node:fs/promises';
+          import { writeFile, readFile } from 'node:fs/promises';
           const browser = await chromium.launch({args:['--no-sandbox']});
           const report = [];
+          const widths = [320,375,390,430,768,1024,1280,1440,1920,2560];
           const failures = [];
           for (const [revision,port] of [['before',8011],['after',8012]]) {
-            for (const [device,viewport] of [['desktop',{width:1440,height:960}],['tablet',{width:820,height:1180}],['mobile',{width:390,height:844}]]) {
+            const nav = JSON.parse(await readFile(revision+'/navigation.json','utf8'));
+            const allRoutes = nav.flatMap(g=>g.items.flatMap(i=>[i.id,...(i.children||[]).map(c=>c.id)]));
+            for (const width of widths) {
+              const device = String(width);
+              const viewport = {width,height:width<768?844:960};
               const page = await browser.newPage({viewport, reducedMotion:'reduce'});
               const errors = [];
               page.on('pageerror', e=>errors.push(String(e)));
@@ -54,11 +64,13 @@ jobs:
                 try { new PerformanceObserver(list=>{for(const entry of list.getEntries()) window.qaMetrics.lcp=entry.startTime;}).observe({type:'largest-contentful-paint',buffered:true}); }catch{}
                 try { new PerformanceObserver(list=>{for(const entry of list.getEntries()) if(!entry.hadRecentInput) window.qaMetrics.cls+=entry.value;}).observe({type:'layout-shift',buffered:true}); }catch{}
               });
-              for(const route of ['home','robot-2026','robot-2025','design-teaching','robot-archive','cad-library','design-philosophy','sponsors']){
+              const routes = [390,768,1440].includes(width) ? allRoutes : ['home','robot-2026','robot-2025','design-teaching'];
+              for(const route of routes){
                 try {
+                  errors.length=0;
                   const response=await page.goto('http://127.0.0.1:'+port+'/?page='+route,{waitUntil:'domcontentloaded',timeout:30000});
                   await page.waitForFunction(()=>document.querySelector('#navigation a.active') && !document.querySelector('#content')?.textContent.includes('Loading content'),{},{timeout:12000});
-                  await page.evaluate(async()=>{await document.fonts.ready});
+                  await page.evaluate(async()=>{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3000))])});
                   await page.waitForTimeout(500);
                   const detail=await page.evaluate(()=>({
                     active:document.querySelector('#navigation a.active')?.dataset.page,
@@ -72,10 +84,10 @@ jobs:
                   if(['home','robot-2026','robot-2025','design-teaching'].includes(route)){
                     await page.screenshot({path:'qa/'+revision+'-'+device+'-'+route+'.png',animations:'disabled',fullPage:route==='home',timeout:30000});
                   }
-                  report.push({revision,device,route,http:response?.status(),...detail,errors:errors.splice(0)});
-                  if(revision==='after' && (response?.status()!==200||detail.active!==route||detail.failedPage||detail.overflow||(route==='home'&&detail.studio))) failures.push({revision,device,route,detail});
+                  report.push({revision,device,route,http:response?.status(),...detail,errors:[...errors]});
+                  if(revision==='after' && (response?.status()!==200||detail.active!==route||detail.failedPage||detail.overflow||detail.brokenImages.length>0||errors.length>0||(route==='home'&&detail.studio))) failures.push({revision,device,route,detail});
                   if(revision==='after' && route==='home'){
-                    await page.locator('#welcomeGateway a[data-page="robot-2026"]').first().click();
+                    await page.locator('#welcomeGateway a[data-page="robot-2026"]').first().click({timeout:10000});
                     await page.waitForFunction(()=>new URLSearchParams(location.search).get('page')==='robot-2026' && document.querySelector('#navigation a.active')?.dataset.page==='robot-2026');
                     await page.goBack();
                     await page.waitForFunction(()=>document.body.classList.contains('welcome-mode'));
