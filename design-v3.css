@@ -162,15 +162,6 @@ article .workbench-jump:hover{background:#f3ece9}
 .v3-welcome-upper>span:nth-child(1),.v3-welcome-lower>span:nth-child(1){color:#534d49}
 .v3-welcome-upper>span:nth-child(2),.v3-welcome-lower>span:last-child{justify-self:end;color:#d9cec6}
 .v3-welcome-lower>span:nth-child(2){display:none}
-.v3-studio-link{
-  position:absolute;z-index:8;right:clamp(32px,5vw,82px);bottom:115px;
-  display:flex;align-items:center;gap:20px;color:#fff;
-  font:750 10px/1.2 var(--v3-body);letter-spacing:.08em;
-  border-bottom:1px solid rgba(255,255,255,.4);padding:8px 2px;text-decoration:none;
-  transition:color .2s,border-color .2s
-}
-.v3-studio-link:hover{color:#ffc4cc;border-bottom-color:#ffc4cc;text-decoration:none}
-
 /* PROJECTS — real competition CAD, no generic 3D substitutes */
 .v3-featured{display:none;background:#f5f2ec;color:#1b1c1d;padding:clamp(70px,7vw,130px) clamp(24px,6.5vw,110px) 0}
 .welcome-mode .v3-featured,html.initial-home .v3-featured{display:block}
@@ -459,7 +450,6 @@ article .workbench-jump:hover{background:#f3ece9}
  .welcome-scene-caption{bottom:23px;left:20px;font-size:13px}
  .welcome-scene-caption small{font-size:8px}
  .v3-welcome-upper,.v3-welcome-lower{display:none}
- .v3-studio-link{right:17px;bottom:8px;font-size:9px;z-index:9;padding:8px;background:#1d1e22}
  .v3-featured{padding:70px 21px 0}
  .v3-featured-grid{grid-template-columns:1fr;gap:28px}
  .v3-project-image{height:clamp(300px,66vw,510px)}
@@ -489,7 +479,6 @@ article .workbench-jump:hover{background:#f3ece9}
  .brand-mark{display:none}
  .welcome-options{gap:6px}
  .welcome-option-copy strong{font-size:19px}
- .v3-studio-link{font-size:8px}
  .v3-project-info p{font-size:12px}
  .v3-project-info h3{font-size:51px}
  .v3-featured-tail{align-items:flex-start;flex-direction:column}
