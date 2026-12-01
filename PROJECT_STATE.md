@@ -5,7 +5,7 @@ Working branch: reconstruction/industrial-editorial.
 https://github.com/T3two/design-site-7426demo/pull/8
 
 ## Resume here
-1. Inspect the newest PR browser QA run following the table-width repair. Download results.json and confirm the ten former binder overflow failures have cleared. Run 6 at 05545f5 produced 80 screenshots and ten failures. Local Chromium now passes the width check for both robots at all ten widths.
+1. Retrieve browser QA and robot theater smoke results for the commit containing the responsive RICOCHET images and DEADPOOL carriage correction. Inspect axe output and CORAL release alignment before editing the flagship layouts. Run 7 at 70270a7 passed after the table repair. Compare candidate screenshots with run 6; pending creative research and field performance remain open.
 2. Complete 30-site visual research ledger; direct text retrieval is not visual examination.
 3. Compare three rendered alternatives for homepage and each robot page; record critiques before changing them.
 4. Reconcile actual binder PDFs, CAD and footage with current Markdown and robot-explorer.js. Do not add unsupported mechanisms or claims.

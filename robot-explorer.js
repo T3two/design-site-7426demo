@@ -1540,7 +1540,6 @@ function mount(host,year,models,loadPackedModel){
     motion.chassis.position.copy(motion.base);
     motion.chassis.rotation.y=scoreHeading;
     lift.position.copy(liftHome);
-    lift.position.z+=.11;
     motion.chassis.updateMatrixWorld(true);
     const gripAtScore=claw.localToWorld(gripLocal.clone());
     const scoringClawQ=claw.getWorldQuaternion(new THREE.Quaternion());
@@ -1582,6 +1581,7 @@ function mount(host,year,models,loadPackedModel){
     let traveled=0,raised=0;
 
     motion.chassis.position.copy(motion.base).add(chassisDock).add(approach);
+    motion.chassis.position.z-=.11;
     motion.chassis.rotation.y=startHeading;
     lift.position.copy(liftHome).add(new THREE.Vector3(0,liftDockY-.26,0));
     const start=performance.now()+160,duration=8700;
@@ -1602,11 +1602,12 @@ function mount(host,year,models,loadPackedModel){
           (scoreHeading-startHeading)*ease(clamp((elapsed-320)/2090,0,1));
         traveled=Math.hypot(approach.x*strafe,approach.z*drive);
         const rise=ease(clamp((elapsed-860)/2620,0,1));
-        const extend=ease(clamp((elapsed-3340)/980,0,1));
+        const finalApproach=ease(clamp((elapsed-3340)/980,0,1));
         const retract=ease(clamp((elapsed-6990)/940,0,1));
         lift.position.copy(liftHome);
         lift.position.y+=liftDockY-.26*(1-rise)-.18*retract;
-        lift.position.z+=.11*extend*(1-retract);
+        // The carriage follows the elevator. The chassis closes the final gap.
+        motion.chassis.position.z-=.11*(1-finalApproach);
         raised=.26*rise;
         lift.updateWorldMatrix(true,false);
 

@@ -5,7 +5,7 @@
 RICOCHET is our 2026 robot. Its architecture puts a full-width over-bumper intake, horizontally extending fuel hopper, feeder, rotating turret, fixed-hood flywheel shooter, and compact telescoping climber on a **27 × 27-inch swerve chassis**. The mechanism details and design changes below are taken from **Pair of Dice Robotics, RICOCHET Technical Binder (2025–2026), pages 4–18**. Where the binder gives a design goal rather than a measured result, this page keeps that distinction.
 
 <figure class="ricochet-hero">
-  <img src="assets/document-image-2.png" alt="CAD render of RICOCHET's complete 2026 robot assembly" loading="lazy">
+  <img src="assets/robots/2026/ricochet-1152.webp" srcset="assets/robots/2026/ricochet-640.webp 640w, assets/robots/2026/ricochet-1152.webp 1152w" sizes="(max-width: 680px) 90vw, 75vw" width="1152" height="890" alt="RICOCHET CAD assembly with red bumpers and the shooter above the hopper" fetchpriority="high" decoding="async">
   <figcaption>RICOCHET / 2026 — the full REBUILT competition robot in CAD.</figcaption>
 </figure>
 

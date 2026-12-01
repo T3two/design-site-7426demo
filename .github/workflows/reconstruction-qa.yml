@@ -11,7 +11,8 @@ on:
       - 'robot-explorer.js'
       - 'navigation.json'
       - 'content/**'
-      - 'content/home.md'
+      - 'assets/robots/**'
+      - 'tests/design-v3-accessibility.cjs'
       - '.github/workflows/reconstruction-qa.yml'
 permissions:
   contents: read
@@ -34,7 +35,7 @@ jobs:
           node-version: '22'
       - name: Install browser test dependencies
         run: |
-          npm install --no-save --ignore-scripts playwright@1.51.1
+          npm install --no-save --ignore-scripts playwright@1.51.1 axe-core@4.10.3
           npx playwright install --with-deps chromium
       - name: Serve both revisions
         run: |
@@ -102,6 +103,11 @@ jobs:
           console.log(JSON.stringify({failures,measurements:report.filter(x=>x.route==='home')},null,2));
           if(failures.length)process.exitCode=1;
           JS
+      - name: Check accessibility on the candidate
+        if: always()
+        env:
+          QA_BASE_URL: http://127.0.0.1:8012
+        run: node after/tests/design-v3-accessibility.cjs
       - name: Save screenshots and measurements
         if: always()
         uses: actions/upload-artifact@v4

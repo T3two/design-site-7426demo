@@ -274,7 +274,7 @@ article .workbench-jump:hover{background:#f3ece9}
 }
 .v3-robot-page .ricochet-hero img{
   display:block;width:100%;height:clamp(360px,54vw,730px);
-  object-fit:contain;background:#202329;padding:clamp(15px,4vw,54px);
+  object-fit:contain;background:#e8e6e0;padding:clamp(15px,4vw,54px);
 }
 .v3-robot-page .ricochet-hero figcaption{
   background:#202329;color:#c9c4bd;border-color:#3c4043;
