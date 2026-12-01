@@ -461,7 +461,25 @@ function mount(host,year,models,loadPackedModel){
     evidenceMode=id;
     renderEvidence();
   }));
+  // The binder already links each chapter back to its CAD subsystem.
+  // Read those links in chapter order so renamed headings keep working.
+  const chapterTargets=new Map();
+  const binder=host.closest("article");
+  let chapter=null;
+  for(const node of binder?.querySelectorAll("h2[id], [data-explore-system]")||[]){
+    if(node.matches("h2"))chapter=node;
+    else if(chapter)chapterTargets.set(node.dataset.exploreSystem,chapter);
+  }
+  const overview=binder?.querySelector("h1");
+  if(overview){
+    overview.id ||= "robot-overview";
+    chapterTargets.set("full",overview);
+  }
+  if(year==="2025")chapterTargets.set("bumpers",chapterTargets.get("drivetrain"));
   const selectNav=slug=>{
+    const chapter=chapterTargets.get(slug);
+    deeper.hidden=!chapter;
+    if(chapter)deeper.href="#"+chapter.id;
     fullNav.classList.toggle("is-selected",slug==="full");
     fullNav.setAttribute("aria-pressed",String(slug==="full"));
     navButtons.forEach((b,key)=>{
@@ -1891,16 +1909,6 @@ function mount(host,year,models,loadPackedModel){
   btnExpand.addEventListener("click",()=>{
     if(document.fullscreenElement)document.exitFullscreen?.();
     else stage.requestFullscreen?.().catch(()=>{});
-  });
-  deeper.addEventListener("click",event=>{
-    event.preventDefault();
-    const synonyms={"full":"our design process","shooter":"scoring mechanism","feeder-queuer":"feeder"};
-    const name=synonyms[selected]||selected;
-    const article=host.closest("article");
-    if(!article)return;
-    const headers=[...article.querySelectorAll("h2,h3")].filter(h=>!h.closest(".robot-theater"));
-    const target=headers.find(h=>h.textContent.toLowerCase().startsWith(name));
-    if(target)target.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
   });
   def.pieces.forEach((p,i)=>{
     const hotspot=e("button","theater-hotspot");

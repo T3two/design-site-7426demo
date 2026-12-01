@@ -1138,6 +1138,7 @@
     $("pageDescription").textContent = meta.description || "";
     setActiveNavigation(meta.id);
 
+    let explorerReady;
     // Keep the previous page visible while retrieving the next, rather than
     // clearing the screen and showing a flickering "Loading page" placeholder.
     try {
@@ -1160,7 +1161,7 @@
 
       const interactiveBinder = content.querySelector("[data-explorer-year]");
       if (interactiveBinder) {
-        ensureRobotExplorer().then(() => {
+        explorerReady = ensureRobotExplorer().then(() => {
           if (requestId === pageRequestId && interactiveBinder.isConnected && window.PairOfDiceExplorer)
             window.PairOfDiceExplorer.mount(interactiveBinder,interactiveBinder.dataset.explorerYear,modelCatalog,loadPackedModel);
         }).catch(error => console.warn('Robot explorer unavailable:', error));
@@ -1206,6 +1207,14 @@
     $("sidebar").classList.remove("open");
     $("menuButton").setAttribute("aria-expanded", "false");
     currentPage = meta.id;
+    const fragment = location.hash.slice(1);
+    if (fragment) {
+      await Promise.allSettled([explorerReady, document.fonts.ready]);
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (requestId === pageRequestId && location.hash.slice(1) === fragment)
+          document.getElementById(fragment)?.scrollIntoView({behavior:"instant"});
+      }));
+    }
     intro.classList.remove("page-fade");
     content.classList.remove("page-fade");
 
@@ -1325,12 +1334,15 @@
 
   $("content").addEventListener("click", event => {
     const link = event.target.closest("a[href]");
-    if (!link) return;
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey ||
+        event.shiftKey || event.altKey || link.target === "_blank") return;
     const url = new URL(link.href, location.href);
+    if (url.hash && url.pathname === location.pathname && url.search === location.search &&
+        url.origin === location.origin) return;
     const page = url.searchParams.get("page");
-    if (url.origin === location.origin && page && pageMap[page]) {
+    if (url.origin === location.origin && url.pathname === location.pathname && page && pageMap[page]) {
       event.preventDefault();
-      history.pushState({ page }, "", "?page=" + encodeURIComponent(page));
+      history.pushState({ page }, "", url.search + url.hash);
       loadPage(page, true);
     }
   });
@@ -1354,7 +1366,7 @@
 
   window.addEventListener("popstate", () => {
     const page = new URLSearchParams(location.search).get("page") || "home";
-    loadPage(pageMap[page] ? page : "home", true);
+    if (page !== currentPage) loadPage(pageMap[page] ? page : "home", true);
   });
 
   // If configuration or network requests stall, the loading screen still gets dismissed.
