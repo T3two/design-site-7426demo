@@ -52,7 +52,7 @@ async function measure(page, origin, route, cache) {
     }
     await fs.writeFile('qa/navigation-performance.json',JSON.stringify({
       chromium:browser.version(),cpu:os.cpus()[0].model,logicalCores:os.cpus().length,
-      memoryBytes:os.totalmem(),platform:os.platform(),network:'loopback, no throttling; external fonts may use network',
+      memoryBytes:os.totalmem(),platform:os.platform(),network:'loopback, no throttling; fonts served locally',
       method:'Fresh browser context per pair; second visit in same context. 1 s observation after fonts ready. Lab samples; no field INP or GPU frame-rate measurement.',
       samples},null,2));
   } finally {await browser.close();}

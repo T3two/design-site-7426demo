@@ -24,7 +24,7 @@
     'robot-2025':[
       ['The drivetrain','28 × 28 in / MK4i','drivetrain'],
       ['The elevator','Three stages / 24:1 drive','elevator'],
-      ['The wrist','48:1 carriage movement','carriage'],
+      ['The wrist','48:1 wrist drive','carriage'],
       ['Dual-purpose claw','CORAL and ALGAE rollers','claw'],
       ['Endgame','Deep-cage climber','climber']
     ]
@@ -167,8 +167,29 @@
   function makeIssue(article,page){
     if(article.querySelector('.v3-page-issue'))return;
     const issue=document.createElement('div');issue.className='v3-page-issue';
-    issue.innerHTML='<span>THE ENGINEERING FILE / '+(page==='robot-2026'?'26':'25')+'</span>'+
-      '<span>FIRST ROBOTICS / TEAM 7426</span>';
+    const season=document.createElement('span');
+    season.textContent=page==='robot-2026'?'2026 / REBUILT':'2025 / REEFSCAPE';
+    const controls=document.createElement('nav');
+    controls.setAttribute('aria-label','Binder shortcuts');
+    const viewer=document.createElement('a');
+    viewer.href='#robot-explorer';
+    viewer.textContent='CAD workbench';
+    const chapters=document.createElement('select');
+    chapters.setAttribute('aria-label','Jump to binder chapter');
+    chapters.add(new Option('Jump to chapter…',''));
+    for(const heading of article.querySelectorAll(':scope > h2[id]')){
+      chapters.add(new Option(heading.textContent.split(' / ')[0],heading.id));
+    }
+    chapters.addEventListener('change',()=>{
+      const target=document.getElementById(chapters.value);
+      if(!target)return;
+      location.hash=target.id;
+      target.tabIndex=-1;
+      target.focus({preventScroll:true});
+      chapters.value='';
+    });
+    controls.append(viewer,chapters);
+    issue.append(season,controls);
     article.prepend(issue);
   }
   function makeNarrative(article,page){
@@ -521,10 +542,10 @@
       e.preventDefault();go(a.dataset.v3Page);
     });
     const container=$('#content');
-    if(container)new MutationObserver(scheduleUpdate).observe(container,{childList:true,subtree:false});
+    container?.addEventListener('binder-content-ready',enhance);
     window.addEventListener('popstate',scheduleUpdate);
     window.addEventListener('scroll',()=>requestAnimationFrame(updateScroll),{passive:true});
     window.addEventListener('resize',()=>requestAnimationFrame(updateScroll),{passive:true});
-    scheduleUpdate();
+    enhance();
   },{once:true});
 })();

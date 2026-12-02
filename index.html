@@ -21,14 +21,12 @@
     if (!initialRoute || initialRoute === 'home')
       document.documentElement.classList.add('initial-home');
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Non-blocking web fonts: render with system fallback immediately. -->
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-  <noscript><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
+  <link rel="preload" href="assets/vendor/barlow/barlow-condensed-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/vendor/barlow/barlow-condensed-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/vendor/barlow/fonts.css">
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="styles.css?v=workbench-2-20261113-2">
-  <link rel="stylesheet" href="design-v3.css?v=3-20261130-tables">
+  <link rel="stylesheet" href="design-v3.css?v=3-binder-navigation">
   <link rel="stylesheet" href="design-v4-home.css?v=1">
   <script type="importmap">
     {"imports":{
@@ -1067,7 +1065,7 @@
     if (explorerScriptPromise) return explorerScriptPromise;
     explorerScriptPromise = new Promise((resolve, reject) => {
       const script = document.createElement('script');
-      script.src = 'robot-explorer.js?v=ricochet-binder-20261114-physicsfix';
+      script.src = 'robot-explorer.js?v=ricochet-binder-navigation';
       script.async = true;
       script.onload = resolve;
       script.onerror = () => reject(new Error('Robot explorer script unavailable'));
@@ -1151,7 +1149,7 @@
       markdown = markdown.replace(/\((?:\.\.\/)+assets\//g, "(assets/");
       // Tokens for the interactive binder become one continuous full-robot workbench.
       markdown = markdown.replace(/\{\{explorer:(2025|2026)\}\}/g,
-        '<section class="robot-explorer-slot" data-explorer-year="$1"></section>');
+        '<section id="robot-explorer" class="robot-explorer-slot" data-explorer-year="$1"></section>');
       // A model token becomes a viewer at the exact point where it appears in Markdown.
       markdown = markdown.replace(/\{\{model:([a-zA-Z0-9_-]+)\}\}/g,
         '<div class="model-slot" data-model-id="$1"></div>');
@@ -1208,6 +1206,7 @@
 
     $("sidebar").classList.remove("open");
     $("menuButton").setAttribute("aria-expanded", "false");
+    content.dispatchEvent(new Event("binder-content-ready"));
     document.documentElement.classList.remove("initial-binder");
     currentPage = meta.id;
     const fragment = location.hash.slice(1);
@@ -1387,6 +1386,6 @@
   }, {once: true});
 })();
 </script>
-  <script src="design-v3.js?v=3-20261130-tables" defer></script>
+  <script src="design-v3.js?v=3-binder-navigation" defer></script>
 </body>
 </html>

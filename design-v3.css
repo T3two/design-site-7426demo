@@ -243,7 +243,8 @@ article .workbench-jump:hover{background:#f3ece9}
 
 /* ENGINEERING ARTICLES — product exposition in place of oversized generic cards */
 .v3-robot-page .page-intro,html.initial-binder .page-intro{display:none}
-html.initial-binder #content{min-height:100vh}
+html.initial-binder #content{min-height:100vh;visibility:hidden}
+#navigation:empty + .sidebar-note{visibility:hidden}
 .v3-robot-page .content-shell{max-width:1600px;padding-top:34px}
 .v3-robot-page .breadcrumbs{margin-bottom:36px}
 .v3-robot-page article{max-width:1220px}
@@ -787,4 +788,29 @@ body[data-v3-page="robot-2025"] .ricochet-hero figcaption{
 #content :is(p, li) > a:not([class]) {
   text-decoration: underline;
   text-underline-offset: .16em;
+}
+
+.v3-page-issue nav{display:flex;align-items:center;gap:12px}
+.v3-page-issue nav :is(a,select){
+  min-height:44px;font:650 14px/1.2 var(--v3-body);letter-spacing:normal;
+}
+.v3-page-issue nav a{
+  display:inline-flex;align-items:center;padding:0 14px;background:#952631;
+  color:white;text-decoration:none;
+}
+.v3-page-issue select{
+  max-width:10.5rem;border:1px solid #aaa39c;background:var(--v3-paper,#faf9f6);
+  color:#252527;padding:0 8px;
+}
+@media(max-width:680px){
+  .v3-page-issue{flex-wrap:wrap}
+  .v3-page-issue nav{flex-basis:100%;min-width:0;gap:8px}
+}
+@media(max-width:480px){
+  .topbar{gap:8px}
+  .topbar .brand{flex:1 1 0}
+  .brand-copy{min-width:0;white-space:normal}
+  .v3-header-actions{margin-left:0;flex-shrink:0}
+  .v3-page-issue nav a{white-space:nowrap}
+  .v3-page-issue select{min-width:0;flex:1}
 }

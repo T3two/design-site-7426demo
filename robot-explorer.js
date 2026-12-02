@@ -217,6 +217,7 @@ function mount(host,year,models,loadPackedModel){
   const nav=e("div","theater-nav");
   nav.setAttribute("role","group");
   nav.setAttribute("aria-label","Robot systems");
+  nav.tabIndex=0;
   const navButtons=new Map();
   const fullNav=e("button","theater-nav-button is-selected","00   /   Complete robot");
   fullNav.type="button";

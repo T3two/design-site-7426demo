@@ -27,3 +27,22 @@ Run 9 passed the route and responsive checks. The accessibility step failed on D
 Cloud Chromium iframe diagnostic, 390 × 844 RICOCHET, one load per version. The initial trace included a full-screen shift attributed to the generic page introduction. Suppressing the generic introduction on direct binder visits and reserving one reading viewport removed that source from the follow-up trace. The sum of observed shifts was 1.4050 before and 0.0129 after. Cache conditions differed between runs. Use the PR runner for a separate comparison before concluding the target is met.
 
 Offline dependency check: ran Chromium 158.0.8127.0 at 390 × 844, reduced motion, with third-party requests aborted and the checkout served through Playwright's request handler. Both season pages rendered their headings, CAD controls and linked drivetrain chapters. DEADPOOL reached section-2 and RICOCHET reached section-3. The full 3D engine still requires its external modules. Markdown parsing and sanitization are now served with the site using Marked 15.0.7 and DOMPurify 3.5.0 with upstream licenses.
+
+## December 2 — binder entry and layout stability
+
+Run 13 (29a42f1) passed the existing PR checks. Cold median CLS at 1440px was .402 for DEADPOOL and .418 for RICOCHET. On the current branch, a Chromium trace showed the binder article moving twice during its first paint. The page now applies its final chapter order and layout as soon as Markdown is ready. Barlow and Barlow Condensed load from the site itself.
+
+Local Chromium 158.0.8127.0, Linux AMD EPYC 9V74, 9 logical cores, loopback HTTP, no throttling, reduced motion. Three fresh browser contexts per route and width, each followed by a same-context revisit. Values are medians. Full observations are in qa/evidence/navigation-local.json. Run 13 used a different browser and runner.
+
+| Width | Route | Cold LCP (ms) | Cold CLS | Revisit LCP (ms) | Revisit CLS |
+|---|---|---:|---:|---:|---:|
+| 390 | Home | 76 | .017 | 48 | 0 |
+| 390 | DEADPOOL | 236 | <.001 | 128 | 0 |
+| 390 | RICOCHET | 144 | <.001 | 124 | 0 |
+| 1440 | Home | 60 | .001 | 28 | 0 |
+| 1440 | DEADPOOL | 152 | .001 | 100 | 0 |
+| 1440 | RICOCHET | 152 | .001 | 120 | 0 |
+
+With external requests blocked, both binders exposed the workbench above the fold and every chapter shortcut set the correct fragment and focused its heading. Tested all 15 RICOCHET and 9 DEADPOOL headings at 320, 375, 390, 430, 768, 1024, 1280, 1440, 1920 and 2560px. Neither binder overflowed horizontally. Desktop and mobile captures are in qa/evidence. This test covered entry to the CAD workbench. GPU playback and field INP remain unverified.
+
+Axe initially flagged the horizontally scrollable Robot systems group on RICOCHET. After making the group keyboard-focusable, the desktop retest reported zero moderate, serious or critical findings on the homepage, both binders and Design Teaching. Search dialog reported zero findings.
