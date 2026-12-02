@@ -13,6 +13,7 @@ on:
       - 'content/**'
       - 'assets/robots/**'
       - 'assets/vendor/**'
+      - 'qa/navigation-performance.cjs'
       - 'tests/design-v3-accessibility.cjs'
       - '.github/workflows/reconstruction-qa.yml'
 permissions:
@@ -121,6 +122,8 @@ jobs:
           console.log(JSON.stringify({failures,measurements:report.filter(x=>x.route==='home')},null,2));
           if(failures.length)process.exitCode=1;
           JS
+      - name: Measure fresh and repeat visits
+        run: node after/qa/navigation-performance.cjs
       - name: Check accessibility on the candidate
         if: always()
         env:
