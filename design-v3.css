@@ -781,3 +781,9 @@ body[data-v3-page="robot-2025"] .ricochet-hero figcaption{
  .welcome-option{padding:10px}
  .welcome-option-copy strong{font-size:17px}
 }
+
+/* Inline references stay identifiable within paragraphs and reading lists. */
+#content :is(p, li) > a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
