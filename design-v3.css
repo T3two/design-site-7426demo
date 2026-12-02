@@ -750,12 +750,10 @@ footer,.footer-links a{color:#5b5552}
 .v3-learning-page .intro-stamp span:last-child{color:#f0bfc4}
 .v3-learning-page article .v3-learning-illustration strong{color:#f9f6f0}
 
-/* The 2025 CAD poster itself is pale/off-white. Show it as its real
-   illustration on warm paper; avoid a glaring off-white rectangle on black. */
+/* A transparent render preserves the original 2025 CAD colors on paper. */
 body[data-v3-page="robot-2025"] .ricochet-hero{background:#e9e6df}
 body[data-v3-page="robot-2025"] .ricochet-hero img{
-  background:#e9e6df;mix-blend-mode:multiply;
-  filter:contrast(1.18) saturate(1.10)
+  background:#e9e6df
 }
 body[data-v3-page="robot-2025"] .ricochet-hero figcaption{
   background:#e9e6df;color:#504b48;border-color:#d4cec8
@@ -813,4 +811,10 @@ body[data-v3-page="robot-2025"] .ricochet-hero figcaption{
   .v3-header-actions{margin-left:0;flex-shrink:0}
   .v3-page-issue nav a{white-space:nowrap}
   .v3-page-issue select{min-width:0;flex:1}
+}
+
+@media(min-width:951px){
+  .v3-robot-page .ricochet-hero img{height:clamp(320px,51vh,570px);padding:12px}
+  .v3-robot-page article>h1{font-size:clamp(92px,10vw,175px);margin:30px 0 18px}
+  .v3-robot-page .ricochet-hero{margin-top:24px}
 }

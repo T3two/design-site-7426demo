@@ -46,3 +46,8 @@ Local Chromium 158.0.8127.0, Linux AMD EPYC 9V74, 9 logical cores, loopback HTTP
 With external requests blocked, both binders exposed the workbench above the fold and every chapter shortcut set the correct fragment and focused its heading. Tested all 15 RICOCHET and 9 DEADPOOL headings at 320, 375, 390, 430, 768, 1024, 1280, 1440, 1920 and 2560px. Neither binder overflowed horizontally. Desktop and mobile captures are in qa/evidence. This test covered entry to the CAD workbench. GPU playback and field INP remain unverified.
 
 Axe initially flagged the horizontally scrollable Robot systems group on RICOCHET. After making the group keyboard-focusable, the desktop retest reported zero moderate, serious or critical findings on the homepage, both binders and Design Teaching. Search dialog reported zero findings.
+
+### DEADPOOL image and desktop framing
+Rendered two camera and lighting alternatives directly from models/preview/2025-fast.glb with Three.js r170, Meshopt decoding and the project's Z-up conversion. Both alternatives preserve the source scene hierarchy, positions, geometry and material assignments. The selected three-quarter view separates the wrist and the upright assembly in silhouette while showing the 7426 bumper. The opposite angle overlaps those mechanisms. See qa/evidence/deadpool-render-studies.jpg. The new 640px and 1200px WebP files serve the homepage and binder. The 3D workbench uses the smaller version before launch.
+
+At 1440×960 the full robot now fits below its title on both binders. Verified again at 390×844; repeated the chapter, workbench link and overflow checks at all ten widths. See qa/evidence/binder-2025.jpg and binder-2026.jpg.

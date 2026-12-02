@@ -21,7 +21,7 @@ const seasons={
     actionName:"Watch RICOCHET drive & shoot", actionSubsystem:"shooter", actionTitle:"FUEL / SCORING SEQUENCE"
   },
   "2025":{
-    name:"DEADPOOL", season:"REEFSCAPE", hero:"models/preview/posters/2025.jpg",
+    name:"DEADPOOL", season:"REEFSCAPE", hero:"assets/robots/2025/deadpool-640.webp",
     intro:"DEADPOOL / 2025 REEFSCAPE. Inspect the CAD alongside specifications documented in the team's 11-page technical binder.",
     pieces:[
       ["drivetrain","SDS MK4i drivetrain","28 × 28-inch chassis; SDS MK4i L2 swerve modules with 4-inch Colson wheels, Kraken motors, and field-oriented control. Binder p. 2."],

@@ -5,7 +5,7 @@
 DEADPOOL was built around a three-stage elevator and a carriage-mounted wrist with a combined CORAL and ALGAE claw. The team revised the elevator as its game strategy expanded, reconsidered its deep-cage climber after testing, and removed an experimental floor intake when weight and strategic priorities changed. The specifications below come from the team's **2025 DEADPOOL Technical Binder**, not estimates from the 3D model.
 
 <figure class="ricochet-hero">
-  <img src="models/preview/posters/2025.jpg" alt="CAD preview of DEADPOOL, Team 7426's 2025 REEFSCAPE robot" loading="lazy">
+  <img src="assets/robots/2025/deadpool-1200.webp" srcset="assets/robots/2025/deadpool-640.webp 640w, assets/robots/2025/deadpool-1200.webp 1200w" sizes="(max-width: 680px) 90vw, 65vw" width="1200" height="920" alt="DEADPOOL CAD assembly with its elevator upright and claw extended" fetchpriority="high" decoding="async">
   <figcaption>DEADPOOL / 2025. CAD preview of the robot; subsystem illustrations and specifications are described in the team's 11-page technical binder.</figcaption>
 </figure>
 
