@@ -91,3 +91,6 @@ For each candidate next: confirm official award/year; record exact live project 
 | [Lusion](https://lusion.co/) | The home and Porsche Dream Machine case study exposed navigation and descriptions, but their rendered views stayed on a black field with a white 000. | Keep CAD loading independent of the readable binder. Interior visuals unverified. |
 | [Igloo](https://www.igloo.inc/) | The rendered browser showed a WebGL2 support message. | Test that the binder remains readable and navigable with WebGL disabled. Interior unavailable. |
 | [Bruno Simon](https://bruno-simon.com/) | A dark view rendered. The accessibility tree included an image and two unnamed buttons. Driving interaction unverified. | Check accessible names and keyboard focus on CAD controls. |
+
+### Creative Reference Library
+[Awwwards record](https://www.awwwards.com/sites/creative-reference-library) · [live index](https://crl-2026.webflow.io/library). Followed the live homepage to the Library. The white identity and three navigation links stayed visible on a black field. The accessibility tree exposed indexed lectures with names, titles and durations, but the entry graphics remained absent after scrolling in this desktop browser. Partial inspection. For the engineering binder, verify that chapters remain readable when external scripts and graphics fail.

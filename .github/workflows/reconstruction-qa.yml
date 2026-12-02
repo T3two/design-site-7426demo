@@ -12,6 +12,7 @@ on:
       - 'navigation.json'
       - 'content/**'
       - 'assets/robots/**'
+      - 'assets/vendor/**'
       - 'tests/design-v3-accessibility.cjs'
       - '.github/workflows/reconstruction-qa.yml'
 permissions:
@@ -82,7 +83,7 @@ jobs:
                     hero:document.querySelector('#welcomeTitle')?.getBoundingClientRect().width,
                     studio:!!document.querySelector('a[href*="ace-studio"]')
                   }));
-                  if(['home','robot-2026','robot-2025','design-teaching'].includes(route)){
+                  if([390,1440].includes(width)||['home','robot-2026','robot-2025','design-teaching'].includes(route)){
                     await page.screenshot({path:'qa/'+revision+'-'+device+'-'+route+'.png',animations:'disabled',fullPage:route==='home',timeout:30000});
                   }
                   report.push({revision,device,route,http:response?.status(),...detail,errors:[...errors]});
@@ -98,6 +99,23 @@ jobs:
               await page.close();
             }
           }
+          const offlinePage = await browser.newPage();
+          await offlinePage.route('**/*', request => {
+            if(new URL(request.request().url()).hostname === '127.0.0.1') return request.continue();
+            return request.abort();
+          });
+          for(const year of [2025,2026]){
+            await offlinePage.goto('http://127.0.0.1:8012/?page=robot-'+year,{waitUntil:'domcontentloaded'});
+            await offlinePage.locator('.theater-read-more').waitFor();
+            const chapter = offlinePage.locator('.outline-links a').filter({hasText:'Drivetrain'}).first();
+            await chapter.click();
+            const destination = await chapter.getAttribute('href');
+            const heading = offlinePage.locator(destination);
+            if(!(await heading.textContent()).includes('Drivetrain') || new URL(offlinePage.url()).hash!==destination){
+              failures.push({year,error:'Binder chapter unavailable without external services'});
+            }
+          }
+          await offlinePage.close();
           await browser.close();
           await writeFile('qa/results.json',JSON.stringify({report,failures},null,2));
           console.log(JSON.stringify({failures,measurements:report.filter(x=>x.route==='home')},null,2));

@@ -7,6 +7,7 @@ on:
       - 'index.html'
       - 'design-v4-home.css'
       - 'assets/robots/**'
+      - 'assets/vendor/**'
       - 'assets/welcome/**'
       - 'robot-explorer.js'
       - 'robot-workbench-2.js'
