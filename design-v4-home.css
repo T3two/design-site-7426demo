@@ -1,5 +1,5 @@
 /* Pair of Dice / Home — industrial editorial. Scoped to homepage only. */
-html.initial-home #welcomeGateway:not([hidden]),body.welcome-mode #welcomeGateway:not([hidden]){display:block;min-height:0;overflow:visible;isolation:auto;background:#faf9f6;color:#202124;border:0}
+html.initial-home #welcomeGateway:not([hidden]),body.welcome-mode #welcomeGateway:not([hidden]){display:block;place-items:normal;min-height:0;overflow:visible;isolation:auto;background:#faf9f6;color:#202124;border:0}
 #v3Featured.pod-index{background:#faf9f6;padding:0;color:#202124}
 .pod-home,.pod-index{--pod-gutter:clamp(20px,5vw,84px);--pod-ink:#202124;--pod-paper:#faf9f6;--pod-rule:#d3d1cb;--pod-red:#a32632;--pod-display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--pod-text:"Barlow",Arial,sans-serif}
 .pod-home a,.pod-index a{color:inherit;text-decoration:none}
@@ -16,7 +16,8 @@ html.initial-home #welcomeGateway:not([hidden]),body.welcome-mode #welcomeGatewa
 .pod-hero-copy p{font:400 17px/1.55 var(--pod-text);margin:0 0 30px;color:#55534f}
 .pod-link{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:14px 0;border-top:1px solid var(--pod-rule);font:700 15px/1.3 var(--pod-text)}
 .pod-link:last-child{border-bottom:1px solid var(--pod-rule)}
-.pod-link span:last-child{font-size:21px;transition:transform .2s ease;color:var(--pod-red)}
+.pod-link span[aria-hidden]{display:block;position:relative;width:10px;height:10px;flex:none;margin-right:4px;border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;font-size:0;transition:transform .2s ease;color:var(--pod-red)}
+.pod-link span[aria-hidden]::after{content:"";position:absolute;right:0;top:-1px;width:13px;border-top:1.5px solid currentColor;transform-origin:right;transform:rotate(-45deg)}
 .pod-link:hover span:last-child{transform:translate(3px,-3px)}
 .pod-machine{margin:0;min-width:0}
 .pod-machine>a{display:block;overflow:hidden;background:#e8e6e0;position:relative}

@@ -15,8 +15,10 @@
   <meta name="twitter:card" content="summary_large_image">
   <script>
     // Show the welcome composition during HTML parsing, before any JS/CAD loads.
-    if (!new URLSearchParams(location.search).get('page') ||
-        new URLSearchParams(location.search).get('page') === 'home')
+    const initialRoute = new URLSearchParams(location.search).get('page');
+    if (initialRoute === 'robot-2025' || initialRoute === 'robot-2026')
+      document.documentElement.classList.add('initial-binder');
+    if (!initialRoute || initialRoute === 'home')
       document.documentElement.classList.add('initial-home');
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,9 +77,9 @@
         </div>
         <div class="pod-hero">
           <div class="pod-hero-copy">
-            <h2>Student-built robotics.<br>Open engineering archive.</h2>
-            <p>Explore our competition robots, original CAD and technical binders.</p>
-            <a class="pod-link" href="?page=robot-2026" data-page="robot-2026"><span>2026 · RICOCHET</span><span aria-hidden="true">↗</span></a>
+            <h2>RICOCHET</h2>
+            <p>A sliding hopper clears the trench. Above it, a 370° turret aims the fixed-hood shooter.</p>
+            <a class="pod-link" href="?page=robot-2026" data-page="robot-2026"><span>Open the 2026 binder</span><span aria-hidden="true">↗</span></a>
             <a class="pod-link" href="?page=robot-archive" data-page="robot-archive"><span>Robot archive</span><span aria-hidden="true">↗</span></a>
           </div>
           <figure class="pod-machine">
@@ -103,8 +105,8 @@
         <div class="pod-learn">
           <div>
             <div class="pod-section-label">Design resources</div>
-            <h2>From the design table.</h2>
-            <p>CAD workflows, mechanical concepts and the reasoning behind our design decisions.</p>
+            <h2>Design library</h2>
+            <p>Learn how we model assemblies, choose gear ratios and revise prototypes.</p>
             <a class="pod-link" href="?page=design-teaching" data-v3-page="design-teaching"><span>Design teaching</span><span aria-hidden="true">↗</span></a>
             <a class="pod-link" href="?page=design-philosophy" data-v3-page="design-philosophy"><span>Design philosophy</span><span aria-hidden="true">↗</span></a>
           </div>
@@ -126,7 +128,7 @@
           <div id="footerSponsors" class="sponsor-logos"></div>
         </section>
         <footer>
-          <div><strong id="footerBrand">PAIR OF DICE ROBOTICS</strong><span> · </span><span>TEAM 7426</span></div>
+          <div><strong id="footerBrand">PAIR OF DICE ROBOTICS · TEAM 7426</strong></div>
           <div class="footer-links"><a href="builder.html">Edit this archive</a><a href="?page=sponsors">Sponsors</a><a href="https://pairofdice.vegas/" target="_blank" rel="noopener noreferrer">Team website ↗</a></div>
         </footer>
       </div>
@@ -1206,6 +1208,7 @@
 
     $("sidebar").classList.remove("open");
     $("menuButton").setAttribute("aria-expanded", "false");
+    document.documentElement.classList.remove("initial-binder");
     currentPage = meta.id;
     const fragment = location.hash.slice(1);
     if (fragment) {

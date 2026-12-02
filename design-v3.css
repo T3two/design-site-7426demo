@@ -242,7 +242,8 @@ article .workbench-jump:hover{background:#f3ece9}
 .v3-featured-tail>a span{margin-left:18px}
 
 /* ENGINEERING ARTICLES — product exposition in place of oversized generic cards */
-.v3-robot-page .page-intro{display:none}
+.v3-robot-page .page-intro,html.initial-binder .page-intro{display:none}
+html.initial-binder #content{min-height:100vh}
 .v3-robot-page .content-shell{max-width:1600px;padding-top:34px}
 .v3-robot-page .breadcrumbs{margin-bottom:36px}
 .v3-robot-page article{max-width:1220px}

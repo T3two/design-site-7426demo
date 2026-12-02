@@ -180,7 +180,7 @@
     const left=document.createElement('div');
     const kicker=document.createElement('span');kicker.className='v3-narrative-kicker';
     kicker.textContent='THE MECHANISMS / '+(page==='robot-2026'?'REBUILT':'REEFSCAPE');
-    const heading=document.createElement('h2');heading.textContent='Every part has a reason.';
+    const heading=document.createElement('h2');heading.textContent=page==='robot-2026'?'Inside RICOCHET':'Inside DEADPOOL';
     left.append(kicker,heading);
     const list=document.createElement('div');list.className='v3-narrative-list';
     for(const [idx,entry] of robotChapters[page].entries()){
@@ -285,8 +285,8 @@
     section.className='v3-evolution';
     section.setAttribute('aria-label','Documented robot design comparisons');
     section.innerHTML='<div class="v3-evolution-header"><span class="v3-evolution-eyebrow">ENGINEERING REVISION / TECHNICAL BINDER</span>'+
-      '<div class="v3-evolution-title"><h2>DESIGN IS A SERIES<br>OF <em>DECISIONS.</em></h2>'+
-      '<p>Compare the constraints and revisions in the team’s own documentation. These are written design records, not fabricated historical 3D models.</p></div></div>'+
+      '<div class="v3-evolution-title"><h2>Subsystem revisions</h2>'+
+      '<p>Select a subsystem to compare its earlier design with the revision recorded in the team binder.</p></div></div>'+
       '<div class="v3-evolution-tabs" role="tablist" aria-label="Subsystem design comparisons"></div>'+
       '<div class="v3-evolution-pair" role="tabpanel" tabindex="0">'+
       '<div class="v3-evolution-before"><span>01 / EARLIER DIRECTION</span><h3></h3><strong></strong><p></p></div>'+

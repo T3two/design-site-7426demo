@@ -5,7 +5,7 @@ Working branch: reconstruction/industrial-editorial.
 https://github.com/T3two/design-site-7426demo/pull/8
 
 ## Resume here
-1. Retrieve browser QA and robot theater smoke results for the commit containing the responsive RICOCHET images and DEADPOOL carriage correction. Inspect axe output and CORAL release alignment before editing the flagship layouts. Run 7 at 70270a7 passed after the table repair. Compare candidate screenshots with run 6; pending creative research and field performance remain open.
+1. Download the QA artifact for the direct-binder loading fix. Compare homepage and both binder CLS at 390 and 1440 against run 9, then inspect the 320px and 1440px homepage screenshots and axe output. Continue the 30-reference ledger before changing the overall creative direction.
 2. Complete 30-site visual research ledger; direct text retrieval is not visual examination.
 3. Compare three rendered alternatives for homepage and each robot page; record critiques before changing them.
 4. Reconcile actual binder PDFs, CAD and footage with current Markdown and robot-explorer.js. Do not add unsupported mechanisms or claims.
