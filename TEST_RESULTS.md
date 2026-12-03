@@ -51,3 +51,7 @@ Axe initially flagged the horizontally scrollable Robot systems group on RICOCHE
 Rendered two camera and lighting alternatives directly from models/preview/2025-fast.glb with Three.js r170, Meshopt decoding and the project's Z-up conversion. Both alternatives preserve the source scene hierarchy, positions, geometry and material assignments. The selected three-quarter view separates the wrist and the upright assembly in silhouette while showing the 7426 bumper. The opposite angle overlaps those mechanisms. See qa/evidence/deadpool-render-studies.jpg. The new 640px and 1200px WebP files serve the homepage and binder. The 3D workbench uses the smaller version before launch.
 
 At 1440×960 the full robot now fits below its title on both binders. Verified again at 390×844; repeated the chapter, workbench link and overflow checks at all ten widths. See qa/evidence/binder-2025.jpg and binder-2026.jpg.
+
+## Illustrated subsystem chapters
+
+The 13 illustrated chapters use stills rendered from their corresponding optimized GLBs. DEADPOOL bumpers share the drivetrain chapter and have a separate workbench still. Chromium loaded both assemblies and isolated all 14 subsystems in a software-rendered WebGL session with the pinned Three.js version supplied locally. With external requests blocked, all chapter images decoded across the ten requested widths and the selected mechanism remained visible as a still when the 3D engine failed to load. Run 15 passed on the preceding revision.

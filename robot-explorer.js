@@ -105,17 +105,17 @@ function mount(host,year,models,loadPackedModel){
   const viewport=e("div","theater-viewport");
   const canvasHome=e("div","theater-canvas-home");
   const poster=e("div","theater-poster");
-  if(def.hero){
-    const img=e("img");
-    img.src=def.hero;
-    img.alt="CAD rendering of "+def.name;
-    poster.append(img);
-  }else poster.append(e("div","theater-poster-word",def.name));
+  const posterImage=e("img");
+  posterImage.src=def.hero;
+  posterImage.alt="CAD rendering of "+def.name;
+  poster.append(posterImage);
   const posterShade=e("div","theater-poster-shade");
   const launch=e("button","theater-launch","Open 3D model");
   launch.type="button";
   const posterCaption=e("div","theater-poster-caption");
-  posterCaption.append(e("strong",null,"Explore the robot"),launch);
+  const posterTitle=e("strong",null,"Explore the robot");
+  posterTitle.setAttribute("aria-live","polite");
+  posterCaption.append(posterTitle,launch);
   posterShade.append(posterCaption);
   poster.append(posterShade);
   const graphic=e("div","theater-visual-grid");
@@ -606,7 +606,7 @@ function mount(host,year,models,loadPackedModel){
     });
   };
   const configureScene=async()=>{
-    if(scene)return;
+    if(gltfLoader && renderer)return;
     mod=await getEngine();
     THREE=mod.THREE;
     const {GLTFLoader,OrbitControls,RoomEnvironment}=mod;
@@ -1093,7 +1093,16 @@ function mount(host,year,models,loadPackedModel){
     stage.classList.add('is-transitioning');
     if(!full){
       try{await loadFull();}
-      catch{stage.classList.remove('is-transitioning');return;}
+      catch{
+        if(ticket!==seq)return;
+        stage.classList.remove('is-transitioning');
+        setMessage('',false);
+        posterImage.src=key==='full'?def.hero:'assets/robots/'+year+'/mechanisms/'+key+'.webp';
+        posterImage.alt='CAD rendering of '+def.name+' / '+detailTitle.textContent;
+        posterTitle.textContent='CAD still · '+detailTitle.textContent;
+        launch.textContent='Retry 3D view';
+        return;
+      }
     }
     if(ticket!==seq)return;
     if(key==='full'){
@@ -1872,7 +1881,7 @@ function mount(host,year,models,loadPackedModel){
   };
 
   btnOriginal.addEventListener("click",()=>loadOriginalDetail());
-  launch.addEventListener("click",()=>choose("full"));
+  launch.addEventListener("click",()=>choose(stage.dataset.selectionRequest||"full"));
   fullNav.addEventListener("click",()=>choose("full"));
   btnFull.addEventListener("click",()=>choose("full"));
   navButtons.forEach((button,key)=>{

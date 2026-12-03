@@ -5,7 +5,7 @@ Working branch: reconstruction/industrial-editorial.
 https://github.com/T3two/design-site-7426demo/pull/8
 
 ## Resume here
-1. Inspect the new PR browser QA artifact and compare its cold homepage and binder CLS against run 13. Local Chromium 158 measurements and screenshots are in qa/evidence. Check the production-style Chromium 134 result independently.
+1. Review the PR browser QA artifact for the illustrated chapters, including the 390px shooter chapter. Run 15 passed on the preceding revision. Compare the sticky chapter indicator after jumping to a heading. Continue the reference ledger before choosing the overall direction.
 2. Complete 30-site visual research ledger; direct text retrieval is not visual examination.
 3. Compare three rendered alternatives for homepage and each robot page; record critiques before changing them.
 4. Reconcile actual binder PDFs, CAD and footage with current Markdown and robot-explorer.js. Do not add unsupported mechanisms or claims.

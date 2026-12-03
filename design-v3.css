@@ -818,3 +818,20 @@ body[data-v3-page="robot-2025"] .ricochet-hero figcaption{
   .v3-robot-page article>h1{font-size:clamp(92px,10vw,175px);margin:30px 0 18px}
   .v3-robot-page .ricochet-hero{margin-top:24px}
 }
+
+/* Chapter illustrations link the drawing directly to its interactive assembly. */
+.v3-robot-page article .mechanism-plate{
+  display:flex;flex-direction:column;align-items:stretch;float:right;
+  width:clamp(220px,34%,400px);margin:0 0 22px 26px;border:1px solid #d5cfc9;
+  background:#f3f1ec;color:#312d2c;text-decoration:none
+}
+.v3-robot-page article .mechanism-plate img{
+  display:block;width:100%;height:auto;margin:0;border:0;padding:8px
+}
+.mechanism-plate span{padding:9px 14px;border-top:1px solid #d5cfc9;font:650 14px/1.3 var(--v3-body)}
+.mechanism-plate:is(:hover,:focus-visible) span{color:#962430;text-decoration:underline}
+.v3-robot-page article>:is(h2,table){clear:both}
+@media(max-width:780px){
+  .v3-robot-page article .mechanism-plate{float:none;width:min(100%,400px);margin:0 0 18px}
+  .v3-robot-page article .mechanism-plate img{max-height:240px;object-fit:contain}
+}
