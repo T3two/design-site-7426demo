@@ -48,3 +48,19 @@ body.welcome-mode #content,html.initial-home #content{max-width:800px}
 
 .pod-machine picture{display:block;width:100%}
 @media(max-width:680px){.pod-machine>a{background:#f3f0e9}.pod-machine img{object-fit:contain}}
+
+.pod-views{padding:0;margin:12px 0 0;border:0;display:flex;flex-wrap:wrap;gap:4px}
+.pod-views[hidden]{display:none}
+.pod-views legend,.pod-views input{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.pod-views label{flex:1;cursor:pointer}
+.pod-views span{display:grid;place-items:center;min-height:44px;padding:4px 6px;border:1px solid #c6c2ba;font:600 14px/1.15 var(--pod-text)}
+.pod-views input:checked+span{background:#282627;color:white;border-color:#282627}
+.pod-views input:focus-visible+span{outline:3px solid var(--pod-red);outline-offset:2px}
+#ricochetStudy .pod-caption span{text-align:right}
+@media(min-width:901px){
+  #ricochetStudy img{height:clamp(280px,45vh,560px)}
+}
+@media(max-width:680px){
+  body.welcome-mode .menu-button,html.initial-home .menu-button{display:block!important}
+  body.welcome-mode .sidebar.open{display:block;position:fixed;top:70px;max-height:calc(100dvh - 70px)}
+}

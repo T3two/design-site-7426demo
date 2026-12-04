@@ -1,11 +1,11 @@
 # Pair of Dice reconstruction — project state
-Updated 2026-12-02. Release status: BLOCKED / draft PR #8.
+Updated 2026-12-04. Release status: BLOCKED / draft PR #8.
 Base: main at 6a8617376cfeabf3ecc6b614fb08fa5fe41d33a2.
 Working branch: reconstruction/industrial-editorial.
 https://github.com/T3two/design-site-7426demo/pull/8
 
 ## Resume here
-1. Review the next browser QA run for the chapter tracking fix. Continue the rendered reference ledger, prioritizing engineering product pages with mobile chapter navigation.
+1. Review the browser QA artifact for the homepage mechanism selector. Run 17 passed the chapter tracking change. Continue the rendered reference ledger, prioritizing engineering product pages with mobile chapter navigation.
 2. Complete 30-site visual research ledger; direct text retrieval is not visual examination.
 3. Compare three rendered alternatives for homepage and each robot page; record critiques before changing them.
 4. Reconcile actual binder PDFs, CAD and footage with current Markdown and robot-explorer.js. Do not add unsupported mechanisms or claims.

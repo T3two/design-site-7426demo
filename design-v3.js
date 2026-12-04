@@ -546,7 +546,44 @@
     if(rafId)return;
     rafId=requestAnimationFrame(()=>{rafId=0;enhance()});
   }
+  function enableRobotStudy(){
+    const figure=$('#ricochetStudy');
+    if(!figure)return;
+    const controls=figure.querySelector('fieldset'), link=figure.querySelector('a');
+    const caption=figure.querySelector('.pod-caption span');
+    const views={
+      intake:['Over-bumper intake','Pivoting roller assembly','section-4'],
+      hopper:['Extending hopper','Horizontal fuel storage','section-5'],
+      shooter:['Fixed-hood shooter','40.125° hood','section-8']
+    };
+    const originalLink=link.cloneNode(true), originalCaption=caption.textContent;
+    const binderLink=$('.pod-hero-copy .pod-link');
+    const binderLabel=binderLink.firstElementChild.textContent;
+    function selectView(){
+      const key=controls.querySelector(':checked').value, view=views[key];
+      let next=originalLink.cloneNode(true);
+      if(view){
+        const img=next.querySelector('img');
+        img.removeAttribute('srcset');
+        img.src='assets/robots/2026/mechanisms/'+key+'.webp';
+        img.alt='RICOCHET '+view[0].toLowerCase()+' isolated in CAD';
+        next.href='?page=robot-2026#'+view[2];
+        next.removeAttribute('data-page');
+        next.setAttribute('aria-label','Read the '+key+' chapter');
+      }
+      figure.querySelector('a').replaceWith(next);
+      binderLink.href=next.href;
+      if(view)binderLink.removeAttribute('data-page');
+      else binderLink.dataset.page='robot-2026';
+      binderLink.firstElementChild.textContent=view?'Read the '+key+' chapter':binderLabel;
+      caption.textContent=view?view[0]+' · '+view[1]:originalCaption;
+    }
+    controls.addEventListener('change',selectView);
+    controls.hidden=false;
+    window.addEventListener('pageshow',()=>{if(!controls.querySelector('input[value="full"]').checked)selectView()});
+  }
   document.addEventListener('DOMContentLoaded',()=>{
+    enableRobotStudy();
     buildSearch();
     document.addEventListener('click',e=>{
       const a=e.target.closest('a[data-v3-page]');

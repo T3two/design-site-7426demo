@@ -59,3 +59,6 @@ The 13 illustrated chapters use stills rendered from their corresponding optimiz
 ## Chapter tracking
 Run 16 passed. Its three-sample cold browser medians for DEADPOOL and RICOCHET were 208 and 224 ms LCP at 390 px and 232 and 240 ms at 1440 px. Both binders measured .0005 CLS at 390 px and .0006 at 1440 px, on the CI loopback network.
 The chapter indicator previously used a 180 px cutoff while fragment navigation positioned headings about 209 px from the top. It also missed the final heading on a short final chapter. After matching the actual scroll offsets and handling the document bottom, Chromium verified the active outline link after each of 240 chapter jumps across both robots at all ten specified widths, with reduced motion and external resource requests blocked.
+
+## Homepage mechanism selector
+At all ten required widths, Chromium decoded the full assembly, intake, hopper and shooter, followed each mechanism image to the matching RICOCHET binder heading, and returned using browser history. Checked for horizontal overflow after each selection. At 320, 375, 390 and 430 px the homepage menu opened and closed successfully. Desktop inspection prompted a shorter CAD image area to keep the controls visible.

@@ -27,7 +27,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="styles.css?v=workbench-2-20261113-2">
   <link rel="stylesheet" href="design-v3.css?v=3-binder-navigation">
-  <link rel="stylesheet" href="design-v4-home.css?v=1">
+  <link rel="stylesheet" href="design-v4-home.css?v=2">
   <script type="importmap">
     {"imports":{
       "three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
@@ -80,9 +80,16 @@
             <a class="pod-link" href="?page=robot-2026" data-page="robot-2026"><span>Open the 2026 binder</span><span aria-hidden="true">↗</span></a>
             <a class="pod-link" href="?page=robot-archive" data-page="robot-archive"><span>Robot archive</span><span aria-hidden="true">↗</span></a>
           </div>
-          <figure class="pod-machine">
+          <figure class="pod-machine" id="ricochetStudy">
             <a href="?page=robot-2026" data-page="robot-2026" aria-label="Explore the RICOCHET technical binder"><img src="assets/robots/2026/ricochet-1152.webp" srcset="assets/robots/2026/ricochet-640.webp 640w, assets/robots/2026/ricochet-1152.webp 1152w" sizes="(max-width: 680px) 90vw, 65vw" width="1152" height="890" alt="RICOCHET CAD assembly with red bumpers and the shooter above the hopper" fetchpriority="high" decoding="async"></a>
             <figcaption class="pod-caption"><b>RICOCHET / 2026</b><span>REBUILT · CAD assembly</span></figcaption>
+            <fieldset class="pod-views" hidden>
+              <legend>Inspect RICOCHET</legend>
+              <label><input type="radio" name="ricochet-view" value="full" checked><span>Full robot</span></label>
+              <label><input type="radio" name="ricochet-view" value="intake"><span>Intake</span></label>
+              <label><input type="radio" name="ricochet-view" value="hopper"><span>Hopper</span></label>
+              <label><input type="radio" name="ricochet-view" value="shooter"><span>Shooter</span></label>
+            </fieldset>
           </figure>
         </div>
         <div class="pod-divider"><span>Competition robots / 2025–2026</span><a href="?page=cad-library" data-page="cad-library">CAD library ↗</a></div>
@@ -1386,6 +1393,6 @@
   }, {once: true});
 })();
 </script>
-  <script src="design-v3.js?v=3-binder-navigation" defer></script>
+  <script src="design-v3.js?v=4-home-study" defer></script>
 </body>
 </html>
