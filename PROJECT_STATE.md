@@ -5,7 +5,7 @@ Working branch: reconstruction/industrial-editorial.
 https://github.com/T3two/design-site-7426demo/pull/8
 
 ## Resume here
-1. Review the PR browser QA artifact for the illustrated chapters, including the 390px shooter chapter. Run 15 passed on the preceding revision. Compare the sticky chapter indicator after jumping to a heading. Continue the reference ledger before choosing the overall direction.
+1. Review the next browser QA run for the chapter tracking fix. Continue the rendered reference ledger, prioritizing engineering product pages with mobile chapter navigation.
 2. Complete 30-site visual research ledger; direct text retrieval is not visual examination.
 3. Compare three rendered alternatives for homepage and each robot page; record critiques before changing them.
 4. Reconcile actual binder PDFs, CAD and footage with current Markdown and robot-explorer.js. Do not add unsupported mechanisms or claims.

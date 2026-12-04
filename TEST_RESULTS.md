@@ -55,3 +55,7 @@ At 1440×960 the full robot now fits below its title on both binders. Verified a
 ## Illustrated subsystem chapters
 
 The 13 illustrated chapters use stills rendered from their corresponding optimized GLBs. DEADPOOL bumpers share the drivetrain chapter and have a separate workbench still. Chromium loaded both assemblies and isolated all 14 subsystems in a software-rendered WebGL session with the pinned Three.js version supplied locally. With external requests blocked, all chapter images decoded across the ten requested widths and the selected mechanism remained visible as a still when the 3D engine failed to load. Run 15 passed on the preceding revision.
+
+## Chapter tracking
+Run 16 passed. Its three-sample cold browser medians for DEADPOOL and RICOCHET were 208 and 224 ms LCP at 390 px and 232 and 240 ms at 1440 px. Both binders measured .0005 CLS at 390 px and .0006 at 1440 px, on the CI loopback network.
+The chapter indicator previously used a 180 px cutoff while fragment navigation positioned headings about 209 px from the top. It also missed the final heading on a short final chapter. After matching the actual scroll offsets and handling the document bottom, Chromium verified the active outline link after each of 240 chapter jumps across both robots at all ten specified widths, with reduced motion and external resource requests blocked.

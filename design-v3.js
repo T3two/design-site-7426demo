@@ -514,9 +514,22 @@
       bar.style.width=Math.max(0,Math.min(100,(scrollY/max)*100))+'%';
     }
     if(!body.classList.contains('v3-robot-page')||!chapterHeaders.length)return;
-    const now=chapterHeaders.filter(h=>h.getBoundingClientRect().top<180).at(-1);
+    const landingLine=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+      +parseFloat(getComputedStyle(chapterHeaders[0]).scrollMarginTop)+1;
+    const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-1;
+    const now=atEnd?chapterHeaders.at(-1):chapterHeaders.filter(h=>h.getBoundingClientRect().top<=landingLine).at(-1);
     const title=now?.textContent?.trim()||'Engineering file';
-    $$('.outline-links a').forEach(a=>a.setAttribute('aria-current',now&&a.hash==='#'+now.id?'true':'false'));
+    for(const link of $$('.outline-links a')){
+      const current=Boolean(now && link.hash==='#'+now.id);
+      if(link.getAttribute('aria-current')===String(current))continue;
+      link.setAttribute('aria-current',String(current));
+      if(current){
+        const strip=link.parentElement;
+        const bounds=strip.getBoundingClientRect(),item=link.getBoundingClientRect();
+        if(item.left<bounds.left || item.right>bounds.right)
+          strip.scrollLeft+=item.left-bounds.left;
+      }
+    }
     if(scrollY>700&&!mobile.matches){
       let marker=$('.v3-chapter-marker');
       if(!marker){
