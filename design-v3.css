@@ -162,15 +162,6 @@ article .workbench-jump:hover{background:#f3ece9}
 .v3-welcome-upper>span:nth-child(1),.v3-welcome-lower>span:nth-child(1){color:#534d49}
 .v3-welcome-upper>span:nth-child(2),.v3-welcome-lower>span:last-child{justify-self:end;color:#d9cec6}
 .v3-welcome-lower>span:nth-child(2){display:none}
-.v3-studio-link{
-  position:absolute;z-index:8;right:clamp(32px,5vw,82px);bottom:115px;
-  display:flex;align-items:center;gap:20px;color:#fff;
-  font:750 10px/1.2 var(--v3-body);letter-spacing:.08em;
-  border-bottom:1px solid rgba(255,255,255,.4);padding:8px 2px;text-decoration:none;
-  transition:color .2s,border-color .2s
-}
-.v3-studio-link:hover{color:#ffc4cc;border-bottom-color:#ffc4cc;text-decoration:none}
-
 /* PROJECTS — real competition CAD, no generic 3D substitutes */
 .v3-featured{display:none;background:#f5f2ec;color:#1b1c1d;padding:clamp(70px,7vw,130px) clamp(24px,6.5vw,110px) 0}
 .welcome-mode .v3-featured,html.initial-home .v3-featured{display:block}
@@ -251,7 +242,9 @@ article .workbench-jump:hover{background:#f3ece9}
 .v3-featured-tail>a span{margin-left:18px}
 
 /* ENGINEERING ARTICLES — product exposition in place of oversized generic cards */
-.v3-robot-page .page-intro{display:none}
+.v3-robot-page .page-intro,html.initial-binder .page-intro{display:none}
+html.initial-binder #content{min-height:100vh;visibility:hidden}
+#navigation:empty + .sidebar-note{visibility:hidden}
 .v3-robot-page .content-shell{max-width:1600px;padding-top:34px}
 .v3-robot-page .breadcrumbs{margin-bottom:36px}
 .v3-robot-page article{max-width:1220px}
@@ -283,7 +276,7 @@ article .workbench-jump:hover{background:#f3ece9}
 }
 .v3-robot-page .ricochet-hero img{
   display:block;width:100%;height:clamp(360px,54vw,730px);
-  object-fit:contain;background:#202329;padding:clamp(15px,4vw,54px);
+  object-fit:contain;background:#e8e6e0;padding:clamp(15px,4vw,54px);
 }
 .v3-robot-page .ricochet-hero figcaption{
   background:#202329;color:#c9c4bd;border-color:#3c4043;
@@ -303,7 +296,8 @@ article .workbench-jump:hover{background:#f3ece9}
   border-top:1px solid #d5cec8
 }
 .v3-robot-page .robot-theater{margin:35px 0 80px}
-.v3-robot-page article table{max-width:950px}
+/* The table scrolls inside the reading column on compact screens. */
+.v3-robot-page article table{min-width:0;max-width:min(100%,950px)}
 .v3-robot-page .ricochet-inline{background:#ece8e2;border:0}
 .v3-robot-page article>p:has(>em:only-child){letter-spacing:.015em}
 .v3-page-issue{
@@ -459,7 +453,6 @@ article .workbench-jump:hover{background:#f3ece9}
  .welcome-scene-caption{bottom:23px;left:20px;font-size:13px}
  .welcome-scene-caption small{font-size:8px}
  .v3-welcome-upper,.v3-welcome-lower{display:none}
- .v3-studio-link{right:17px;bottom:8px;font-size:9px;z-index:9;padding:8px;background:#1d1e22}
  .v3-featured{padding:70px 21px 0}
  .v3-featured-grid{grid-template-columns:1fr;gap:28px}
  .v3-project-image{height:clamp(300px,66vw,510px)}
@@ -489,7 +482,6 @@ article .workbench-jump:hover{background:#f3ece9}
  .brand-mark{display:none}
  .welcome-options{gap:6px}
  .welcome-option-copy strong{font-size:19px}
- .v3-studio-link{font-size:8px}
  .v3-project-info p{font-size:12px}
  .v3-project-info h3{font-size:51px}
  .v3-featured-tail{align-items:flex-start;flex-direction:column}
@@ -758,12 +750,10 @@ footer,.footer-links a{color:#5b5552}
 .v3-learning-page .intro-stamp span:last-child{color:#f0bfc4}
 .v3-learning-page article .v3-learning-illustration strong{color:#f9f6f0}
 
-/* The 2025 CAD poster itself is pale/off-white. Show it as its real
-   illustration on warm paper; avoid a glaring off-white rectangle on black. */
+/* A transparent render preserves the original 2025 CAD colors on paper. */
 body[data-v3-page="robot-2025"] .ricochet-hero{background:#e9e6df}
 body[data-v3-page="robot-2025"] .ricochet-hero img{
-  background:#e9e6df;mix-blend-mode:multiply;
-  filter:contrast(1.18) saturate(1.10)
+  background:#e9e6df
 }
 body[data-v3-page="robot-2025"] .ricochet-hero figcaption{
   background:#e9e6df;color:#504b48;border-color:#d4cec8
@@ -790,4 +780,58 @@ body[data-v3-page="robot-2025"] .ricochet-hero figcaption{
  .welcome-center{padding-inline:17px}
  .welcome-option{padding:10px}
  .welcome-option-copy strong{font-size:17px}
+}
+
+/* Inline references stay identifiable within paragraphs and reading lists. */
+#content :is(p, li) > a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: .16em;
+}
+
+.v3-page-issue nav{display:flex;align-items:center;gap:12px}
+.v3-page-issue nav :is(a,select){
+  min-height:44px;font:650 14px/1.2 var(--v3-body);letter-spacing:normal;
+}
+.v3-page-issue nav a{
+  display:inline-flex;align-items:center;padding:0 14px;background:#952631;
+  color:white;text-decoration:none;
+}
+.v3-page-issue select{
+  max-width:10.5rem;border:1px solid #aaa39c;background:var(--v3-paper,#faf9f6);
+  color:#252527;padding:0 8px;
+}
+@media(max-width:680px){
+  .v3-page-issue{flex-wrap:wrap}
+  .v3-page-issue nav{flex-basis:100%;min-width:0;gap:8px}
+}
+@media(max-width:480px){
+  .topbar{gap:8px}
+  .topbar .brand{flex:1 1 0}
+  .brand-copy{min-width:0;white-space:normal}
+  .v3-header-actions{margin-left:0;flex-shrink:0}
+  .v3-page-issue nav a{white-space:nowrap}
+  .v3-page-issue select{min-width:0;flex:1}
+}
+
+@media(min-width:951px){
+  .v3-robot-page .ricochet-hero img{height:clamp(320px,51vh,570px);padding:12px}
+  .v3-robot-page article>h1{font-size:clamp(92px,10vw,175px);margin:30px 0 18px}
+  .v3-robot-page .ricochet-hero{margin-top:24px}
+}
+
+/* Chapter illustrations link the drawing directly to its interactive assembly. */
+.v3-robot-page article .mechanism-plate{
+  display:flex;flex-direction:column;align-items:stretch;float:right;
+  width:clamp(220px,34%,400px);margin:0 0 22px 26px;border:1px solid #d5cfc9;
+  background:#f3f1ec;color:#312d2c;text-decoration:none
+}
+.v3-robot-page article .mechanism-plate img{
+  display:block;width:100%;height:auto;margin:0;border:0;padding:8px
+}
+.mechanism-plate span{padding:9px 14px;border-top:1px solid #d5cfc9;font:650 14px/1.3 var(--v3-body)}
+.mechanism-plate:is(:hover,:focus-visible) span{color:#962430;text-decoration:underline}
+.v3-robot-page article>:is(h2,table){clear:both}
+@media(max-width:780px){
+  .v3-robot-page article .mechanism-plate{float:none;width:min(100%,400px);margin:0 0 18px}
+  .v3-robot-page article .mechanism-plate img{max-height:240px;object-fit:contain}
 }

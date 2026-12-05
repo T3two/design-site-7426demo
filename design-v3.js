@@ -24,7 +24,7 @@
     'robot-2025':[
       ['The drivetrain','28 × 28 in / MK4i','drivetrain'],
       ['The elevator','Three stages / 24:1 drive','elevator'],
-      ['The wrist','48:1 carriage movement','carriage'],
+      ['The wrist','48:1 wrist drive','carriage'],
       ['Dual-purpose claw','CORAL and ALGAE rollers','claw'],
       ['Endgame','Deep-cage climber','climber']
     ]
@@ -167,8 +167,29 @@
   function makeIssue(article,page){
     if(article.querySelector('.v3-page-issue'))return;
     const issue=document.createElement('div');issue.className='v3-page-issue';
-    issue.innerHTML='<span>THE ENGINEERING FILE / '+(page==='robot-2026'?'26':'25')+'</span>'+
-      '<span>FIRST ROBOTICS / TEAM 7426</span>';
+    const season=document.createElement('span');
+    season.textContent=page==='robot-2026'?'2026 / REBUILT':'2025 / REEFSCAPE';
+    const controls=document.createElement('nav');
+    controls.setAttribute('aria-label','Binder shortcuts');
+    const viewer=document.createElement('a');
+    viewer.href='#robot-explorer';
+    viewer.textContent='CAD workbench';
+    const chapters=document.createElement('select');
+    chapters.setAttribute('aria-label','Jump to binder chapter');
+    chapters.add(new Option('Jump to chapter…',''));
+    for(const heading of article.querySelectorAll(':scope > h2[id]')){
+      chapters.add(new Option(heading.textContent.split(' / ')[0],heading.id));
+    }
+    chapters.addEventListener('change',()=>{
+      const target=document.getElementById(chapters.value);
+      if(!target)return;
+      location.hash=target.id;
+      target.tabIndex=-1;
+      target.focus({preventScroll:true});
+      chapters.value='';
+    });
+    controls.append(viewer,chapters);
+    issue.append(season,controls);
     article.prepend(issue);
   }
   function makeNarrative(article,page){
@@ -180,7 +201,7 @@
     const left=document.createElement('div');
     const kicker=document.createElement('span');kicker.className='v3-narrative-kicker';
     kicker.textContent='THE MECHANISMS / '+(page==='robot-2026'?'REBUILT':'REEFSCAPE');
-    const heading=document.createElement('h2');heading.textContent='Every part has a reason.';
+    const heading=document.createElement('h2');heading.textContent=page==='robot-2026'?'Inside RICOCHET':'Inside DEADPOOL';
     left.append(kicker,heading);
     const list=document.createElement('div');list.className='v3-narrative-list';
     for(const [idx,entry] of robotChapters[page].entries()){
@@ -285,8 +306,8 @@
     section.className='v3-evolution';
     section.setAttribute('aria-label','Documented robot design comparisons');
     section.innerHTML='<div class="v3-evolution-header"><span class="v3-evolution-eyebrow">ENGINEERING REVISION / TECHNICAL BINDER</span>'+
-      '<div class="v3-evolution-title"><h2>DESIGN IS A SERIES<br>OF <em>DECISIONS.</em></h2>'+
-      '<p>Compare the constraints and revisions in the team’s own documentation. These are written design records, not fabricated historical 3D models.</p></div></div>'+
+      '<div class="v3-evolution-title"><h2>Subsystem revisions</h2>'+
+      '<p>Select a subsystem to compare its earlier design with the revision recorded in the team binder.</p></div></div>'+
       '<div class="v3-evolution-tabs" role="tablist" aria-label="Subsystem design comparisons"></div>'+
       '<div class="v3-evolution-pair" role="tabpanel" tabindex="0">'+
       '<div class="v3-evolution-before"><span>01 / EARLIER DIRECTION</span><h3></h3><strong></strong><p></p></div>'+
@@ -493,9 +514,22 @@
       bar.style.width=Math.max(0,Math.min(100,(scrollY/max)*100))+'%';
     }
     if(!body.classList.contains('v3-robot-page')||!chapterHeaders.length)return;
-    const now=chapterHeaders.filter(h=>h.getBoundingClientRect().top<180).at(-1);
+    const landingLine=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+      +parseFloat(getComputedStyle(chapterHeaders[0]).scrollMarginTop)+1;
+    const atEnd=scrollY+innerHeight>=document.documentElement.scrollHeight-1;
+    const now=atEnd?chapterHeaders.at(-1):chapterHeaders.filter(h=>h.getBoundingClientRect().top<=landingLine).at(-1);
     const title=now?.textContent?.trim()||'Engineering file';
-    $$('.outline-links a').forEach(a=>a.setAttribute('aria-current',now&&a.hash==='#'+now.id?'true':'false'));
+    for(const link of $$('.outline-links a')){
+      const current=Boolean(now && link.hash==='#'+now.id);
+      if(link.getAttribute('aria-current')===String(current))continue;
+      link.setAttribute('aria-current',String(current));
+      if(current){
+        const strip=link.parentElement;
+        const bounds=strip.getBoundingClientRect(),item=link.getBoundingClientRect();
+        if(item.left<bounds.left || item.right>bounds.right)
+          strip.scrollLeft+=item.left-bounds.left;
+      }
+    }
     if(scrollY>700&&!mobile.matches){
       let marker=$('.v3-chapter-marker');
       if(!marker){
@@ -512,7 +546,46 @@
     if(rafId)return;
     rafId=requestAnimationFrame(()=>{rafId=0;enhance()});
   }
+  function enableRobotStudy(){
+    const figure=$('#ricochetStudy');
+    if(!figure)return;
+    const controls=figure.querySelector('fieldset'), link=figure.querySelector('a');
+    const caption=figure.querySelector('.pod-caption span');
+    const views={
+      intake:['Over-bumper intake','Over-bumper roller','section-4','When the intake bearings came out, we switched the roller from a live axle to a dead axle.'],
+      hopper:['Extending hopper','Drawer slides','section-5','We used cabinet drawer slides to extend the hopper. Bearings along its front wall keep it from rubbing against the intake.'],
+      shooter:['Fixed-hood shooter','40.125° hood','section-8','After Arizona, we added one-inch aluminum backrollers. We wanted less backspin so fuel would stop bouncing back toward the neutral zone.']
+    };
+    const originalLink=link.cloneNode(true), originalCaption=caption.textContent;
+    const binderLink=$('.pod-hero-copy .pod-link');
+    const binderLabel=binderLink.firstElementChild.textContent;
+    const note=$('.pod-hero-copy p'), overview=note.textContent;
+    function selectView(){
+      const key=controls.querySelector(':checked').value, view=views[key];
+      let next=originalLink.cloneNode(true);
+      if(view){
+        const img=next.querySelector('img');
+        img.removeAttribute('srcset');
+        img.src='assets/robots/2026/mechanisms/'+key+'.webp';
+        img.alt='RICOCHET '+view[0].toLowerCase()+' isolated in CAD';
+        next.href='?page=robot-2026#'+view[2];
+        next.removeAttribute('data-page');
+        next.setAttribute('aria-label','Read the '+key+' chapter');
+      }
+      figure.querySelector('a').replaceWith(next);
+      binderLink.href=next.href;
+      if(view)binderLink.removeAttribute('data-page');
+      else binderLink.dataset.page='robot-2026';
+      binderLink.firstElementChild.textContent=view?'Read the '+key+' chapter':binderLabel;
+      note.textContent=view?view[3]:overview;
+      caption.textContent=view?view[0]+' · '+view[1]:originalCaption;
+    }
+    controls.addEventListener('change',selectView);
+    controls.hidden=false;
+    window.addEventListener('pageshow',()=>{if(!controls.querySelector('input[value="full"]').checked)selectView()});
+  }
   document.addEventListener('DOMContentLoaded',()=>{
+    enableRobotStudy();
     buildSearch();
     document.addEventListener('click',e=>{
       const a=e.target.closest('a[data-v3-page]');
@@ -521,10 +594,10 @@
       e.preventDefault();go(a.dataset.v3Page);
     });
     const container=$('#content');
-    if(container)new MutationObserver(scheduleUpdate).observe(container,{childList:true,subtree:false});
+    container?.addEventListener('binder-content-ready',enhance);
     window.addEventListener('popstate',scheduleUpdate);
     window.addEventListener('scroll',()=>requestAnimationFrame(updateScroll),{passive:true});
     window.addEventListener('resize',()=>requestAnimationFrame(updateScroll),{passive:true});
-    scheduleUpdate();
+    enhance();
   },{once:true});
 })();

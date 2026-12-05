@@ -1,0 +1,137 @@
+name: Reconstruction browser QA
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'index.html'
+      - 'design-v4-home.css'
+      - 'design-v3.js'
+      - 'design-v3.css'
+      - 'styles.css'
+      - 'robot-explorer.js'
+      - 'navigation.json'
+      - 'content/**'
+      - 'assets/robots/**'
+      - 'assets/vendor/**'
+      - 'qa/navigation-performance.cjs'
+      - 'tests/design-v3-accessibility.cjs'
+      - '.github/workflows/reconstruction-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          path: after
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          persist-credentials: false
+          path: before
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependencies
+        run: |
+          npm install --no-save --ignore-scripts playwright@1.51.1 axe-core@4.10.3
+          npx playwright install --with-deps chromium
+      - name: Serve both revisions
+        run: |
+          python3 -m http.server 8011 --bind 127.0.0.1 --directory before > /tmp/pod-before.log 2>&1 &
+          python3 -m http.server 8012 --bind 127.0.0.1 --directory after > /tmp/pod-after.log 2>&1 &
+      - name: Browser checks and screenshots
+        run: |
+          mkdir -p qa
+          node --input-type=module <<'JS'
+          import { chromium } from 'playwright';
+          import { writeFile, readFile } from 'node:fs/promises';
+          const browser = await chromium.launch({args:['--no-sandbox']});
+          const report = [];
+          const widths = [320,375,390,430,768,1024,1280,1440,1920,2560];
+          const failures = [];
+          for (const [revision,port] of [['before',8011],['after',8012]]) {
+            const nav = JSON.parse(await readFile(revision+'/navigation.json','utf8'));
+            const allRoutes = nav.flatMap(g=>g.items.flatMap(i=>[i.id,...(i.children||[]).map(c=>c.id)]));
+            for (const width of widths) {
+              const device = String(width);
+              const viewport = {width,height:width<768?844:960};
+              const page = await browser.newPage({viewport, reducedMotion:'reduce'});
+              const errors = [];
+              page.on('pageerror', e=>errors.push(String(e)));
+              await page.addInitScript(()=>{
+                window.qaMetrics={lcp:null,cls:0};
+                try { new PerformanceObserver(list=>{for(const entry of list.getEntries()) window.qaMetrics.lcp=entry.startTime;}).observe({type:'largest-contentful-paint',buffered:true}); }catch{}
+                try { new PerformanceObserver(list=>{for(const entry of list.getEntries()) if(!entry.hadRecentInput) window.qaMetrics.cls+=entry.value;}).observe({type:'layout-shift',buffered:true}); }catch{}
+              });
+              const routes = [390,768,1440].includes(width) ? allRoutes : ['home','robot-2026','robot-2025','design-teaching'];
+              for(const route of routes){
+                try {
+                  errors.length=0;
+                  const response=await page.goto('http://127.0.0.1:'+port+'/?page='+route,{waitUntil:'domcontentloaded',timeout:30000});
+                  await page.waitForFunction(()=>document.querySelector('#navigation a.active') && !document.querySelector('#content')?.textContent.includes('Loading content'),{},{timeout:12000});
+                  await page.evaluate(async()=>{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3000))])});
+                  await page.waitForTimeout(500);
+                  const detail=await page.evaluate(()=>({
+                    active:document.querySelector('#navigation a.active')?.dataset.page,
+                    overflow:document.documentElement.scrollWidth>innerWidth+2,
+                    metrics:window.qaMetrics,
+                    brokenImages:[...document.images].filter(i=>i.complete&&!i.naturalWidth&&i.getBoundingClientRect().width>0).map(i=>i.getAttribute('src')),
+                    failedPage:document.querySelector('#content')?.textContent.includes('Page could not be loaded'),
+                    hero:document.querySelector('#welcomeTitle')?.getBoundingClientRect().width,
+                    studio:!!document.querySelector('a[href*="ace-studio"]')
+                  }));
+                  if([390,1440].includes(width)||['home','robot-2026','robot-2025','design-teaching'].includes(route)){
+                    await page.screenshot({path:'qa/'+revision+'-'+device+'-'+route+'.png',animations:'disabled',fullPage:route==='home',timeout:30000});
+                  }
+                  report.push({revision,device,route,http:response?.status(),...detail,errors:[...errors]});
+                  if(revision==='after' && (response?.status()!==200||detail.active!==route||detail.failedPage||detail.overflow||detail.brokenImages.length>0||errors.length>0||(route==='home'&&detail.studio))) failures.push({revision,device,route,detail});
+                  if(revision==='after' && route==='home'){
+                    await page.locator('#welcomeGateway a[data-page="robot-2026"]').first().click({timeout:10000});
+                    await page.waitForFunction(()=>new URLSearchParams(location.search).get('page')==='robot-2026' && document.querySelector('#navigation a.active')?.dataset.page==='robot-2026');
+                    await page.goBack();
+                    await page.waitForFunction(()=>document.body.classList.contains('welcome-mode'));
+                  }
+                }catch(error){report.push({revision,device,route,error:String(error)});if(revision==='after')failures.push({device,route,error:String(error)})}
+              }
+              await page.close();
+            }
+          }
+          const offlinePage = await browser.newPage();
+          await offlinePage.route('**/*', request => {
+            if(new URL(request.request().url()).hostname === '127.0.0.1') return request.continue();
+            return request.abort();
+          });
+          for(const year of [2025,2026]){
+            await offlinePage.goto('http://127.0.0.1:8012/?page=robot-'+year,{waitUntil:'domcontentloaded'});
+            await offlinePage.locator('.theater-read-more').waitFor();
+            const chapter = offlinePage.locator('.outline-links a').filter({hasText:'Drivetrain'}).first();
+            await chapter.click();
+            const destination = await chapter.getAttribute('href');
+            const heading = offlinePage.locator(destination);
+            if(!(await heading.textContent()).includes('Drivetrain') || new URL(offlinePage.url()).hash!==destination){
+              failures.push({year,error:'Binder chapter unavailable without external services'});
+            }
+          }
+          await offlinePage.close();
+          await browser.close();
+          await writeFile('qa/results.json',JSON.stringify({report,failures},null,2));
+          console.log(JSON.stringify({failures,measurements:report.filter(x=>x.route==='home')},null,2));
+          if(failures.length)process.exitCode=1;
+          JS
+      - name: Measure fresh and repeat visits
+        run: node after/qa/navigation-performance.cjs
+      - name: Check accessibility on the candidate
+        if: always()
+        env:
+          QA_BASE_URL: http://127.0.0.1:8012
+        run: node after/tests/design-v3-accessibility.cjs
+      - name: Save screenshots and measurements
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reconstruction-browser-qa
+          path: qa/

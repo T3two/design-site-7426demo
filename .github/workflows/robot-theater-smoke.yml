@@ -15,8 +15,7 @@ on:
       - 'assets/welcome/**'
       - 'tests/welcome-startup-smoke.cjs'
       - 'tests/fast-robot-preview.cjs'
-      - 'tests/ace-comic-3d.cjs'
-      - 'tests/ace-original-joints-studio.cjs'
+      - 'scripts/test-ace-browser.mjs'
       - 'tests/robot-interactions-smoke.cjs'
       - 'tests/robot-theater-smoke.cjs'
       - '.github/workflows/robot-theater-smoke.yml'
@@ -50,10 +49,8 @@ jobs:
           sleep 3
       - name: Verify instant welcome paint (desktop and mobile)
         run: node tests/welcome-startup-smoke.cjs
-      - name: Verify comic-styled 3D Ace actually renders
-        run: node tests/ace-comic-3d.cjs
-      - name: Verify original Ace joint animation Studio
-        run: node tests/ace-original-joints-studio.cjs
+      - name: Verify shared Ace model, poster and retired Studio route
+        run: node scripts/test-ace-browser.mjs
       - name: Check curated robot archive and binder-backed DEADPOOL page
         run: node tests/archive-curation-smoke.cjs
       - name: Verify fast 2025 and 2026 CAD models

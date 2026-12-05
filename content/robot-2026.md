@@ -5,7 +5,7 @@
 RICOCHET is our 2026 robot. Its architecture puts a full-width over-bumper intake, horizontally extending fuel hopper, feeder, rotating turret, fixed-hood flywheel shooter, and compact telescoping climber on a **27 × 27-inch swerve chassis**. The mechanism details and design changes below are taken from **Pair of Dice Robotics, RICOCHET Technical Binder (2025–2026), pages 4–18**. Where the binder gives a design goal rather than a measured result, this page keeps that distinction.
 
 <figure class="ricochet-hero">
-  <img src="assets/document-image-2.png" alt="CAD render of RICOCHET's complete 2026 robot assembly" loading="lazy">
+  <img src="assets/robots/2026/ricochet-1152.webp" srcset="assets/robots/2026/ricochet-640.webp 640w, assets/robots/2026/ricochet-1152.webp 1152w" sizes="(max-width: 680px) 90vw, 75vw" width="1152" height="890" alt="RICOCHET CAD assembly with red bumpers and the shooter above the hopper" fetchpriority="high" decoding="async">
   <figcaption>RICOCHET / 2026 — the full REBUILT competition robot in CAD.</figcaption>
 </figure>
 
@@ -32,6 +32,8 @@ The binder identifies the **intake → hopper → feeder → shooter** sequence,
 
 ## Drivetrain
 
+<a class="mechanism-plate" href="#robot-explorer" data-explore-system="drivetrain" aria-label="Inspect RICOCHET drivetrain in 3D"><img src="assets/robots/2026/mechanisms/drivetrain.webp" width="720" height="552" loading="lazy" decoding="async" alt="RICOCHET drivetrain assembly isolated from the robot CAD"><span>Inspect drivetrain in 3D ↗</span></a>
+
 The chassis uses **SDS MK5N swerve modules** with **R3 drive reduction**, **4-inch high-grip molded wheels**, **Kraken X60 drive motors**, and **Kraken X44 steering motors**, with **field-oriented control**.
 
 | Chassis part | Binder specification |
@@ -44,9 +46,10 @@ The chassis uses **SDS MK5N swerve modules** with **R3 drive reduction**, **4-in
 
 *Binder reference: p. 5.*
 
-<a class="workbench-jump" href="#robot-explorer" data-explore-system="drivetrain">↑ Inspect drivetrain CAD</a>
 
 ## Intake
+
+<a class="mechanism-plate" href="#robot-explorer" data-explore-system="intake" aria-label="Inspect RICOCHET intake in 3D"><img src="assets/robots/2026/mechanisms/intake.webp" width="720" height="552" loading="lazy" decoding="async" alt="RICOCHET intake assembly isolated from the robot CAD"><span>Inspect intake in 3D ↗</span></a>
 
 The team's over-bumper intake was chosen to gather FUEL quickly and maximize the number of balls collected. A **Kraken X60** drives the **1.5-inch polycarbonate tube rollers**. The pivot uses **two Kraken X60 motors** and **1/4-inch 7075-aluminum pivot plates**.
 
@@ -66,9 +69,10 @@ The final mechanism shown in the binder is an over-bumper intake; it is not the 
 
 *Binder references: pp. 6 and 17.*
 
-<a class="workbench-jump" href="#robot-explorer" data-explore-system="intake">↑ Inspect intake CAD</a>
 
 ## Hopper
+
+<a class="mechanism-plate" href="#robot-explorer" data-explore-system="hopper" aria-label="Inspect RICOCHET hopper in 3D"><img src="assets/robots/2026/mechanisms/hopper.webp" width="720" height="552" loading="lazy" decoding="async" alt="RICOCHET hopper assembly isolated from the robot CAD"><span>Inspect hopper in 3D ↗</span></a>
 
 The hopper holds FUEL collected by the intake. Its **horizontal extension** was a deliberate tradeoff: more storage when extended, and a lower profile to travel under the trench when retracted. The front wall projects slightly **beyond the intake** to help protect it during contact with other robots, field walls, and field elements.
 
@@ -76,9 +80,10 @@ The binder specifies **four 1/8-inch SRPP enclosure plates**, **repurposed cabin
 
 *Binder reference: p. 7.*
 
-<a class="workbench-jump" href="#robot-explorer" data-explore-system="hopper">↑ Inspect hopper CAD</a>
 
 ## Feeder / queuer
+
+<a class="mechanism-plate" href="#robot-explorer" data-explore-system="feeder-queuer" aria-label="Inspect RICOCHET feeder / queuer in 3D"><img src="assets/robots/2026/mechanisms/feeder-queuer.webp" width="720" height="552" loading="lazy" decoding="async" alt="RICOCHET feeder / queuer assembly isolated from the robot CAD"><span>Inspect feeder / queuer in 3D ↗</span></a>
 
 The feeder transfers FUEL from the intake and hopper to the shooter. Its **five guiding belts** move game pieces through the robot, with **1/4-inch aluminum side plates** supporting the belt structure. **Angled LEXAN plates** form an indexing area in which balls collect under gravity.
 
@@ -86,9 +91,10 @@ Near the shooter's entrance, spinning **helicopter blades** are intended to prev
 
 *Binder reference: p. 8. The binder calls the motors “Kraken 44”; this page does not infer an unstated motor variant.*
 
-<a class="workbench-jump" href="#robot-explorer" data-explore-system="feeder-queuer">↑ Inspect feeder / queuer CAD</a>
 
 ## Turret and field vision
+
+<a class="mechanism-plate" href="#robot-explorer" data-explore-system="turret" aria-label="Inspect RICOCHET turret in 3D"><img src="assets/robots/2026/mechanisms/turret.webp" width="720" height="552" loading="lazy" decoding="async" alt="RICOCHET turret assembly isolated from the robot CAD"><span>Inspect turret in 3D ↗</span></a>
 
 The shooter sits on a **370-degree turret**. The design intent was to shoot from a range of field positions, including while the chassis moves, without always turning the whole robot. The turret uses **custom machined hardware** and a **custom energy chain**, **3D-printed in PLA Matte**, to accommodate motion.
 
@@ -96,9 +102,10 @@ The binder documents **three Limelights** for field pose, with a custom mount in
 
 *Binder reference: p. 9. The plate-thickness fraction in the binder's turret bullet is illegible/incorrectly typeset, so no thickness is asserted here.*
 
-<a class="workbench-jump" href="#robot-explorer" data-explore-system="turret">↑ Inspect turret CAD</a>
 
 ## Shooter / fixed-angle flywheel
+
+<a class="mechanism-plate" href="#robot-explorer" data-explore-system="shooter" aria-label="Inspect RICOCHET shooter in 3D"><img src="assets/robots/2026/mechanisms/shooter.webp" width="720" height="552" loading="lazy" decoding="async" alt="RICOCHET shooter assembly isolated from the robot CAD"><span>Inspect shooter in 3D ↗</span></a>
 
 RICOCHET's flywheel shooter was designed around the goal of shooting while moving. To simplify controls, the team settled on a **fixed hood angle of 40.125°** instead of the adjustable hood shown in earlier concepts.
 
@@ -128,9 +135,10 @@ The post-Arizona design should not be described merely as a cosmetic shooter cha
 
 *Binder references: pp. 10, 15 and 18.*
 
-<a class="workbench-jump" href="#robot-explorer" data-explore-system="shooter">↑ Inspect shooter CAD</a>
 
 ## Climber / L1 rung
+
+<a class="mechanism-plate" href="#robot-explorer" data-explore-system="climber" aria-label="Inspect RICOCHET climber in 3D"><img src="assets/robots/2026/mechanisms/climber.webp" width="720" height="552" loading="lazy" decoding="async" alt="RICOCHET climber assembly isolated from the robot CAD"><span>Inspect climber in 3D ↗</span></a>
 
 The climber targets the **L1 rung**, while leaving space for the hopper and shooter. Its final design uses a **three-stage telescoping arm** with a maximum documented extension of **30 inches**, driven by a **Kraken X60 at 45:1 gearing**. The **hook** and **mounting plates** are **7075 aluminum**.
 
@@ -140,15 +148,15 @@ The binder shows three proposed climber concepts, but explicitly says those earl
 
 *Binder references: pp. 11 and 16.*
 
-<a class="workbench-jump" href="#robot-explorer" data-explore-system="climber">↑ Inspect climber CAD</a>
 
 ## Bumpers and protection
+
+<a class="mechanism-plate" href="#robot-explorer" data-explore-system="bumpers" aria-label="Inspect RICOCHET bumper in 3D"><img src="assets/robots/2026/mechanisms/bumpers.webp" width="720" height="552" loading="lazy" decoding="async" alt="RICOCHET bumper assembly isolated from the robot CAD"><span>Inspect bumper in 3D ↗</span></a>
 
 Custom bumper brackets help speed up installation and removal. In the imported CAD archive, the bumper assembly can be isolated from the chassis. The binder does not specify bumper material, fastening torque, or measured impact performance.
 
 *Binder reference: p. 5.*
 
-<a class="workbench-jump" href="#robot-explorer" data-explore-system="bumpers">↑ Inspect bumper CAD</a>
 
 ## Three documented robot positions
 

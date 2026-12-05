@@ -1,5 +1,6 @@
 const {chromium}=require('playwright');
 const axeScript=require.resolve('axe-core/axe.min.js');
+const baseUrl = process.env.QA_BASE_URL || 'http://127.0.0.1:8765';
 async function run(){
   const browser=await chromium.launch({headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
   let failures=[];
@@ -12,7 +13,7 @@ async function run(){
     ];
     const page=await browser.newPage({viewport:{width:1366,height:900},reducedMotion:'reduce'});
     for(const [name,url] of cases){
-      await page.goto('http://127.0.0.1:8765'+url,{waitUntil:'domcontentloaded'});
+      await page.goto(baseUrl+url,{waitUntil:'domcontentloaded'});
       await page.waitForFunction((name)=>{
         const page=new URLSearchParams(location.search).get('page')||'home';
         return window.__designV3QA?.page===page&&
@@ -31,7 +32,7 @@ async function run(){
       console.log('A11Y_PAGE_RESULT '+JSON.stringify({page:name,passes:audit.passes.length,findings:rows}));
       if(rows.length)failures.push({page:name,issues:rows});
     }
-    await page.goto('http://127.0.0.1:8765/',{waitUntil:'domcontentloaded'});
+    await page.goto(baseUrl+'/',{waitUntil:'domcontentloaded'});
     await page.waitForFunction(()=>window.__designV3QA?.searchReady);
     await page.locator('[data-v3-search]').click();
     await page.addScriptTag({path:axeScript});

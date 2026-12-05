@@ -21,7 +21,7 @@ const seasons={
     actionName:"Watch RICOCHET drive & shoot", actionSubsystem:"shooter", actionTitle:"FUEL / SCORING SEQUENCE"
   },
   "2025":{
-    name:"DEADPOOL", season:"REEFSCAPE", hero:"models/preview/posters/2025.jpg",
+    name:"DEADPOOL", season:"REEFSCAPE", hero:"assets/robots/2025/deadpool-640.webp",
     intro:"DEADPOOL / 2025 REEFSCAPE. Inspect the CAD alongside specifications documented in the team's 11-page technical binder.",
     pieces:[
       ["drivetrain","SDS MK4i drivetrain","28 × 28-inch chassis; SDS MK4i L2 swerve modules with 4-inch Colson wheels, Kraken motors, and field-oriented control. Binder p. 2."],
@@ -105,17 +105,17 @@ function mount(host,year,models,loadPackedModel){
   const viewport=e("div","theater-viewport");
   const canvasHome=e("div","theater-canvas-home");
   const poster=e("div","theater-poster");
-  if(def.hero){
-    const img=e("img");
-    img.src=def.hero;
-    img.alt="CAD rendering of "+def.name;
-    poster.append(img);
-  }else poster.append(e("div","theater-poster-word",def.name));
+  const posterImage=e("img");
+  posterImage.src=def.hero;
+  posterImage.alt="CAD rendering of "+def.name;
+  poster.append(posterImage);
   const posterShade=e("div","theater-poster-shade");
   const launch=e("button","theater-launch","Open 3D model");
   launch.type="button";
   const posterCaption=e("div","theater-poster-caption");
-  posterCaption.append(e("strong",null,"Explore the robot"),launch);
+  const posterTitle=e("strong",null,"Explore the robot");
+  posterTitle.setAttribute("aria-live","polite");
+  posterCaption.append(posterTitle,launch);
   posterShade.append(posterCaption);
   poster.append(posterShade);
   const graphic=e("div","theater-visual-grid");
@@ -217,6 +217,7 @@ function mount(host,year,models,loadPackedModel){
   const nav=e("div","theater-nav");
   nav.setAttribute("role","group");
   nav.setAttribute("aria-label","Robot systems");
+  nav.tabIndex=0;
   const navButtons=new Map();
   const fullNav=e("button","theater-nav-button is-selected","00   /   Complete robot");
   fullNav.type="button";
@@ -461,7 +462,25 @@ function mount(host,year,models,loadPackedModel){
     evidenceMode=id;
     renderEvidence();
   }));
+  // The binder already links each chapter back to its CAD subsystem.
+  // Read those links in chapter order so renamed headings keep working.
+  const chapterTargets=new Map();
+  const binder=host.closest("article");
+  let chapter=null;
+  for(const node of binder?.querySelectorAll("h2[id], [data-explore-system]")||[]){
+    if(node.matches("h2"))chapter=node;
+    else if(chapter)chapterTargets.set(node.dataset.exploreSystem,chapter);
+  }
+  const overview=binder?.querySelector("h1");
+  if(overview){
+    overview.id ||= "robot-overview";
+    chapterTargets.set("full",overview);
+  }
+  if(year==="2025")chapterTargets.set("bumpers",chapterTargets.get("drivetrain"));
   const selectNav=slug=>{
+    const chapter=chapterTargets.get(slug);
+    deeper.hidden=!chapter;
+    if(chapter)deeper.href="#"+chapter.id;
     fullNav.classList.toggle("is-selected",slug==="full");
     fullNav.setAttribute("aria-pressed",String(slug==="full"));
     navButtons.forEach((b,key)=>{
@@ -587,7 +606,7 @@ function mount(host,year,models,loadPackedModel){
     });
   };
   const configureScene=async()=>{
-    if(scene)return;
+    if(gltfLoader && renderer)return;
     mod=await getEngine();
     THREE=mod.THREE;
     const {GLTFLoader,OrbitControls,RoomEnvironment}=mod;
@@ -1074,7 +1093,16 @@ function mount(host,year,models,loadPackedModel){
     stage.classList.add('is-transitioning');
     if(!full){
       try{await loadFull();}
-      catch{stage.classList.remove('is-transitioning');return;}
+      catch{
+        if(ticket!==seq)return;
+        stage.classList.remove('is-transitioning');
+        setMessage('',false);
+        posterImage.src=key==='full'?def.hero:'assets/robots/'+year+'/mechanisms/'+key+'.webp';
+        posterImage.alt='CAD rendering of '+def.name+' / '+detailTitle.textContent;
+        posterTitle.textContent='CAD still · '+detailTitle.textContent;
+        launch.textContent='Retry 3D view';
+        return;
+      }
     }
     if(ticket!==seq)return;
     if(key==='full'){
@@ -1540,7 +1568,6 @@ function mount(host,year,models,loadPackedModel){
     motion.chassis.position.copy(motion.base);
     motion.chassis.rotation.y=scoreHeading;
     lift.position.copy(liftHome);
-    lift.position.z+=.11;
     motion.chassis.updateMatrixWorld(true);
     const gripAtScore=claw.localToWorld(gripLocal.clone());
     const scoringClawQ=claw.getWorldQuaternion(new THREE.Quaternion());
@@ -1582,6 +1609,7 @@ function mount(host,year,models,loadPackedModel){
     let traveled=0,raised=0;
 
     motion.chassis.position.copy(motion.base).add(chassisDock).add(approach);
+    motion.chassis.position.z-=.11;
     motion.chassis.rotation.y=startHeading;
     lift.position.copy(liftHome).add(new THREE.Vector3(0,liftDockY-.26,0));
     const start=performance.now()+160,duration=8700;
@@ -1602,11 +1630,12 @@ function mount(host,year,models,loadPackedModel){
           (scoreHeading-startHeading)*ease(clamp((elapsed-320)/2090,0,1));
         traveled=Math.hypot(approach.x*strafe,approach.z*drive);
         const rise=ease(clamp((elapsed-860)/2620,0,1));
-        const extend=ease(clamp((elapsed-3340)/980,0,1));
+        const finalApproach=ease(clamp((elapsed-3340)/980,0,1));
         const retract=ease(clamp((elapsed-6990)/940,0,1));
         lift.position.copy(liftHome);
         lift.position.y+=liftDockY-.26*(1-rise)-.18*retract;
-        lift.position.z+=.11*extend*(1-retract);
+        // The carriage follows the elevator. The chassis closes the final gap.
+        motion.chassis.position.z-=.11*(1-finalApproach);
         raised=.26*rise;
         lift.updateWorldMatrix(true,false);
 
@@ -1852,7 +1881,7 @@ function mount(host,year,models,loadPackedModel){
   };
 
   btnOriginal.addEventListener("click",()=>loadOriginalDetail());
-  launch.addEventListener("click",()=>choose("full"));
+  launch.addEventListener("click",()=>choose(stage.dataset.selectionRequest||"full"));
   fullNav.addEventListener("click",()=>choose("full"));
   btnFull.addEventListener("click",()=>choose("full"));
   navButtons.forEach((button,key)=>{
@@ -1890,16 +1919,6 @@ function mount(host,year,models,loadPackedModel){
   btnExpand.addEventListener("click",()=>{
     if(document.fullscreenElement)document.exitFullscreen?.();
     else stage.requestFullscreen?.().catch(()=>{});
-  });
-  deeper.addEventListener("click",event=>{
-    event.preventDefault();
-    const synonyms={"full":"our design process","shooter":"scoring mechanism","feeder-queuer":"feeder"};
-    const name=synonyms[selected]||selected;
-    const article=host.closest("article");
-    if(!article)return;
-    const headers=[...article.querySelectorAll("h2,h3")].filter(h=>!h.closest(".robot-theater"));
-    const target=headers.find(h=>h.textContent.toLowerCase().startsWith(name));
-    if(target)target.scrollIntoView({behavior:reduced()?"auto":"smooth",block:"start"});
   });
   def.pieces.forEach((p,i)=>{
     const hotspot=e("button","theater-hotspot");
