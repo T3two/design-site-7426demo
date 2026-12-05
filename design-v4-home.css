@@ -64,3 +64,18 @@ body.welcome-mode #content,html.initial-home #content{max-width:800px}
   body.welcome-mode .menu-button,html.initial-home .menu-button{display:block!important}
   body.welcome-mode .sidebar.open{display:block;position:fixed;top:70px;max-height:calc(100dvh - 70px)}
 }
+
+/* The selector shows the geometry available in each view. */
+.pod-views{gap:0;margin-top:0}
+.pod-views span{border:0;border-bottom:2px solid var(--pod-rule);background:transparent;gap:3px;padding:8px 2px 9px}
+.pod-views span::before{content:"";width:64px;height:43.2px;background:url("assets/robots/2026/selector.webp") left center/400% 100% no-repeat}
+.pod-views [value="intake"]+span::before{background-position:33.333% center}
+.pod-views [value="hopper"]+span::before{background-position:66.667% center}
+.pod-views [value="shooter"]+span::before{background-position:right center}
+.pod-views input:checked+span{color:#84232d;border-color:#a32632;background:#f1ede7}
+.pod-views label:hover span{border-bottom-color:#a32632}
+.pod-chapter{background:#26282a;color:#faf9f6}
+.pod-chapter .pod-machine>a{background:transparent}
+.pod-chapter .pod-section-label,.pod-chapter p,.pod-chapter .pod-caption{color:#d7d4ce}
+.pod-chapter .pod-caption b,.pod-chapter .pod-link span[aria-hidden]{color:#fff}
+.pod-chapter .pod-caption,.pod-chapter .pod-link{border-color:#666564}
