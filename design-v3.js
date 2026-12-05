@@ -552,13 +552,14 @@
     const controls=figure.querySelector('fieldset'), link=figure.querySelector('a');
     const caption=figure.querySelector('.pod-caption span');
     const views={
-      intake:['Over-bumper intake','Pivoting roller assembly','section-4'],
-      hopper:['Extending hopper','Horizontal fuel storage','section-5'],
-      shooter:['Fixed-hood shooter','40.125° hood','section-8']
+      intake:['Over-bumper intake','Over-bumper roller','section-4','When the intake bearings came out, we switched the roller from a live axle to a dead axle.'],
+      hopper:['Extending hopper','Drawer slides','section-5','We used cabinet drawer slides to extend the hopper. Bearings along its front wall keep it from rubbing against the intake.'],
+      shooter:['Fixed-hood shooter','40.125° hood','section-8','After Arizona, we added one-inch aluminum backrollers. We wanted less backspin so fuel would stop bouncing back toward the neutral zone.']
     };
     const originalLink=link.cloneNode(true), originalCaption=caption.textContent;
     const binderLink=$('.pod-hero-copy .pod-link');
     const binderLabel=binderLink.firstElementChild.textContent;
+    const note=$('.pod-hero-copy p'), overview=note.textContent;
     function selectView(){
       const key=controls.querySelector(':checked').value, view=views[key];
       let next=originalLink.cloneNode(true);
@@ -576,6 +577,7 @@
       if(view)binderLink.removeAttribute('data-page');
       else binderLink.dataset.page='robot-2026';
       binderLink.firstElementChild.textContent=view?'Read the '+key+' chapter':binderLabel;
+      note.textContent=view?view[3]:overview;
       caption.textContent=view?view[0]+' · '+view[1]:originalCaption;
     }
     controls.addEventListener('change',selectView);
